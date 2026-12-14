@@ -1,3 +1,16 @@
 # Allowed gate hits: "path:word" (or a bare word for every file). Each line needs a reason after the "#".
 engine/matte/sam2_matte.py:sam   # the function of that name returns the SAM 2 (Segment Anything) mask of a frame; it is not a person's name
 docs/SOUND.md:epidemic   # names a sound site to explain why its files cannot be shared
+assets/creator_sounds/creator_sounds.json:epidemic   # the creator's sound pack: links to the sound pages; the files are not shared
+assets/creator_sounds/creator_sounds.json:pixabay   # the creator's sound pack: links to the sound pages; the files are not shared
+docs/CREATOR_SOUNDS.md:epidemic   # the creator's sound pack: links to the sound pages; the files are not shared
+docs/CREATOR_SOUNDS.md:pixabay   # the creator's sound pack: links to the sound pages; the files are not shared
+engine/sound/creator_sounds.py:epidemic   # the creator's sound pack: links to the sound pages; the files are not shared
+engine/sound/creator_sounds.py:pixabay   # the creator's sound pack: links to the sound pages; the files are not shared
+skill/SKILL.md:epidemic   # the creator's sound pack: links to the sound pages; the files are not shared
+skill/SKILL.md:pixabay   # the creator's sound pack: links to the sound pages; the files are not shared
+docs/SOUND.md:pixabay   # the creator's sound pack: links to the sound pages; the files are not shared
+README.md:epidemic   # the creator's sound pack: links to the sound pages; the files are not shared
+README.md:pixabay   # the creator's sound pack: links to the sound pages; the files are not shared
+tests/smoke.py:epidemic   # the test makes fake files named the way a sound site names its downloads
+tests/smoke.py:pixabay   # the same test

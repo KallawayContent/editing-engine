@@ -3,7 +3,7 @@ Run it with the engine's own Python:  ee tests/smoke.py   (GitHub Actions runs i
 
 It makes its own test video: a computer voice reads a short script (macOS `say` or Windows speech) over the public-domain NASA portrait in
 tests/fixtures/ (a slow zoom), with one line said twice (a retake). Then it runs every main tool on it, the way an edit does:
-  doctor, ocr, transcribe, cut, faces, events, zoom, matte (SAM 2, 12 frames), sortsounds, music, mix, analyze (rea-video), newproject +
+  doctor, ocr, transcribe, cut, faces, events, zoom, matte (SAM 2, 12 frames), sortsounds, creatorsounds, music, mix, analyze (rea-video), newproject +
   render (Remotion, 45 frames, with the mix), qc, older, pinterest (network; a failure is only a warning).
 Each step prints PASS / FAIL / WARN with its time. Exit 1 when a required step fails. Results: OUT_DIR/results.json (default tests/out/).
 """
@@ -181,12 +181,37 @@ def s_sort(c):
     lib = os.path.join(c["out"], "my sounds"); shutil.copytree(os.path.join(ROOT, "assets", "sounds"), lib, dirs_exist_ok=True,
                                                                ignore=shutil.ignore_patterns("_build", "*.json", "*.md"))
     ee("sortsounds", lib, "--top", "3", timeout=3600)
-    j = json.load(open(os.path.join(paths.LOCAL, "sound_jobs.json"), encoding="utf-8"))
+    j = json.load(open(os.path.join(paths.SOUND_LOCAL, "sound_jobs.json"), encoding="utf-8"))
     hit = sum(1 for k, v in j["jobs"].items() if v and not v[0].get("starter"))
     c["sound_jobs"] = j
     if hit < 10:
         raise RuntimeError(f"only {hit} jobs got a file from the folder")
     return f"{hit} of {len(j['jobs'])} jobs filled from the folder"
+
+
+@step("creatorsounds")
+def s_creator(c):
+    """Three fake downloads named the way Epidemic Sound and Pixabay name them: install finds them, puts them first, keeps the takes."""
+    P = json.load(open(os.path.join(ROOT, "assets", "creator_sounds", "creator_sounds.json"), encoding="utf-8"))
+    by = {s["id"]: s for s in P["sounds"]}
+    dl = os.path.join(c["out"], "downloads"); os.makedirs(dl, exist_ok=True)
+    led, lighter = by["ab33e364-877b-4add-bcef-7ae44f0b6aea"], by["47fd40f6-80a5-4f20-b0bf-c61db89cbe45"]
+    for name, d in ((f"ES_{led['name']} - Epidemic Sound.wav", 0.28), (f"{lighter['name']}.wav", 1.89),
+                    ("alexis_gaming_cam-camera-shutter-346101.mp3", 7.87)):
+        ff("-f", "lavfi", "-i", f"sine=frequency=1200:duration={d}", "-af", "volume='if(lt(mod(t,1),0.15),1,0)':eval=frame",
+           os.path.join(dl, name))
+    r = ee("creatorsounds", "install", dl)
+    if "found 3 of" not in r.stdout:
+        raise RuntimeError("install should find 3: " + r.stdout[-600:])
+    j = json.load(open(os.path.join(paths.SOUND_LOCAL, "sound_jobs.json"), encoding="utf-8"))
+    first = j["jobs"]["abrupt_change"][0]
+    if not first.get("creator") or first["weight"] != 3:
+        raise RuntimeError(f"a creator sound with weight 3 should be first in abrupt_change: {first}")
+    lt = next(e for e in j["jobs"]["abrupt_change"] if e.get("name") == lighter["name"])
+    if not (lt.get("start_s") is not None and lt.get("end_s")):
+        raise RuntimeError("the lighter's first take (start_s/end_s) is missing")
+    c["sound_jobs"] = j; c["take"] = lt
+    return "3 of 3 fake downloads found; creator sounds first; takes kept"
 
 
 @step("music")
@@ -214,7 +239,9 @@ def s_mix(c):
         v = jobs[job][0]; return v["file"] if isinstance(v, dict) else os.path.join(ROOT, "assets", "sounds", v)
     mix = dict(fps=30, voice=voice, sounds=[dict(frame=0, file=first("text_appears"), job="text_appears", event="title"),
                                             dict(frame=20, file=first("abrupt_change"), job="abrupt_change", event="card"),
-                                            dict(frame=60, file=first("whoosh"), job="whoosh", event="zoom")],
+                                            dict(frame=60, file=first("whoosh"), job="whoosh", event="zoom")]
+                                     + ([dict(frame=90, file=c["take"]["file"], start_s=c["take"]["start_s"], end_s=c["take"]["end_s"],
+                                              job="abrupt_change", event="one take of a file with two")] if c.get("take") else []),
                music=dict(file=c.get("song") or "", start_s=0, bed_db=-16, fade_s=1.0) if c.get("song") else None,
                out=os.path.join(c["out"], "mix"))
     if mix["music"] is None:
@@ -226,7 +253,13 @@ def s_mix(c):
             raise RuntimeError(f"{f} missing")
     c["mixdir"] = os.path.join(c["out"], "mix")
     log = json.load(open(os.path.join(c["out"], "mix", "mix_log.json"), encoding="utf-8"))
-    return f"loudness {log.get('lufs', log.get('loudness', '?'))}"
+    sounds = log.get("sounds") or log.get("log") or []
+    if c.get("take"):
+        part = next((x for x in sounds if x.get("frame") == 90), None)
+        want = c["take"]["end_s"] - c["take"]["start_s"]
+        if part is None or part["length_s"] > want + 0.02:
+            raise RuntimeError(f"the take should play about {want:.2f} s: {part}")
+    return f"{len(sounds)} sounds mixed" + (", one take of a two-take file played alone" if c.get("take") else "")
 
 
 @step("analyze")
@@ -298,10 +331,13 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     ctx = dict(out=os.path.abspath(a.out), skip=set(filter(None, a.skip.split(","))), only=set(filter(None, a.only.split(","))))
+    # the sound steps write into a test folder, never into the user's own sound setup (.local/sound_jobs.json)
+    os.environ["EE_SOUND_LOCAL"] = paths.SOUND_LOCAL = os.path.join(ctx["out"], "sound_local")
+    os.makedirs(paths.SOUND_LOCAL, exist_ok=True)
     if ctx["only"]:
         ctx["only"].add("make video")
     print(f"Engine Edit smoke test on {paths.machine()}, Python {sys.version.split()[0]}", flush=True)
-    for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_zoom, s_matte, s_sort, s_music, s_mix, s_analyze,
+    for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_zoom, s_matte, s_sort, s_creator, s_music, s_mix, s_analyze,
                s_render, s_qc, s_older, s_pin):
         fn(ctx)
     json.dump(results, open(os.path.join(ctx["out"], "results.json"), "w", encoding="utf-8"), indent=1)

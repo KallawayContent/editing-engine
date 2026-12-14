@@ -22,8 +22,8 @@ from clap_common import Clap, decode, list_library, trim_for_embed  # noqa: E402
 JOBS = os.path.join(HERE, "jobs.json")
 STARTER = os.path.join(paths.ROOT, "assets", "sounds")
 STARTER_MAP = os.path.join(STARTER, "starter_jobs.json")
-OUT = os.path.join(paths.LOCAL, "sound_jobs.json")
-CACHE = os.path.join(paths.LOCAL, "clap_cache.npz")
+OUT = os.path.join(paths.SOUND_LOCAL, "sound_jobs.json")
+CACHE = os.path.join(paths.SOUND_LOCAL, "clap_cache.npz")
 
 
 def main():
@@ -63,7 +63,7 @@ def main():
                 for m in vec:
                     vec[m].append(E[m][j])
             print(f"  {min(i + 32, len(todo))} / {len(todo)}", flush=True)
-        os.makedirs(paths.LOCAL, exist_ok=True)
+        os.makedirs(paths.SOUND_LOCAL, exist_ok=True)
         np.savez(CACHE, keys=np.array(keys, dtype=object), lens=np.array(lens), **{f"v_{i}": np.array(vec[m]) for i, m in enumerate(vec)})
         index = {k: i for i, k in enumerate(keys)}
         rows = [index[f"{f}|{os.path.getmtime(f)}"] for f in files]
@@ -81,7 +81,10 @@ def main():
         extra = [dict(file=os.path.join(STARTER, f), score=None, length_s=None, weight=1, starter=True) for f in starter.get(job, [])]
         if not mine or a.with_starter:
             out["jobs"][job] = mine + extra
-    os.makedirs(paths.LOCAL, exist_ok=True)
+    sys.path.insert(0, HERE)
+    from creator_sounds import merge   # the creator's sound pack, when installed, stays first in each job
+    out["jobs"] = merge(out["jobs"])
+    os.makedirs(paths.SOUND_LOCAL, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
     for job, lst in out["jobs"].items():

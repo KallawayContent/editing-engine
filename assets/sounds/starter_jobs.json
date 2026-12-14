@@ -61,5 +61,15 @@
  ],
  "flash_cut": [
   "flash_cut/made_flash_1.wav"
+ ],
+ "marker": [
+  "tick/kenney_tick_002.wav"
+ ],
+ "notification": [
+  "select/kenney_confirmation_003.wav"
+ ],
+ "money": [
+  "tick/kenney_select_002.wav",
+  "select/kenney_confirmation_003.wav"
  ]
 }

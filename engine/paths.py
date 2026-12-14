@@ -20,6 +20,8 @@ ENGINE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(ENGINE)
 MODELS = os.environ.get("ENGINE_EDIT_MODELS") or os.path.join(ROOT, "models")
 LOCAL = os.path.join(ROOT, ".local")
+# the sound-job files (sound_jobs.json, the CLAP cache, the installed creator sounds); the tests point it at a test folder
+SOUND_LOCAL = os.environ.get("EE_SOUND_LOCAL") or LOCAL
 TOOLS = os.path.join(ROOT, ".tools")
 IS_MAC = sys.platform == "darwin"
 IS_WIN = os.name == "nt"

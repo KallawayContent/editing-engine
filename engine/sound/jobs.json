@@ -1,38 +1,177 @@
 {
-  "about": "THE SOUND JOBS of Engine Edit. Each event of a video (a word appears, a card cuts in, a number counts up ...) gets ONE job; the job decides WHAT KIND of sound it gets. The FILE comes from the user's sorted library (.local/sound_jobs.json, made by `ee sortsounds`) or from the starter pack (assets/sounds/, public domain). prompts = what the job sounds like, for the CLAP sorting of a user's own folder. The rules are in docs/SOUND.md.",
-  "jobs": {
-    "text_appears": {"when": "a word or a line of text comes on screen (not the hook words)", "prompts": ["a single soft camera shutter click", "a gentle mechanical shutter snap"], "max_s": 0.6},
-    "big_appears": {"when": "something big appears: a full-screen B-roll, a big element", "prompts": ["a big camera shutter click", "a deep mechanical camera click"], "max_s": 0.8},
-    "abrupt_change": {"when": "a short abrupt change: a card cuts in, a key word, something changes fast", "prompts": ["a short crisp plastic button click", "a single sharp mechanical click"], "max_s": 0.4},
-    "select": {"when": "something is selected: a cursor clicks, a button is pressed", "prompts": ["a soft user interface button click", "a light ui confirm tap"], "max_s": 0.5},
-    "count_up": {"when": "a number counts up, a bar fills, a counter rolls", "prompts": ["a mechanical counter rolling and ticking", "a flip display counting fast", "a rising game level up sound"], "max_s": 4.0},
-    "typing": {"when": "text types in letter by letter (a real typing / typewriter effect only)", "prompts": ["keyboard typing", "fast typing on a computer keyboard"], "max_s": 6.0},
-    "flash_cut": {"when": "a cut from a full-screen talking shot to a full-screen B-roll WITH a white flash on screen; never in the hook", "prompts": ["a camera flash pop with a bright whoosh", "a flash bulb burst"], "max_s": 1.5},
-    "riser_short": {"when": "a short build into a small moment (the most used riser); it PEAKS on the word it builds to", "prompts": ["a short subtle riser", "a quick soft swell building up"], "max_s": 2.5},
-    "riser_long": {"when": "a longer build (a few seconds) into a medium moment", "prompts": ["a gradual riser building tension", "a slow rising swell"], "max_s": 6.0},
-    "riser_hit": {"when": "a short build into an important moment, with a kind of hit at the end", "prompts": ["a short intense riser ending in an impact", "a build up into a hit"], "max_s": 3.0},
-    "whoosh": {"when": "MOTION only: a slide, a zoom, a card that travels or rises", "prompts": ["a short soft whoosh", "a quick swish of air"], "max_s": 1.0},
-    "tick": {"when": "a checkmark ticks, a list row appears, a toggle switches on", "prompts": ["a small glassy ui tick", "a soft digital confirmation blip"], "max_s": 0.6},
-    "flicker": {"when": "text that flickers in opacity (on-off at least twice); the sound flickers too, as long as the flicker", "prompts": ["an electric flicker buzzing on and off", "a fluorescent light flickering"], "max_s": 1.5},
-    "glitch": {"when": "a digital glitch on screen", "prompts": ["a short digital glitch stutter"], "max_s": 1.0},
-    "impact": {"when": "a big word or a big number lands", "prompts": ["a soft deep impact thud", "a cinematic low hit"], "max_s": 1.5}
+ "about": "THE SOUND JOBS of Engine Edit. Each event of a video (a word appears, a card cuts in, a number counts up ...) gets ONE job; the job decides WHAT KIND of sound it gets. The FILE comes from the user's sorted library (.local/sound_jobs.json, made by `ee sortsounds`) or from the starter pack (assets/sounds/, public domain). prompts = what the job sounds like, for the CLAP sorting of a user's own folder. The rules are in docs/SOUND.md.",
+ "jobs": {
+  "text_appears": {
+   "when": "a word or a line of text comes on screen (not the hook words)",
+   "prompts": [
+    "a single soft camera shutter click",
+    "a gentle mechanical shutter snap"
+   ],
+   "max_s": 0.6
   },
-  "event_to_job": {
-    "a card / picture cuts in": "abrupt_change",
-    "a card blurs in / slides / rises": "whoosh",
-    "a list row appears": "tick",
-    "a checkmark ticks": "tick",
-    "a number counts up / a bar fills / a chart grows": "count_up",
-    "text types in (letter by letter)": "typing",
-    "a word or line appears (fade / cut / rise)": "text_appears",
-    "a full-screen B-roll cuts in": "big_appears",
-    "a full-screen B-roll with a white flash": "flash_cut",
-    "a cursor clicks / a button is pressed / a toggle": "select",
-    "text flickers": "flicker",
-    "a big word / a big number lands": "impact",
-    "a build into the reveal line": "riser_short",
-    "a punch-in zoom": "none (a punch-in has no sound)",
-    "subtitles, exits, what is on screen at frame 0": "none"
+  "big_appears": {
+   "when": "something big appears: a full-screen B-roll, a big element",
+   "prompts": [
+    "a big camera shutter click",
+    "a deep mechanical camera click"
+   ],
+   "max_s": 0.8
   },
-  "never": ["pops (they sound cheap in this style)", "a sound on subtitles", "a sound on an exit", "a sound on what is simply on screen at frame 0 (frame 0 gets ONE sound at most)"]
+  "abrupt_change": {
+   "when": "a short abrupt change: a card cuts in, a key word, something changes fast",
+   "prompts": [
+    "a short crisp plastic button click",
+    "a single sharp mechanical click"
+   ],
+   "max_s": 0.4
+  },
+  "select": {
+   "when": "something is selected: a cursor clicks, a button is pressed",
+   "prompts": [
+    "a soft user interface button click",
+    "a light ui confirm tap"
+   ],
+   "max_s": 0.5
+  },
+  "count_up": {
+   "when": "a number counts up, a bar fills, a counter rolls",
+   "prompts": [
+    "a mechanical counter rolling and ticking",
+    "a flip display counting fast",
+    "a rising game level up sound"
+   ],
+   "max_s": 4.0
+  },
+  "typing": {
+   "when": "text types in letter by letter (a real typing / typewriter effect only)",
+   "prompts": [
+    "keyboard typing",
+    "fast typing on a computer keyboard"
+   ],
+   "max_s": 6.0
+  },
+  "flash_cut": {
+   "when": "a cut from a full-screen talking shot to a full-screen B-roll WITH a white flash on screen; never in the hook",
+   "prompts": [
+    "a camera flash pop with a bright whoosh",
+    "a flash bulb burst"
+   ],
+   "max_s": 1.5
+  },
+  "riser_short": {
+   "when": "a short build into a small moment (the most used riser); it PEAKS on the word it builds to",
+   "prompts": [
+    "a short subtle riser",
+    "a quick soft swell building up"
+   ],
+   "max_s": 2.5
+  },
+  "riser_long": {
+   "when": "a longer build (a few seconds) into a medium moment",
+   "prompts": [
+    "a gradual riser building tension",
+    "a slow rising swell"
+   ],
+   "max_s": 6.0
+  },
+  "riser_hit": {
+   "when": "a short build into an important moment, with a kind of hit at the end",
+   "prompts": [
+    "a short intense riser ending in an impact",
+    "a build up into a hit"
+   ],
+   "max_s": 3.0
+  },
+  "whoosh": {
+   "when": "MOTION only: a slide, a zoom, a card that travels or rises",
+   "prompts": [
+    "a short soft whoosh",
+    "a quick swish of air"
+   ],
+   "max_s": 1.0
+  },
+  "tick": {
+   "when": "a checkmark ticks, a list row appears, a toggle switches on",
+   "prompts": [
+    "a small glassy ui tick",
+    "a soft digital confirmation blip"
+   ],
+   "max_s": 0.6
+  },
+  "flicker": {
+   "when": "text that flickers in opacity (on-off at least twice); the sound flickers too, as long as the flicker",
+   "prompts": [
+    "an electric flicker buzzing on and off",
+    "a fluorescent light flickering"
+   ],
+   "max_s": 1.5
+  },
+  "glitch": {
+   "when": "a digital glitch on screen",
+   "prompts": [
+    "a short digital glitch stutter"
+   ],
+   "max_s": 1.0
+  },
+  "impact": {
+   "when": "a big word or a big number lands",
+   "prompts": [
+    "a soft deep impact thud",
+    "a cinematic low hit"
+   ],
+   "max_s": 1.5
+  },
+  "marker": {
+   "when": "a word is circled, underlined or highlighted with a drawn line",
+   "prompts": [
+    "a marker pen drawing a line on cardboard",
+    "a pen scribble on paper",
+    "a highlighter stroke"
+   ],
+   "max_s": 1.2
+  },
+  "notification": {
+   "when": "a phone notification or a message banner drops in",
+   "prompts": [
+    "a phone notification tone",
+    "a short message alert chime"
+   ],
+   "max_s": 1.2
+  },
+  "money": {
+   "when": "money is added or paid: a coin, a cash row, a payment",
+   "prompts": [
+    "coins dropping on a table",
+    "a coin clink",
+    "a cash register ding"
+   ],
+   "max_s": 1.0
+  }
+ },
+ "event_to_job": {
+  "a card / picture cuts in": "abrupt_change",
+  "a card blurs in / slides / rises": "whoosh",
+  "a list row appears": "tick",
+  "a checkmark ticks": "tick",
+  "a number counts up / a bar fills / a chart grows": "count_up",
+  "text types in (letter by letter)": "typing",
+  "a word or line appears (fade / cut / rise)": "text_appears",
+  "a full-screen B-roll cuts in": "big_appears",
+  "a full-screen B-roll with a white flash": "flash_cut",
+  "a cursor clicks / a button is pressed / a toggle": "select",
+  "text flickers": "flicker",
+  "a big word / a big number lands": "impact",
+  "a build into the reveal line": "riser_short",
+  "a word is circled / underlined / highlighted": "marker",
+  "a notification banner drops in": "notification",
+  "money is added (a coin, a cash row)": "money",
+  "a punch-in zoom": "none (a punch-in has no sound)",
+  "subtitles, exits, what is on screen at frame 0": "none"
+ },
+ "never": [
+  "pops (they sound cheap in this style)",
+  "a sound on subtitles",
+  "a sound on an exit",
+  "a sound on what is simply on screen at frame 0 (frame 0 gets ONE sound at most)"
+ ]
 }

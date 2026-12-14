@@ -11,7 +11,9 @@ MIX.json (all paths absolute or relative to the folder of MIX.json; times on the
                                         Each sound gets this level OR QUIETER: its loudest 10 ms never above levels.SFX_LOUD10_DB (-7 dB)
                                         under the voice (THE CEILING). Without ref_level_db the ceiling alone sets the level.
   "sounds": [ {"frame": 76, "file": "<a sound file>", "job": "a card cuts in", "event": "the term card comes in",
-               "frames": null} ],       frames = how long the take plays (null = the whole take); a long take gets an 80 ms fade
+               "frames": null,          frames = how long the take plays (null = the whole take); a long take gets an 80 ms fade
+               "start_s": 0.1, "end_s": 0.38} ],   optional: play only this part of the file (one take of a file with many takes;
+                                        .local/sound_jobs.json gives them for the creator's sounds: copy them into the sound)
   "music": {"file": "<a song>", "start_s": 39.0, "bed_db": -13.2, "fade_s": 1.5},   optional. bed_db = the bed's level vs the voice
                                         (levels.py bed STEMS_DIR T0 T1 on the inspiration video; about -13 to -18 dB is usual)
   "out": "renders"                      the output folder
@@ -74,7 +76,11 @@ def main(spec_path):
     out_dir = P(S.get("out", "renders")); os.makedirs(out_dir, exist_ok=True)
     fx = np.zeros(n); log = []
     for e in S.get("sounds", []):
-        x = pcm(P(e["file"])); x = x[onset(x):]
+        s_in = float(e.get("start_s") or 0.0)
+        x = pcm(P(e["file"]), s_in, (float(e["end_s"]) - s_in) if e.get("end_s") else None)
+        if e.get("end_s"):
+            fo = min(len(x), int(0.03 * SR)); x = x.copy(); x[len(x) - fo:] *= np.linspace(1, 0, fo)   # a 30 ms fade at the end of the part
+        x = x[onset(x):]
         if e.get("frames"):
             L = int(round(e["frames"] / fps * SR)) + int(0.08 * SR); x = x[:L].copy(); fd = min(len(x), int(0.08 * SR))
             x[-fd:] *= np.linspace(1, 0, fd)

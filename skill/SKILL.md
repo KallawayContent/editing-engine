@@ -40,8 +40,33 @@ the raw video, walk them through it in plain words, one step at a time. Never as
 - Never an unclear "her" / "his video".
 
 ## The first time with a user (ask once, then save)
-1. Their sound-effects folder (optional; better than the starter sounds): save it as `sounds_dir` in `<folder>/.local/config.json`,
-   then run `ee sortsounds` once.
+1. **Sound effects: the creator's sound pack, their own sounds, or the free ones.** Run `ee creatorsounds` (the facts: how many, the
+   price, what is installed). Then say this, in these words or very close to them (fill in the numbers it printed):
+
+   > **One quick choice before we start: sound effects.**
+   >
+   > The creator of Engine Edit has a hand-picked set of 45 sound effects for these edits. Every one has been tested in real videos,
+   > and each one is already set up for its job: which sound goes on a text pop, a card, a whoosh, a riser, a number counting up,
+   > and how loud it plays. Use them and your edits sound like the creator's from the first video.
+   >
+   > 42 of them come from Epidemic Sound, so to use them legally you need your own Epidemic Sound subscription: the Creator plan is
+   > $9.99 a month paid yearly, or $17.99 month to month, and there is a free trial. (It covers your own channels; editing for
+   > clients needs their Pro plan.) The other 3 are free.
+   >
+   > Don't want to pay for it? Totally fine. You can use your own sound effects (tell me the folder and I'll sort them into the
+   > jobs), or start with the free sounds that come with Engine Edit, and I can help you find more free ones.
+   >
+   > Which do you want: **the creator's sounds**, **your own**, or **the free ones**?
+
+   - **The creator's sounds:** run `ee creatorsounds open` (a page with every link and a checkbox each opens in their browser). They
+     sign in to Epidemic Sound, download each sound (the file names can stay as they are) into one folder, and tell you the folder.
+     Then `ee creatorsounds install "<folder>"` and tell them how many it found; give the links of the missing ones. If your agent has
+     an Epidemic Sound connector signed in to THEIR account, you may download the sounds with it by their ids (not tested yet).
+   - **Their own:** save the folder as `sounds_dir` in `<folder>/.local/config.json`, then run `ee sortsounds` once.
+   - **The free ones:** nothing to do (the starter pack). To find more free sounds, search Pixabay sound effects (free licence) or
+     Freesound filtered to CC0, for the jobs that sound weak; download only from those licences.
+   - All three can mix: the creator's sounds first, then their own, then the starter pack. Save the answer as `sound_choice` in
+     `<folder>/.local/config.json`.
 2. Their music folder (optional): `music_dir`.
 3. Where finished videos go: `output_dir` (default `~/Engine Edit Videos`).
 Never ask again once saved. Never upload their footage anywhere.

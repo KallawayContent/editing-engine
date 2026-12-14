@@ -1,0 +1,744 @@
+{
+ "about": "THE CREATOR'S SOUND PACK: the sound effects the creator of Engine Edit uses, each tested in real edits and set up for its job (jobs = engine/sound/jobs.json; weight 3 = a favourite, used most; start_s/end_s = the part of the file to play). The files are NOT in this repository: their licences do not allow sharing. Each user downloads them with their own account; then `ee creatorsounds install FOLDER` finds them and puts them first in each job. Checked 2026-12-14: every Epidemic Sound id below was matched to the creator's own file by its audio.",
+ "epidemic_sound": {
+  "plan": "Creator",
+  "price": "$9.99 a month billed yearly ($119.88), or $17.99 month to month (checked 2026-12-14)",
+  "free_trial": true,
+  "pricing_url": "https://www.epidemicsound.com/pricing/",
+  "licence_note": "The Creator plan covers your own channels. Editing for clients needs the Pro plan.",
+  "download_how": "Sign in, open each link, press Download (WAV or MP3). Put all the files in one folder; the file names can stay as they are."
+ },
+ "pixabay": {
+  "price": "free",
+  "licence_note": "Pixabay Content License: free to use in videos, no credit needed.",
+  "download_how": "Open each link and press Download (free; a free account may be needed)."
+ },
+ "not_in_the_pack": "The creator also uses a few sounds whose source is not public (some risers, a flash, typing sounds). Those jobs use your own sounds or the free starter pack.",
+ "sounds": [
+  {
+   "name": "Communications, Camera, Digital SLR, Sony Alpha, Take Photo, Shutter Click Only",
+   "source": "epidemic",
+   "id": "d8dd8d3d-9d9f-480b-8067-3db6c5fd6a8c",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/d8dd8d3d-9d9f-480b-8067-3db6c5fd6a8c/",
+   "length_s": 0.379,
+   "jobs": [
+    {
+     "job": "big_appears",
+     "weight": 2,
+     "for": "a full-screen B-roll or a big element comes in: a bigger click"
+    },
+    {
+     "job": "abrupt_change",
+     "weight": 1,
+     "for": "a picture pops into the corner"
+    }
+   ],
+   "note": "the first 0.1 s (a beep) is cut off",
+   "start_s": 0.1,
+   "end_s": 0.379
+  },
+  {
+   "name": "Mechanical, Click, LED Light, Plastic, Button Press, Single",
+   "source": "epidemic",
+   "id": "ab33e364-877b-4add-bcef-7ae44f0b6aea",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/ab33e364-877b-4add-bcef-7ae44f0b6aea/",
+   "length_s": 0.276,
+   "jobs": [
+    {
+     "job": "abrupt_change",
+     "weight": 3,
+     "for": "a favourite click"
+    },
+    {
+     "job": "select",
+     "weight": 3,
+     "for": "a cursor clicks a button"
+    },
+    {
+     "job": "impact",
+     "weight": 2,
+     "for": "a big word lands"
+    }
+   ]
+  },
+  {
+   "name": "Computers, Keyboard & Mouse, Mouse, Apple, Mighty Mouse, Click",
+   "source": "epidemic",
+   "id": "78e23a2d-c645-491d-b826-c5ca15d1efdd",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/78e23a2d-c645-491d-b826-c5ca15d1efdd/",
+   "length_s": 0.203,
+   "jobs": [
+    {
+     "job": "abrupt_change",
+     "weight": 2
+    },
+    {
+     "job": "select",
+     "weight": 2,
+     "for": "a cursor clicks a button"
+    }
+   ]
+  },
+  {
+   "name": "Fire, Ignite, Lighter, Click",
+   "source": "epidemic",
+   "id": "47fd40f6-80a5-4f20-b0bf-c61db89cbe45",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/47fd40f6-80a5-4f20-b0bf-c61db89cbe45/",
+   "length_s": 1.888,
+   "jobs": [
+    {
+     "job": "abrupt_change",
+     "weight": 2
+    }
+   ],
+   "note": "two takes in the file: the first is used",
+   "start_s": 0.229,
+   "end_s": 0.519,
+   "takes": [
+    [
+     0.229,
+     0.519
+    ],
+    [
+     1.267,
+     1.776
+    ]
+   ]
+  },
+  {
+   "name": "Mechanical, Click, Button, Switch",
+   "source": "epidemic",
+   "id": "52f6c9b8-7dfc-4a25-98ef-5cf82cb20836",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/52f6c9b8-7dfc-4a25-98ef-5cf82cb20836/",
+   "length_s": 35.392,
+   "jobs": [
+    {
+     "job": "abrupt_change",
+     "weight": 1
+    }
+   ],
+   "note": "20 takes in one file: one take is used",
+   "start_s": 0.339,
+   "end_s": 0.559
+  },
+  {
+   "name": "Mechanical, Switch, Lamp, On, Off 01",
+   "source": "epidemic",
+   "id": "e1a8159b-c679-48f9-a24e-00c390560b88",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/e1a8159b-c679-48f9-a24e-00c390560b88/",
+   "length_s": 2.252,
+   "jobs": [
+    {
+     "job": "abrupt_change",
+     "weight": 2
+    }
+   ],
+   "note": "two takes (on, off): the first is used",
+   "start_s": 0.14,
+   "end_s": 0.719,
+   "takes": [
+    [
+     0.14,
+     0.719
+    ],
+    [
+     1.507,
+     1.856
+    ]
+   ]
+  },
+  {
+   "name": "User Interface, Click, UI Buttons, Confirm, Light",
+   "source": "epidemic",
+   "id": "f9350eed-4fb6-4b72-ab4b-16d5e1a7cc60",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/f9350eed-4fb6-4b72-ab4b-16d5e1a7cc60/",
+   "length_s": 0.972,
+   "jobs": [
+    {
+     "job": "select",
+     "weight": 3,
+     "for": "something is selected"
+    }
+   ]
+  },
+  {
+   "name": "Games, Video, Rising, Building Up, Upgrade, Level Up, Positive, Glassy",
+   "source": "epidemic",
+   "id": "082695f0-fb36-4ded-8cd1-2f34437df56a",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/082695f0-fb36-4ded-8cd1-2f34437df56a/",
+   "length_s": 1.732,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 3,
+     "for": "a number goes up, a bar fills"
+    }
+   ]
+  },
+  {
+   "name": "Designed, Riser, Suckback, Reverse Transition, Build Up Effect, Short, Fast",
+   "source": "epidemic",
+   "id": "7b349f48-dd24-4908-b7f3-1e50dacfc01b",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/7b349f48-dd24-4908-b7f3-1e50dacfc01b/",
+   "length_s": 10.14,
+   "jobs": [
+    {
+     "job": "riser_short",
+     "weight": 2
+    }
+   ],
+   "note": "5 takes in one file: one take is used",
+   "start_s": 0.239,
+   "end_s": 1.078,
+   "takes": [
+    [
+     0.239,
+     1.078
+    ],
+    [
+     2.644,
+     3.413
+    ],
+    [
+     4.939,
+     5.757
+    ],
+    [
+     7.403,
+     8.032
+    ],
+    [
+     9.708,
+     10.237
+    ]
+   ]
+  },
+  {
+   "name": "Designed, Riser, Bass, Sharp Detail Riser",
+   "source": "epidemic",
+   "id": "dc181961-e313-4b65-8bea-ab7da506ffa2",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/dc181961-e313-4b65-8bea-ab7da506ffa2/",
+   "length_s": 0.973,
+   "jobs": [
+    {
+     "job": "riser_short",
+     "weight": 2,
+     "for": "a short swell into a full-screen word"
+    }
+   ]
+  },
+  {
+   "name": "Designed, Riser, Riser, StutterIsComing",
+   "source": "epidemic",
+   "id": "0f0babff-9cd4-4091-9e1c-444d4418b075",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/0f0babff-9cd4-4091-9e1c-444d4418b075/",
+   "length_s": 3.768,
+   "jobs": [
+    {
+     "job": "riser_long",
+     "weight": 1,
+     "for": "the climax of the whole video: once per video at most"
+    }
+   ]
+  },
+  {
+   "name": "Swooshes, Whoosh, Hard, Impact, Short",
+   "source": "epidemic",
+   "id": "35e5d4a6-38e2-4aeb-8540-e415b3e85b83",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/35e5d4a6-38e2-4aeb-8540-e415b3e85b83/",
+   "length_s": 1.671,
+   "jobs": [
+    {
+     "job": "whoosh",
+     "weight": 3,
+     "for": "a card blurs in; a push transition; a short whoosh"
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Motion, Short Swish, Thin, Fast, Variations",
+   "source": "epidemic",
+   "id": "06926039-83a7-404c-bd44-2a50a1c74495",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/06926039-83a7-404c-bd44-2a50a1c74495/",
+   "length_s": 1.394,
+   "jobs": [
+    {
+     "job": "whoosh",
+     "weight": 2,
+     "for": "a card blurs in; a notification banner drops in"
+    }
+   ],
+   "note": "two takes: the first is used",
+   "start_s": 0.0,
+   "end_s": 0.28,
+   "takes": [
+    [
+     0.0,
+     0.28
+    ],
+    [
+     1.187,
+     1.497
+    ]
+   ]
+  },
+  {
+   "name": "User Interface, Click, UI Buttons, Glassy, Touch",
+   "source": "epidemic",
+   "id": "45c94b43-2fb0-4970-98db-cc0fe6ea3678",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/45c94b43-2fb0-4970-98db-cc0fe6ea3678/",
+   "length_s": 0.176,
+   "jobs": [
+    {
+     "job": "tick",
+     "weight": 3,
+     "for": "a list row appears; a checkmark ticks; a toggle switches on"
+    },
+    {
+     "job": "abrupt_change",
+     "weight": 3,
+     "for": "a picture pops into the corner"
+    },
+    {
+     "job": "text_appears",
+     "weight": 1,
+     "for": "search results appear"
+    }
+   ]
+  },
+  {
+   "name": "Mechanical, Relay, Plastic Clicking Mechanism, Flip Dot Display, Counting Board Flipping, Designed, Loop 09",
+   "source": "epidemic",
+   "id": "50f6780d-6e1a-40da-8fa9-54087a6bf1c9",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/50f6780d-6e1a-40da-8fa9-54087a6bf1c9/",
+   "length_s": 2.492,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 2,
+     "for": "money counts up"
+    }
+   ]
+  },
+  {
+   "name": "Mechanical, Click, Spin, Clocks 01",
+   "source": "epidemic",
+   "id": "ff061d2a-1fce-4277-a5da-904516103de0",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/ff061d2a-1fce-4277-a5da-904516103de0/",
+   "length_s": 1.776,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 2,
+     "for": "money counts up"
+    }
+   ]
+  },
+  {
+   "name": "Clocks, Tick, Designed, Ticking Clock, Speed, Fast, Loop",
+   "source": "epidemic",
+   "id": "c01d3778-e34f-4f0a-8a33-55d6c576b644",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/c01d3778-e34f-4f0a-8a33-55d6c576b644/",
+   "length_s": 2.176,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 2,
+     "for": "money counts up"
+    }
+   ]
+  },
+  {
+   "name": "Objects, Coin, Money, Drop Coins",
+   "source": "epidemic",
+   "id": "52bea5d4-3c9a-4ed3-bb64-6e79660f9454",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/52bea5d4-3c9a-4ed3-bb64-6e79660f9454/",
+   "length_s": 0.282,
+   "jobs": [
+    {
+     "job": "money",
+     "weight": 3,
+     "for": "a money row is added"
+    }
+   ]
+  },
+  {
+   "name": "Money, Drop 07",
+   "source": "epidemic",
+   "id": "2b62ee87-a08f-43bc-b010-45b7eabf49b8",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/2b62ee87-a08f-43bc-b010-45b7eabf49b8/",
+   "length_s": 0.543,
+   "jobs": [
+    {
+     "job": "money",
+     "weight": 2,
+     "for": "a money row is added"
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Misc, Computer, OS Retro, Bit, GUI, Pling, Down, Negative",
+   "source": "epidemic",
+   "id": "0d1c8ec3-eb18-4b81-b73a-e4e89856c719",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/0d1c8ec3-eb18-4b81-b73a-e4e89856c719/",
+   "length_s": 1.0,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 2,
+     "for": "a balance rolls DOWN (a loss)"
+    }
+   ]
+  },
+  {
+   "name": "Games, Video, Retro, Negative, Lose Life Tone 02",
+   "source": "epidemic",
+   "id": "e635a8ab-7b52-4e7d-acc7-5b16b8474e89",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/e635a8ab-7b52-4e7d-acc7-5b16b8474e89/",
+   "length_s": 0.886,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 2,
+     "for": "a balance rolls DOWN (a loss)"
+    }
+   ]
+  },
+  {
+   "name": "Scifi, Machine, Power Down 01",
+   "source": "epidemic",
+   "id": "cc6d5f26-731e-4734-afe3-847fa0ac89a0",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/cc6d5f26-731e-4734-afe3-847fa0ac89a0/",
+   "length_s": 1.205,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 1,
+     "for": "a balance rolls DOWN (a loss); play it much quieter"
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Data, Futuristic Technology, UI Data Calculations, Short 04",
+   "source": "epidemic",
+   "id": "41f94f0a-0681-4bf4-9256-8505f0f3e8e4",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/41f94f0a-0681-4bf4-9256-8505f0f3e8e4/",
+   "length_s": 1.6,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 3,
+     "for": "bars grow (a chart); a progress bar fills"
+    }
+   ]
+  },
+  {
+   "name": "Designed, Synthetic, Ascending Beeps",
+   "source": "epidemic",
+   "id": "776157ce-cdf4-419f-a943-0ec95fb595e4",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/776157ce-cdf4-419f-a943-0ec95fb595e4/",
+   "length_s": 0.69,
+   "jobs": [
+    {
+     "job": "count_up",
+     "weight": 2,
+     "for": "bars grow (a chart)"
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Click, Sci Fi Games, UI Menu, Very Short, Open 17",
+   "source": "epidemic",
+   "id": "1a6aa6e1-0912-4e63-a824-ed6cadedc5d8",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/1a6aa6e1-0912-4e63-a824-ed6cadedc5d8/",
+   "length_s": 1.987,
+   "jobs": [
+    {
+     "job": "select",
+     "weight": 2,
+     "for": "a box is dragged open"
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Motion, Swipe 03",
+   "source": "epidemic",
+   "id": "a0c3ff92-7bc0-4e37-9a30-a01f6ebfb6b5",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/a0c3ff92-7bc0-4e37-9a30-a01f6ebfb6b5/",
+   "length_s": 0.998,
+   "jobs": [
+    {
+     "job": "whoosh",
+     "weight": 2,
+     "for": "a box is dragged open"
+    }
+   ]
+  },
+  {
+   "name": "Games, Video, Menu UI, Notification 14",
+   "source": "epidemic",
+   "id": "c0d2cd74-4af1-44f5-81c8-2596df27ae09",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/c0d2cd74-4af1-44f5-81c8-2596df27ae09/",
+   "length_s": 0.234,
+   "jobs": [
+    {
+     "job": "tick",
+     "weight": 2,
+     "for": "search results appear"
+    }
+   ]
+  },
+  {
+   "name": "Musical, Percussion, Sub Drum Kick, One Shot 02",
+   "source": "epidemic",
+   "id": "f3b81a91-02bf-4f8b-bd7f-449cc1eb4a55",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/f3b81a91-02bf-4f8b-bd7f-449cc1eb4a55/",
+   "length_s": 0.723,
+   "jobs": [
+    {
+     "job": "impact",
+     "weight": 3,
+     "for": "a big word lands; a big number lands"
+    }
+   ]
+  },
+  {
+   "name": "Fight, Impact, Punch, Low End",
+   "source": "epidemic",
+   "id": "535cabb3-846d-447e-ba80-34dbc11c31e1",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/535cabb3-846d-447e-ba80-34dbc11c31e1/",
+   "length_s": 0.6,
+   "jobs": [
+    {
+     "job": "impact",
+     "weight": 3,
+     "for": "a big number lands (a stat)"
+    }
+   ]
+  },
+  {
+   "name": "Wood, Impact, Light Hit 02",
+   "source": "epidemic",
+   "id": "135c886b-4ced-496f-bc35-85b718b4bae3",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/135c886b-4ced-496f-bc35-85b718b4bae3/",
+   "length_s": 0.267,
+   "jobs": [
+    {
+     "job": "impact",
+     "weight": 1,
+     "for": "a big word lands (light)"
+    }
+   ]
+  },
+  {
+   "name": "Paper, Impact, Letter, Drop On Table 02",
+   "source": "epidemic",
+   "id": "cda39aae-673d-4bae-a99c-d47d84d646fe",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/cda39aae-673d-4bae-a99c-d47d84d646fe/",
+   "length_s": 0.526,
+   "jobs": [
+    {
+     "job": "abrupt_change",
+     "weight": 2,
+     "for": "a sticky note slaps on"
+    }
+   ]
+  },
+  {
+   "name": "Games, Misc, Playing Card, Single, Place Down On Table",
+   "source": "epidemic",
+   "id": "545ca485-0e85-4dde-a62f-af81450d29dd",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/545ca485-0e85-4dde-a62f-af81450d29dd/",
+   "length_s": 0.175,
+   "jobs": [
+    {
+     "job": "abrupt_change",
+     "weight": 2,
+     "for": "a sticky note slaps on"
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Misc, Completions, Melodic, Subtle",
+   "source": "epidemic",
+   "id": "ca8c6de8-6b36-48c6-8715-50c7c5704a8d",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/ca8c6de8-6b36-48c6-8715-50c7c5704a8d/",
+   "length_s": 0.496,
+   "jobs": [
+    {
+     "job": "text_appears",
+     "weight": 1,
+     "for": "title words fade in; play it quieter"
+    }
+   ]
+  },
+  {
+   "name": "Objects, Writing, Marker Pen, Scribble On Cardboard Sheet, Short",
+   "source": "epidemic",
+   "id": "e55a339f-f8dd-4143-b7c5-110aeb7a4cf7",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/e55a339f-f8dd-4143-b7c5-110aeb7a4cf7/",
+   "length_s": 0.545,
+   "jobs": [
+    {
+     "job": "marker",
+     "weight": 3,
+     "for": "a word is circled with a marker"
+    }
+   ]
+  },
+  {
+   "name": "Marker Pen, Draw Line On Cardboard Sheet 02",
+   "source": "epidemic",
+   "id": "86c26fdb-b96c-47f2-8d1e-d64cbd830e7c",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/86c26fdb-b96c-47f2-8d1e-d64cbd830e7c/",
+   "length_s": 0.644,
+   "jobs": [
+    {
+     "job": "marker",
+     "weight": 2,
+     "for": "a word is underlined"
+    }
+   ]
+  },
+  {
+   "name": "Objects, Writing, Marker Writing Sound, Drag",
+   "source": "epidemic",
+   "id": "ed2c29c8-3e6c-471f-b7f6-d8c3db16f743",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/ed2c29c8-3e6c-471f-b7f6-d8c3db16f743/",
+   "length_s": 1.102,
+   "jobs": [
+    {
+     "job": "marker",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Click, UI Buttons, Simple, Select",
+   "source": "epidemic",
+   "id": "d637e4e8-6846-496b-84f9-19f3f7b59539",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/d637e4e8-6846-496b-84f9-19f3f7b59539/",
+   "length_s": 0.193,
+   "jobs": [
+    {
+     "job": "tick",
+     "weight": 2,
+     "for": "a toggle switches on"
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Alert, Mobile Phone, Notification Tone 02",
+   "source": "epidemic",
+   "id": "b671d57a-4e9e-4b0b-bef3-b8753b5b4f2b",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/b671d57a-4e9e-4b0b-bef3-b8753b5b4f2b/",
+   "length_s": 0.952,
+   "jobs": [
+    {
+     "job": "notification",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "name": "User Interface, Alert, Mobile Phone, Notification Tone 03",
+   "source": "epidemic",
+   "id": "03c269fa-6069-479c-8f01-62f48baed8e7",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/03c269fa-6069-479c-8f01-62f48baed8e7/",
+   "length_s": 0.831,
+   "jobs": [
+    {
+     "job": "notification",
+     "weight": 2
+    }
+   ]
+  },
+  {
+   "name": "Swooshes, Whoosh, Low, Short 01",
+   "source": "epidemic",
+   "id": "abbe24be-7099-4a34-8fbe-6b523f666d35",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/abbe24be-7099-4a34-8fbe-6b523f666d35/",
+   "length_s": 1.523,
+   "jobs": [
+    {
+     "job": "whoosh",
+     "weight": 2,
+     "for": "a push transition; a slow slide"
+    }
+   ]
+  },
+  {
+   "name": "Vehicles, Bicycle, Bicycle Mechanism Fast Sequence 02",
+   "source": "epidemic",
+   "id": "fd4e6b42-aa7f-49a4-bf1a-fc900cba2a07",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/fd4e6b42-aa7f-49a4-bf1a-fc900cba2a07/",
+   "length_s": 5.766,
+   "jobs": [
+    {
+     "job": "flicker",
+     "weight": 2,
+     "for": "text flickers: cut it to the flicker's length"
+    }
+   ]
+  },
+  {
+   "name": "Mechanical, Gears, Bicycle, Freehub, Casette, Ratchet, Dura Ace, Long, CM3",
+   "source": "epidemic",
+   "id": "3c8852a3-fabf-4608-a551-01761f031ff8",
+   "url": "https://www.epidemicsound.com/sound-effects/tracks/3c8852a3-fabf-4608-a551-01761f031ff8/",
+   "length_s": 4.834,
+   "jobs": [
+    {
+     "job": "flicker",
+     "weight": 2,
+     "for": "text flickers: cut it to the flicker's length"
+    }
+   ]
+  },
+  {
+   "name": "CAMERA SHUTTER (ALEXIS_GAMING_CAM)",
+   "source": "pixabay",
+   "id": "346101",
+   "url": "https://pixabay.com/sound-effects/camera-shutter-346101/",
+   "length_s": 7.872,
+   "jobs": [
+    {
+     "job": "text_appears",
+     "weight": 3,
+     "for": "a word or a line comes on screen: one of the best; use it sparingly"
+    }
+   ],
+   "note": "11 takes in one file: the first is used",
+   "start_s": 0.0,
+   "end_s": 1.128
+  },
+  {
+   "name": "sound 1 (Sub_0987654321)",
+   "source": "pixabay",
+   "id": "167181",
+   "url": "https://pixabay.com/sound-effects/sound-1-167181/",
+   "length_s": 0.575,
+   "jobs": [
+    {
+     "job": "abrupt_change",
+     "weight": 3,
+     "for": "a favourite click"
+    }
+   ]
+  },
+  {
+   "name": "KS MOTION METAL HIT (ALEXIS_GAMING_CAM)",
+   "source": "pixabay",
+   "id": "351564",
+   "url": "https://pixabay.com/sound-effects/ks-motion-metal-hit-351564/",
+   "length_s": 1.896,
+   "jobs": [
+    {
+     "job": "riser_short",
+     "weight": 3,
+     "for": "a short swell into a full-screen word"
+    }
+   ]
+  }
+ ]
+}

@@ -43,7 +43,12 @@
 ## The files
 
 - **The starter pack** (`assets/sounds/`, public domain): basic sounds for every job, so the engine works out of the box.
-- **The user's own library** (better): the user says "use my sound effects folder <path>"; run `ee sortsounds "<path>"` once. It hears
+- **The creator's sound pack** (optional, `docs/CREATOR_SOUNDS.md`): the 45 sounds the creator of Engine Edit uses, tested and set up
+  for their jobs (42 from Epidemic Sound, a paid subscription; 3 free). The user downloads them with their own account; then
+  `ee creatorsounds install "<folder>"` puts them FIRST in each job. A sound with `start_s`/`end_s` in `.local/sound_jobs.json`
+  plays only that part (one take of a file with many takes): copy both into the sound in MIX.json. Read its `for` note: it says
+  which event the creator uses it on (a money sound on a money moment).
+- **The user's own library** (better than the starter pack): the user says "use my sound effects folder <path>"; run `ee sortsounds "<path>"` once. It hears
   every file with two CLAP audio models, sorts them into the jobs, and writes `.local/sound_jobs.json`. The user can reorder it, remove
   files, or give a favourite `"weight": 3` (used most). Listen to the first file of each job before the first edit.
 - Never put a sound file in the repository unless its licence allows anyone to share it (CC0 / public domain). Sound sites' licences

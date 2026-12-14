@@ -22,6 +22,8 @@ Talk to your agent:
 - Or all at once: "Edit my video `raw.mp4` in the style of these inspiration videos: `a.mp4`, `b.mp4`, `c.mp4`."
 - "I picked hook 2." / "I put my picks in the YES folders." / "The sound effects are too loud."
 - "Use my sound effects folder `D:\Sounds`." (Better than the starter sounds.)
+- "Use the creator's sounds." The 45 sound effects the creator uses, set up for their jobs ([the list](docs/CREATOR_SOUNDS.md)).
+  Optional: 42 need your own Epidemic Sound subscription; 3 are free. Without them, Engine Edit uses your sounds or the free starter pack.
 - "Update Engine Edit." / "Check Engine Edit."
 
 How an edit goes:
