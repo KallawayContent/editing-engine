@@ -267,9 +267,14 @@ def main():
     with open(fpath, "w") as f:
         f.write(f"[0:v]fps={fps.numerator}/{fps.denominator},select='{sel}',setpts=N/({fps.numerator}/{fps.denominator})/TB,{hdr}format=yuv420p[v]")
     out = os.path.join(a.out_dir, "rough_cut.mp4")
-    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-i", vp, "-filter_complex_script", fpath,
-                        "-map", "[v]", "-map", "1:a", "-r", D["fps"], "-c:v", "libx264", "-crf", str(a.crf), "-preset", "fast",
-                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], capture_output=True, text=True)
+    def enc(opt):
+        return subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-i", vp, opt, fpath,
+                               "-map", "[v]", "-map", "1:a", "-r", D["fps"], "-c:v", "libx264", "-crf", str(a.crf), "-preset", "fast",
+                               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], capture_output=True, text=True)
+    # the filter comes from a file: "-/filter_complex FILE" in ffmpeg 7+ (newer builds dropped -filter_complex_script); older builds: the old option
+    r = enc("-/filter_complex")
+    if r.returncode and ("Unrecognized option" in r.stderr or "not found" in r.stderr.lower()):
+        r = enc("-filter_complex_script")
     if r.returncode:
         raise SystemExit("ffmpeg failed: " + r.stderr[-1500:])
     print(f"-> {out}")

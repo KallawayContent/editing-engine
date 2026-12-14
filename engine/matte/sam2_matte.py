@@ -346,7 +346,7 @@ for i in range(N):
     pa, pI = al, I
 res = dict(video=a.video, start=A, end=B, fps=FPS, shots=[[s + A, e + A] for s, e in shots], refine=a.refine, cut_fix=fixed, hole_fill_frames=nf,
            edge_flicker=round(acc[0] / max(1, acc[1]), 5), still_edge_flicker=round(acc[2] / max(1, acc[3]), 5), flags=flags)
-json.dump(res, open(os.path.join(a.out, "check.json"), "w"), indent=1)
+json.dump(res, open(os.path.join(a.out, "check.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))   # numpy numbers -> plain numbers
 log(f"checks: {len(chk)} frames, {len(flags)} flag(s); edge flicker {res['edge_flicker']}, on still pixels {res['still_edge_flicker']}")
 for f in flags[:20]: print("  ", f)
 if a.strict and flags: sys.exit(1)
