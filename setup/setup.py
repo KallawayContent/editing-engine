@@ -247,8 +247,8 @@ def step_models(a):
     for repo, when in HF_MODELS.items():
         if when == "all" and not a.all_models:
             say(f"  {repo}: downloads on first use (or run the setup with --all-models)"); continue
-        snapshot_download(repo, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.bin"] if "clap" not in repo else
-                          ["*.json", "*.safetensors", "*.txt", "*.model"])
+        # the CLAP repos hold only pytorch_model.bin; SigLIP 2 holds safetensors (no .bin, so no double download)
+        snapshot_download(repo, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.bin"])
         say(f"  {repo}: ready")
     # the word aligner (wav2vec 2.0) lives in TORCH_HOME (models/torch)
     run([sys.executable, "-c", "import sys; sys.path.insert(0, r'%s'); import paths, torchaudio; torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H.get_model(); print('aligner ready')"
