@@ -86,9 +86,13 @@ def scan_python(path, do_text=True, do_faces=True):
     text = []
     if do_text:
         res = _rapid()(img)
-        res = res[0] if isinstance(res, tuple) else res
-        for item in (res or []):
-            box, s, conf = item[0], item[1], float(item[2])
+        if hasattr(res, "txts"):        # rapidocr 3: an output object with boxes, txts, scores
+            items = list(zip(res.boxes if res.boxes is not None else [], res.txts or [], res.scores or []))
+        else:                           # rapidocr-onnxruntime 1.x: ([[box, text, score], ...], elapse)
+            res = res[0] if isinstance(res, tuple) else res
+            items = [(it[0], it[1], it[2]) for it in (res or [])]
+        for box, s, conf in items:
+            conf = float(conf)
             xs = [p[0] for p in box]; ys = [p[1] for p in box]
             text.append({"s": s, "conf": round(conf, 4), "box": [round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))]})
     faces, bodies = [], []
