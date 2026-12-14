@@ -17,6 +17,23 @@ the sound tools and a Remotion project; YOU make the editing decisions by its me
 - Something fails or is missing: `ee doctor`. It names the part and the fix (usually: run the setup again; it skips what is done).
 - "Update engine edit": `ee update`.
 
+## START: guide the user (many users are not technical)
+When the user says "edit my video", "engine edit", "let's start" or anything vague, and has not given BOTH the inspiration video(s) AND
+the raw video, walk them through it in plain words, one step at a time. Never ask them to type a file path.
+1. Run `ee inbox show`. If both folders already hold videos, confirm them ("I see 3 inspiration videos and 1 raw video: ...") and go on.
+2. Otherwise run `ee inbox open` (it opens the inbox folder on their screen) and say, in your own words:
+   "Two things, then I do the rest:
+    1. The videos whose editing style you like: drag them into the folder **inspiration videos** (1 to 8; several of ONE creator is
+       best). You can also paste links (TikTok, Instagram, YouTube) here.
+    2. The video you want edited: drag it into the folder **my raw video** (one file, or all the takes).
+    Then tell me 'done'."
+   Files dragged into this chat are fine too: use those paths. Links: `ee inbox get LINK ...`. A link that fails (some Instagram posts
+   need a login): ask them to save the video and drag the file in.
+3. When both are there: `ee inbox new "<a short name of their video> (<date>)"` moves them into their own project folder, and the
+   method below starts. Tell them what happens next: "First I make one hook for each inspiration video; you pick the best one."
+4. At every stop (pick a hook, fill YES folders, pick a title), say exactly what to do and in which folder (`ee inbox open` style:
+   open the folder for them), then wait.
+
 ## Words (use them with the user)
 - **the inspiration video** = the style to copy. **our video** = the raw footage. **the creator** = the person in our video.
 - **device** = any editing choice you can see or hear (a card, a title, a box, a zoom, a sound, the way a thing comes in).

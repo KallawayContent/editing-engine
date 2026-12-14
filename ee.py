@@ -17,6 +17,7 @@ TOOLS = {
     # name: (script, what it does)
     "doctor":     ("setup/doctor.py", "check that every part of Engine Edit works on this computer"),
     "update":     ("setup/update.py", "download the newest Engine Edit and run the setup again"),
+    "inbox":      ("engine/inbox/inbox.py", "where a new user puts the inspiration videos + the raw video (show / open / get LINK / new NAME)"),
     "analyze":    ("engine/analyze/analyze.py", "break down an inspiration video: shots, text, stems (voice / music / effects), words"),
     "transcribe": ("engine/cut/transcribe.py", "every word of a video with exact times (local whisper + a forced aligner)"),
     "cut":        ("engine/cut/run.py", "raw takes -> a clean cut: best take of each line, no long pauses, no cut inside a word"),

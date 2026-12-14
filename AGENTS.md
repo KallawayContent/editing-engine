@@ -33,9 +33,9 @@ Engine Edit folder. An Intel Mac is not supported.
    - Windows: `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\engine-edit\setup\setup.ps1"`
 4. **Check it**: Mac `~/engine-edit/ee doctor`, Windows `& "$env:USERPROFILE\engine-edit\ee.cmd" doctor`. Every required line must say
    `ok`. A `MISSING` line names its fix; usually: run the setup again.
-5. **Tell the user** (in plain words): Engine Edit is installed; start a NEW agent session so the `engine-edit` skill loads; then give
-   the agent one or more inspiration videos and a raw video, for example: "Edit my video raw.mp4 in the style of these inspiration
-   videos: a.mp4, b.mp4". Ask once for their sound-effects folder and music folder (optional; see `skill/SKILL.md`).
+5. **Tell the user** (in plain words): Engine Edit is installed. Start a NEW agent session (so the `engine-edit` skill loads) and say
+   "edit my video": the agent then opens a folder and shows where to drag the inspiration videos and the raw video. (Or say it all at
+   once: "Edit my video raw.mp4 in the style of these inspiration videos: a.mp4, b.mp4".)
 
 Do not install anything outside the Engine Edit folder except the two skill links. Do not change the user's PATH or shell profile.
 If a step fails, show the user the last lines of the error and the step number; do not invent a workaround that installs system software.

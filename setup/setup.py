@@ -292,6 +292,7 @@ def step_config():
     c.setdefault("output_dir", os.path.join(os.path.expanduser("~"), "Engine Edit Videos"))
     json.dump(c, open(p, "w", encoding="utf-8"), indent=1)
     os.makedirs(c["output_dir"], exist_ok=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, "engine", "inbox", "inbox.py"), "show"], capture_output=True)   # makes the inbox folders
     say(f"  videos go to {c['output_dir']}; your own sound / music folders: tell the agent, or edit {p}")
 
 

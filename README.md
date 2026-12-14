@@ -17,7 +17,9 @@ The install takes 10-30 minutes and needs no admin password. When it is done, st
 
 Talk to your agent:
 
-- "Edit my video `raw.mp4` in the style of these inspiration videos: `a.mp4`, `b.mp4`, `c.mp4`."
+- **"Edit my video."** The agent opens a folder with two folders inside: drag the videos whose editing style you like into
+  **inspiration videos** (or paste TikTok / Instagram / YouTube links), and your footage into **my raw video**. Then say "done".
+- Or all at once: "Edit my video `raw.mp4` in the style of these inspiration videos: `a.mp4`, `b.mp4`, `c.mp4`."
 - "I picked hook 2." / "I put my picks in the YES folders." / "The sound effects are too loud."
 - "Use my sound effects folder `D:\Sounds`." (Better than the starter sounds.)
 - "Update Engine Edit." / "Check Engine Edit."
