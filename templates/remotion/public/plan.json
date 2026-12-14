@@ -1,0 +1,8 @@
+{
+  "width": 1080, "height": 1920, "fps": 30, "frames": 90,
+  "video": "v/cut.mp4", "video_fit": "cover", "video_focus": {"x": 0.5, "y": 0.4},
+  "zooms": [{"from": 45, "to": 90, "scale": 1.15, "x": 0.5, "y": 0.35}],
+  "cards": [{"from": 15, "to": 60, "src": "img/sample.png", "kind": "image", "x": 140, "y": 1100, "w": 800, "h": 450, "radius": 24, "enter": "pop"}],
+  "titles": [{"from": 0, "to": 90, "lines": ["your title here"], "x": 540, "y": 260, "size": 86, "font": "Inter", "color": "white", "weight": 900}],
+  "subtitles": {"words": [{"w": "hello", "f0": 0, "f1": 20}, {"w": "world", "f0": 20, "f1": 45}], "y": 1500, "size": 72, "font": "Inter", "color": "white", "highlight": "#FFE14D"}
+}

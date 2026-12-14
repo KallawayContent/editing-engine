@@ -1,0 +1,3 @@
+# Allowed gate hits: "path:word" (or a bare word for every file). Each line needs a reason after the "#".
+engine/matte/sam2_matte.py:sam   # the function of that name returns the SAM 2 (Segment Anything) mask of a frame; it is not a person's name
+docs/SOUND.md:epidemic   # names a sound site to explain why its files cannot be shared

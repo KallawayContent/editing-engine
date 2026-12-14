@@ -1,0 +1,21 @@
+{
+  "name": "engine-edit-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An Engine Edit video: a Remotion project made from templates/remotion. public/plan.json drives it.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "@remotion/google-fonts": "4.0.539",
+    "remotion": "4.0.539",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "typescript": "5.9.3"
+  }
+}

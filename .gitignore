@@ -1,0 +1,15 @@
+# made by the setup on each computer
+/.venv/
+/.tools/
+/models/
+/.local/
+node_modules/
+skill/ENGINE_PATH.txt
+# made by tools and tests
+__pycache__/
+*.pyc
+.DS_Store
+out/
+renders/
+tests/out/
+*.part

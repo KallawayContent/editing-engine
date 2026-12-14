@@ -1,0 +1,59 @@
+# Engine Edit
+
+**Edit your talking-head video in the style of the videos you love.** Give your AI agent (Claude Code or Codex) one or more
+inspiration videos and your raw video. Engine Edit measures how the inspiration videos are edited, frame by frame (the hook, the titles,
+the cards, the zooms, the B-roll, the sounds, the music), cuts your raw takes, and builds your video in that style.
+
+Everything runs on your own computer. It is free: no paid API, no account, no upload of your footage.
+
+## Install (paste this to your agent)
+
+> Read https://github.com/KallawayContent/engine-edit/blob/main/AGENTS.md and follow it to install Engine Edit on this computer.
+
+You need: a Mac with Apple Silicon (M1 or newer, macOS 14+) or a Windows 10/11 PC, about 12 GB of free disk, and Claude Code or Codex.
+The install takes 10-30 minutes and needs no admin password. When it is done, start a new agent session.
+
+## Use it
+
+Talk to your agent:
+
+- "Edit my video `raw.mp4` in the style of these inspiration videos: `a.mp4`, `b.mp4`, `c.mp4`."
+- "I picked hook 2." / "I put my picks in the YES folders." / "The sound effects are too loud."
+- "Use my sound effects folder `D:\Sounds`." (Better than the starter sounds.)
+- "Update Engine Edit." / "Check Engine Edit."
+
+How an edit goes:
+
+1. **Round 1, the hooks.** One hook for each inspiration video, copied closely with your words. You pick the best one.
+2. **Round 2, the full video**, in the style of the hook you picked: every line that can use one of the inspiration videos' devices gets
+   it (never forced), plus B-roll folders where YOU pick the clips, title options, and a version with and without music.
+3. You give notes; the agent makes the next version.
+
+Tips: 3-8 inspiration videos of ONE creator give the best result (more videos = more editing ideas). Film your raw video in good light.
+
+## What is inside
+
+| Part | What it does | Licence |
+|---|---|---|
+| `engine/cut` | words with exact times (whisper.cpp + a wav2vec 2.0 aligner), the best take of each line, a clean cut | MIT models |
+| `engine/face` | the face on every frame (MediaPipe, YuNet) | Apache-2.0 / MIT |
+| `engine/matte` | the person cut-out for things behind your head (SAM 2) | Apache-2.0 |
+| `engine/qc` | measures the inspiration videos and our render the same way: picture events, text entrances, layout, safe zones, loudness | |
+| `engine/sound` | sound jobs, levels under the voice, the mix; sorts your own sound folder (CLAP) | Apache-2.0 models |
+| `engine/broll` | Pinterest clip-pick folders (logged out), B-roll ranking (SigLIP 2) | Apache-2.0 |
+| `engine/analyze` | the inspiration-video breakdown + stems (rea-video) | Apache-2.0 |
+| `templates/remotion` | the video project the agent builds in (Remotion) | see below |
+| `assets/sounds` | starter sound effects | CC0 (public domain) |
+
+**Remotion** renders the videos. It is free for individuals and for companies of up to 3 people; a bigger company needs a Remotion
+company licence (remotion.dev/license). Fonts are not included: the agent uses fonts you have, or free Google Fonts.
+Third-party details: `NOTICE.md`.
+
+## Uninstall
+
+Delete the Engine Edit folder (`~/engine-edit` or `%USERPROFILE%\engine-edit`) and the skill link `engine-edit` in `~/.claude/skills/`
+and `~/.codex/skills/`. Nothing else was installed.
+
+## Licence
+
+The Engine Edit code is MIT licensed (`LICENSE`). The models and tools it downloads keep their own licences (`NOTICE.md`).

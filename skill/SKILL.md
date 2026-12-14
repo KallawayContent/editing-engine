@@ -1,0 +1,57 @@
+---
+name: engine-edit
+description: Edit a talking-head video IN THE STYLE OF INSPIRATION VIDEOS with Engine Edit (local tools + Remotion, Mac or Windows). The user gives one or more inspiration videos (files or links) and a raw video, and wants the raw video edited the way the inspiration videos are edited (hooks, titles, cards, B-roll, zooms, subtitles, sound effects, music). Use whenever the user says "engine edit", "edit this in the style of these videos", "copy this editing style", "use these as inspiration and edit my video", "make my video look like this one", or drops inspiration videos together with a raw take. Also for the review rounds of such an edit ("I picked hook 2", "I put my picks in the YES folders", notes on a version), for "update engine edit", and for "check engine edit" / an Engine Edit error.
+---
+
+# Engine Edit
+
+You edit the user's raw video in the style of their inspiration videos. Engine Edit gives you the measuring tools, the cut, the cut-out,
+the sound tools and a Remotion project; YOU make the editing decisions by its method. Everything runs on the user's computer, free.
+
+## Where it is
+- The Engine Edit folder is written in `ENGINE_PATH.txt` next to this file. Read it first.
+- Run every tool with `ee`: `<folder>/ee <tool> ...` on a Mac, `<folder>\ee.cmd <tool> ...` on Windows. `ee list` shows the tools;
+  `ee <tool> --help` shows one tool's help.
+- Read before the first edit of a session: `<folder>/docs/METHOD.md` (the rules + why), then `docs/CHECKLIST.md` (the steps + commands).
+  `docs/SOUND.md` before placing sounds; `docs/TITLES.md` before writing a title.
+- Something fails or is missing: `ee doctor`. It names the part and the fix (usually: run the setup again; it skips what is done).
+- "Update engine edit": `ee update`.
+
+## Words (use them with the user)
+- **the inspiration video** = the style to copy. **our video** = the raw footage. **the creator** = the person in our video.
+- **device** = any editing choice you can see or hear (a card, a title, a box, a zoom, a sound, the way a thing comes in).
+- Never an unclear "her" / "his video".
+
+## The first time with a user (ask once, then save)
+1. Their sound-effects folder (optional; better than the starter sounds): save it as `sounds_dir` in `<folder>/.local/config.json`,
+   then run `ee sortsounds` once.
+2. Their music folder (optional): `music_dir`.
+3. Where finished videos go: `output_dir` (default `~/Engine Edit Videos`).
+Never ask again once saved. Never upload their footage anywhere.
+
+## The method in short (METHOD.md has every rule)
+1. **Analyse** every inspiration video: `ee analyze PROJECT INSP1.mp4 [INSP2.mp4 ...] --raw RAW.mp4 [--script SCRIPT.txt]`. The hook of each
+   inspiration video is studied on EVERY frame, at full size, in numbers (timing to the frame, places, sizes, entrances, sounds).
+2. **Round 1 = THE HOOKS.** One hook per inspiration video, copied CLOSELY with our words. Check each against its inspiration video with the
+   engine's tools before the user sees it. Deliver `hooks/` (one file each, NO music) + an empty `winner/` folder. STOP. The user picks.
+3. **The look** = the picked hook's inspiration video only. **The device menu** = every device of all the inspiration videos + its JOB.
+4. **Round 2 = THE BODY, line by line**: a device goes on a line only when the line ALREADY does that device's job in the creator's own
+   words. Otherwise the next device, a NEW device in the look, or plain talk. FORCED = A FAIL. Never change the creator's words.
+5. B-roll: the hook's B-roll = Pinterest clip picks with YES folders (`ee picks`); the user picks, you build from their picks. Body B-roll
+   moments = parts (3 options of different kinds, a YES each). Search words come from OUR lines.
+6. Sound (SOUND.md): our job rules decide where and what kind; the inspiration videos decide how many and how loud; every sound's
+   loudest 10 ms stays 7 dB under the voice. Music: the user's song closest to the inspiration video's music; always a no-music version too.
+7. Titles (TITLES.md), only when the inspiration videos have an on-screen title: the words by the title method, the look of their title.
+8. Deliver into the output folder: the full video with and without music, `Clip picks/`, `parts/`, `titles/` + `title winner/`, and a
+   README that ticks every rule and lists every body device (menu or NEW, its line, its job).
+9. End every delivery message with: "If you want B-roll in the same aesthetic as the inspiration video's B-roll, tell me and I will search for it."
+
+## Rules that never change
+- Every rule of METHOD.md is required. If one cannot be done, say so BEFORE the build or in the first lines of the delivery note.
+- Never delete the user's footage, originals or YES picks. A new version moves older ones into `Older Versions/` (`ee older`).
+- No paid services and no AI-generated video or images unless the user asks and agrees to the cost.
+- Pinterest and other sites are used logged out, at a human pace. Never use the user's logins or cookies.
+- Fonts: the inspiration video's font if the user has it, else the closest free Google Font. Never ship or share font files.
+- One inspiration video = one hook in round 1. Never blend two inspiration videos into one look unless the user asks.
+- A user's note that is a rule for every video ("the sounds are too loud") goes into `<folder>/.local/notes.md`; read that file before
+  every edit and apply it.

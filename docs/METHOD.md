@@ -1,0 +1,83 @@
+# THE METHOD: how Engine Edit edits a video in the style of inspiration videos
+
+Read this before every edit. `skill/SKILL.md` is the short version; this file has the reasons.
+
+## Words
+
+- **The inspiration video(s)**: the videos the user gives as the style to copy. Say "the inspiration video", never "the reference" or "her video".
+- **Our video**: the raw footage we edit. **The creator** = the person in our video. **The creator's line** = one spoken line of our video.
+- **Device**: any editing choice you can see or hear: a picture card, a title, a definition box, a typed phrase, a handwritten word, a
+  sound effect, a zoom, the way a thing comes in or leaves.
+- **The look**: the fonts, colours, card shapes, entrances, exits, pace, music level and sound level of ONE inspiration video.
+
+## Rule 0: every rule is required
+
+No rule here, in `CHECKLIST.md`, `SOUND.md` or `TITLES.md` is skipped or shortened because it seems "close enough" or "too slow".
+If a rule truly cannot be done (a tool fails, a source is blocked), tell the user BEFORE the build, or in the FIRST lines of the delivery
+note. The delivery README ticks every rule: done (with its output file) or not done (why).
+
+## The plan (two rounds)
+
+| # | Step |
+|---|---|
+| P1 | **Group the inspiration videos by creator** (unless the user says otherwise). One creator = one style. 3-8 videos of one creator is best: more videos = a bigger device menu. One video works too. |
+| P2 | **Round 1 = THE HOOKS.** One hook per inspiration video, copied CLOSELY: every frame of its hook (structure, devices, timing to the frame), with our words; sounds by `SOUND.md`. Deliver one file per hook, NO music, plus an empty `winner/` folder. The user drags the best hook into `winner/` (or names it). Stop and wait. |
+| P3 | **The look** = the picked hook's inspiration video ONLY. Every device of our body wears this look. (A body where each device kept its own inspiration video's look looked scattered.) |
+| P4 | **The device menu** = every device of ALL the creator's inspiration videos, each with its JOB (what it does for the words: "labels each step of a list", "defines the key word", "shows a change from one state to another", "shows the thing that is named") and its measurements. Write it to the project as `MENU.md`. |
+| P5 | **Round 2 = THE BODY, line by line.** For each of the creator's lines ask: "does this line fit this device?" It fits only when the line ALREADY does the device's job in the creator's own words. Never change, add or stretch the creator's words to make a device fit. Fits -> the device, in the look. No -> the next device of the menu. No device fits but the line has a job (a step, a new term, a number, a story moment, a contrast) -> BUILD A NEW DEVICE from the look's parts. The line has no job -> plain talk (the inspiration videos have plain talk too). |
+| P6 | **The count**: close to the picked inspiration video's devices per minute (`ee events` counts them). A target, not a quota. Never put a device on a line with no job to reach the number. |
+| P7 | **Sound**: see `SOUND.md` (our job rules decide where and what kind; the inspiration videos decide how many and how loud; a ceiling keeps every sound under the voice). |
+| P8 | **The sound list of an inspiration video is measured**, not read from one tool: rea-video's list + `ee refsounds` (a sound at each picture event) + a scan of the effects stem. rea-video alone misses sounds, sometimes the loudest one. |
+| P9 | **The delivery README** lists every device of our body: from the menu or NEW, the line it sits on, its job. The user can check each one. |
+| P10 | **Titles**: only when the inspiration videos have an on-screen title that is not the spoken words. The words come from `TITLES.md`; the look is the inspiration video's title. Round 1: one title per hook. Round 2: 6-10 title options on the picked hook + an empty `title winner/` folder. |
+
+**FORCED = A FAIL.** Examples of forcing: a definition box on a word the creator never defines; an "A -> B" change graphic on a line with
+no change in the creator's words; a chart on a line that has no number.
+
+## Analysis rules (do these on every inspiration video)
+
+| # | Rule | Why |
+|---|---|---|
+| A1 | Run `ee analyze` first (rea-video breakdown + stems + words + faces + picture events). Then measure what it does not: fonts, frame-level entrances, layouts, the grade. Check its claims that change the edit. | rea-video gives a good start; it misses music beds and sounds. |
+| A2 | **The hook gets the deepest pass: EVERY frame** of the whole hook (to the first body beat), at the file's real frame rate. Never every 2nd or 3rd frame. | Pictures that cut in on frame 7 were missed by a pass that read every 3rd frame. |
+| A3 | A move is measured as a CURVE (position or size on every frame), never as an average speed. | An average hid a 40 % zoom that happened mostly in the first second. |
+| A4 | Every element gets an entrance and an exit strip at the full frame rate (from the frame before it shows until it is still). | Entrances (a rise + fade, a flicker) are invisible on a 2-frames-a-second strip. |
+| A5 | **Our render is measured with the same tools** and compared with the inspiration video before the user sees it (`ee events pair`, `ee ink pair`, `ee layoutdiff`). | A zoom that was too small and too even passed by eye. |
+| A6 | Read the frame rate from the file. Never assume it. | "2997/125" is 23.976 fps, not 29.97: every time label was 25 % off. |
+| A7 | Look at FULL SIZE: a 2-4x zoom crop of every hook element and a "surface" line (flat / texture / grain / gradient / outline / glow). | Scratched title letters and paper grain were invisible on small strips. |
+| A8 | Layout by numbers: every element's box against anchors (frame edges, the face, a split line), in the inspiration video AND in our render (`ee layoutdiff`). | "At the bottom of the top half" hid a 20 px gap. |
+| A9 | Face framing by numbers (`ee faces`): the face top, chin and size in each inspiration shot; our framing matches those numbers. | The creator sat far lower in the frame than the inspiration creator. |
+| A10 | Keep OUR footage's shape. A device built around footage of another aspect copies its ROLE, not its crop. | A 9:16 take cropped into a 16:9 interview band was far too zoomed in. |
+
+## Edit rules
+
+| # | Rule |
+|---|---|
+| E1 | **Hooks first.** The user sees only the hooks in round 1. The full video comes after the pick, in that hook's style. |
+| E2 | **Motion with a reason.** Never add motion to a whole class of things by habit (every subtitle rises). Motion at a point where it helps (a key word, a reveal, the hook, a payoff) is fine. Name the reason of each added move. |
+| E3 | **Colour: grade only a distinct look, and only slightly.** Grade the B-roll only when all the inspiration creator's B-roll shares one distinct grade; else no grade. Each picture keeps its own brightness. |
+| E4 | **One camera is fine**: punch-ins make the "second angle". A shot the raw footage cannot make (a wide shot from a close-up) is skipped. |
+| E5 | **Motion graphics = their style + our words.** Make a style sheet of their graphics (line weights, colours, fonts, how each element builds, the sound). Our graphic shows what OUR creator says, every label from our transcript, no invented words. A graphic only where the inspiration video uses one for that kind of moment. The inspiration video has none -> we add none. |
+| E6 | Never show the same fact twice (a title with the number AND a graphic with the number). |
+| E7 | A graphic's sound stops when the graphic visibly stops (a counter, a bar). Every visible animation that carries the moment gets an audible sound as long as the animation. |
+
+## B-roll rules
+
+| # | Rule |
+|---|---|
+| B1 | **Sources, in this order**: the user's own library; the REAL thing the line names (the official page, post or video); graphics built in Remotion (a headline, a post, a number, a chart card); Pinterest (logged out); a YouTube moment; stock sites last. |
+| B2 | No AI-made video for B-roll unless the user asks for it (it costs money and looks generated). |
+| B3 | A mix, not one kind: built graphics AND real B-roll in the same video. |
+| B4 | No repeated source in one video (one site, page or brand only once). Prefer a well-known name over a random tool. |
+| B5 | **The hook's B-roll = clip picks**: after the hook pick, 3-5 Pinterest searches in the hook's vibe (`ee picks`), about 25 videos + 35 pictures each, a `YES` folder each. The user drags what they like into `YES`; the hook versions are built from their YES picks only. |
+| B6 | **Body B-roll = parts**: each B-roll moment gets 3 options of DIFFERENT kinds (a built card, a real page or clip, a Pinterest clip), each with its own `YES` folder. |
+| B7 | **Search words come from OUR line** (its words and its idea), 2-3 words ("content creator aesthetic"). The inspiration video's B-roll subjects or look are copied only when the user asks for it. After every delivery, offer it in one line: "If you want B-roll in the same aesthetic as the inspiration video's B-roll, tell me and I will search for it." |
+| B8 | One steady shot per B-roll moment (no clip that cuts inside itself). No clip with burned-in text unless the text is the point. |
+
+## Delivery
+
+- A new folder per video in the output folder (`.local/config.json` "output_dir"): `<our video> (<date>)/`.
+- Round 1: `hooks/` (one file per hook, no music) + an empty `winner/`.
+- Round 2: the full video WITH and WITHOUT music, `Clip picks/` (the hook's searches, a YES each), `titles/` + an empty `title winner/`
+  (when P10 applies), `parts/` (each body moment, a YES each), and `README.md` (the rule ticks + the device list of P9).
+- A new version moves the old one into `Older Versions/` (`ee older`). Never delete the user's footage, originals or YES picks.

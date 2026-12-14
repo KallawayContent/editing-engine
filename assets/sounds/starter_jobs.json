@@ -1,0 +1,65 @@
+{
+ "abrupt_change": [
+  "abrupt_change/kenney_switch2.wav",
+  "abrupt_change/kenney_switch4.wav",
+  "abrupt_change/kenney_switch26.wav"
+ ],
+ "select": [
+  "select/kenney_confirmation_003.wav",
+  "select/kenney_toggle_002.wav",
+  "select/kenney_click_002.wav"
+ ],
+ "tick": [
+  "tick/kenney_toggle_002.wav",
+  "tick/kenney_tick_002.wav",
+  "tick/kenney_select_002.wav"
+ ],
+ "glitch": [
+  "glitch/kenney_error_008.wav",
+  "glitch/kenney_error_007.wav",
+  "glitch/kenney_error_004.wav"
+ ],
+ "impact": [
+  "impact/kenney_impact_soft_heavy_003.wav",
+  "impact/kenney_impact_soft_medium_004.wav",
+  "impact/kenney_impact_soft_heavy_000.wav"
+ ],
+ "whoosh": [
+  "whoosh/made_whoosh_1.wav",
+  "whoosh/made_whoosh_2.wav",
+  "whoosh/made_whoosh_3.wav"
+ ],
+ "riser_short": [
+  "riser_short/made_riser_short_1.wav",
+  "riser_short/made_riser_short_2.wav"
+ ],
+ "riser_long": [
+  "riser_long/made_riser_long_1.wav"
+ ],
+ "riser_hit": [
+  "riser_hit/made_riser_hit_1.wav"
+ ],
+ "text_appears": [
+  "text_appears/made_shutter_soft.wav",
+  "text_appears/made_shutter_quick.wav"
+ ],
+ "big_appears": [
+  "big_appears/made_shutter_big.wav",
+  "big_appears/made_shutter_deep.wav"
+ ],
+ "typing": [
+  "typing/made_typing_3.wav",
+  "typing/made_typing_1.wav",
+  "typing/made_typing_2.wav"
+ ],
+ "count_up": [
+  "count_up/made_counter_ticks.wav",
+  "count_up/made_counter_flip.wav"
+ ],
+ "flicker": [
+  "flicker/made_flicker_1.wav"
+ ],
+ "flash_cut": [
+  "flash_cut/made_flash_1.wav"
+ ]
+}

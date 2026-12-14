@@ -1,0 +1,60 @@
+# The Engine Edit test: a clean Windows PC and a clean Mac (GitHub's runners) run the real setup, then the end-to-end smoke test.
+# Free on a public repository. Start it by hand (Actions > test > Run workflow) or by a push that changes the code.
+name: test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["engine/**", "setup/**", "templates/**", "tests/**", "ee.py", "ee", "ee.cmd", ".github/workflows/test.yml"]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: no private names or paths
+        run: python3 release/check_private.py
+  install-and-run:
+    needs: gate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: setup (Windows, PowerShell 5.1 like a normal PC)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File setup\setup.ps1
+      - name: setup (Mac)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: sh setup/setup.sh
+      - name: doctor (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: ee.cmd doctor
+      - name: doctor (Mac)
+        if: runner.os == 'macOS'
+        run: ./ee doctor
+      - name: smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: ee.cmd tests\smoke.py tests\out
+      - name: smoke test (Mac)
+        if: runner.os == 'macOS'
+        run: ./ee tests/smoke.py tests/out
+      - name: keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ matrix.os }}
+          path: |
+            tests/out/results.json
+            tests/out/doctor.json
+            tests/out/renderproj/renders/*.mp4
+            tests/out/renderproj/renders/*.log
+            tests/out/project/logs/*
+            tests/out/qc/*.json
+          if-no-files-found: ignore
