@@ -74,11 +74,14 @@ Never ask again once saved. Never upload their footage anywhere.
 ## The method in short (METHOD.md has every rule)
 1. **Analyse** every inspiration video: `ee analyze PROJECT INSP1.mp4 [INSP2.mp4 ...] --raw RAW.mp4 [--script SCRIPT.txt]`. The hook of each
    inspiration video is studied on EVERY frame, at full size, in numbers (timing to the frame, places, sizes, entrances, sounds).
+   Measure each device from its entrance to its EXIT (METHOD A11): how it moves while it stays (growth, drift, scroll), how long it stays.
 2. **Round 1 = THE HOOKS.** One hook per inspiration video, copied CLOSELY with our words. Check each against its inspiration video with the
    engine's tools before the user sees it. Deliver `hooks/` (one file each, NO music) + an empty `winner/` folder. STOP. The user picks.
 3. **The look** = the picked hook's inspiration video only. **The device menu** = every device of all the inspiration videos + its JOB.
 4. **Round 2 = THE BODY, line by line**: a device goes on a line only when the line ALREADY does that device's job in the creator's own
    words. Otherwise the next device, a NEW device in the look, or plain talk. FORCED = A FAIL. Never change the creator's words.
+   Every card keeps the inspiration video's hold motion; nothing stays on screen much longer than the inspiration video keeps it. Before
+   delivery, `ee still INSPIRATION.mp4 OURS.mp4 --zone <graphics zone>` must pass (ours never stands still much longer than theirs).
 5. B-roll: the hook's B-roll = Pinterest clip picks with YES folders (`ee picks`); the user picks, you build from their picks. Body B-roll
    moments = parts (3 options of different kinds, a YES each). Search words come from OUR lines.
 6. Sound (SOUND.md): our job rules decide where and what kind; the inspiration videos decide how many and how loud; every sound's

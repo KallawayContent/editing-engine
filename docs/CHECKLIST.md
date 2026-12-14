@@ -18,6 +18,8 @@
 - [ ] The hook window of each inspiration video, EVERY frame (METHOD.md A2): extract frames at the file's real rate, look at them at full
       size, write the device list of the hook (what appears, on which frame, where, how it enters and leaves, its sound).
 - [ ] Text entrances: `ee ink trace ref/rN.mp4 --at T`. Layout: `ee layoutdiff` (after the first render). Moves: positions per frame.
+- [ ] THE HOLD of every device (METHOD A11): its box per frame from the entrance to the exit (growth, drift), its content (scroll, count,
+      label events), and how long it stays. Write a HOLD line next to each device's entrance; the longest appearance of each device.
 - [ ] Music: the music stem's level under the voice (`ee levels bed ref/rea/rN/stems T0 T1`) and the closest song in the user's music
       folder (`ee music ref/rea/rN/stems/music.wav T0 T1 - PROJECT/music_rN.json`).
 - [ ] Write `MENU.md` (every device of every inspiration video + its JOB + its measurements) and, when titles apply, the title's look.
@@ -47,7 +49,8 @@
 - [ ] Body B-roll moments: parts with 3 options of different kinds (a built card, a real page or clip, a Pinterest clip), each with a YES.
 - [ ] Titles (when the inspiration video has one): 6-10 options on the picked hook in `titles/` + an empty `title winner/` (TITLES.md).
 - [ ] Music: the closest song from the user's folder, at the measured bed level. Mix: `ee mix` (two mixes: with and without music).
-- [ ] Render the full video, then QC: `ee qc` (safe zones, text on text, faces covered, sounds, loudness), `ee events pair` on the hook.
+- [ ] Render the full video, then QC: `ee qc` (safe zones, text on text, faces covered, sounds, loudness), `ee events pair` on the hook,
+      `ee still ref/rN.mp4 renders/full.mp4 --zone <graphics zone>` (FAIL = ours stands still much longer than the inspiration video).
 - [ ] Deliver: the full video with music + without music, `Clip picks/`, `parts/` (`ee parts`), `titles/` + `title winner/`, README.md
       (every rule ticked; every body device: menu or NEW, its line, its job). `ee older "<delivery>"` moves older versions away.
 - [ ] End the message with the B-roll offer (METHOD.md B7).

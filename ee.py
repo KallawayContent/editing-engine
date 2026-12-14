@@ -28,6 +28,7 @@ TOOLS = {
     "events":     ("engine/qc/events.py", "when each picture / card / full-frame cut-in happens (scan one video or pair two)"),
     "ink":        ("engine/qc/ink_trace.py", "how each text comes in: cut, fade, flicker, type-on, rise"),
     "layoutdiff": ("engine/qc/layout_diff.py", "places, sizes and gaps: the inspiration video vs ours"),
+    "still":      ("engine/qc/still_time.py", "how long the graphics stand still: the inspiration video vs ours (FAIL = ours much longer)"),
     "qc":         ("engine/qc/qc.py", "the QC of a render: safe zones, text touching text, faces covered, sounds, loudness"),
     "ocr":        ("engine/ocr/visionscan.py", "text lines + faces on images (Apple Vision on a Mac, RapidOCR on Windows)"),
     "refsounds":  ("engine/sound/event_sounds.py", "is there a sound at each picture event of the inspiration videos"),

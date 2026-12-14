@@ -158,6 +158,20 @@ def s_events(c):
     j = json.load(open(out, encoding="utf-8")); return f"{len(j['events'])} picture events at {j['fps']:.2f} fps"
 
 
+@step("still")
+def s_still(c):
+    # a moving video vs itself passes; a video that freezes for 4 s fails (ee still exit 1)
+    mv, fz = os.path.join(c["out"], "still_moving.mp4"), os.path.join(c["out"], "still_frozen.mp4")
+    ff("-f", "lavfi", "-i", "testsrc2=size=360x640:rate=30:duration=5", "-pix_fmt", "yuv420p", mv)
+    ff("-f", "lavfi", "-i", "testsrc2=size=360x640:rate=30:duration=1", "-loop", "1", "-t", "4", "-i", os.path.join(HERE, "fixtures", "portrait.jpg"),
+       "-filter_complex", "[1:v]scale=360:640,setsar=1,fps=30,format=yuv420p[b];[0:v]setsar=1,format=yuv420p[a];[a][b]concat=n=2:v=1[v]", "-map", "[v]", fz)
+    ok = ee("still", mv, mv, check=False); bad = ee("still", mv, fz, "--out", os.path.join(c["out"], "still.json"), check=False)
+    if ok.returncode != 0 or bad.returncode != 1:
+        raise RuntimeError(f"moving vs moving exit {ok.returncode} (want 0), frozen exit {bad.returncode} (want 1): {bad.stdout[-400:]}{bad.stderr[-400:]}")
+    j = json.load(open(os.path.join(c["out"], "still.json"), encoding="utf-8"))
+    return f"the frozen video fails: longest still {j['ours']['longest_s']} s"
+
+
 @step("zoom")
 def s_zoom(c):
     out = os.path.join(c["out"], "zoomplan.json")
@@ -337,7 +351,7 @@ def main():
     if ctx["only"]:
         ctx["only"].add("make video")
     print(f"Engine Edit smoke test on {paths.machine()}, Python {sys.version.split()[0]}", flush=True)
-    for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_zoom, s_matte, s_sort, s_creator, s_music, s_mix, s_analyze,
+    for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_still, s_zoom, s_matte, s_sort, s_creator, s_music, s_mix, s_analyze,
                s_render, s_qc, s_older, s_pin):
         fn(ctx)
     json.dump(results, open(os.path.join(ctx["out"], "results.json"), "w", encoding="utf-8"), indent=1)
