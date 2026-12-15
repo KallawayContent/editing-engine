@@ -257,6 +257,8 @@ def s_trials(c):
     out = ee("trials", "judge", tj, "--json", "--log").stdout
     if "SURE WINNER: version 2" not in out:
         raise RuntimeError("version 2 should win: " + out)
+    if "NEW normal reel" not in out.split("HOW TO SHARE:")[-1][:80]:
+        raise RuntimeError("read at 72 h, the winner should go out as a new normal reel: " + out)
     for v, (views, skip, watch) in zip(j["versions"], ((140, 48.0, 9100), (132, 44.5, 9000), (150, 47.0, 8800))):
         v["metrics"] = dict(views=views, skip_rate_pct=skip, avg_watch_ms=watch, hours=24)
     json.dump(j, open(tj, "w", encoding="utf-8"), indent=1)
@@ -265,7 +267,19 @@ def s_trials(c):
     h = ee("trials", "history").stdout
     if "hook" not in h:
         raise RuntimeError("the history should list the hook changes: " + h)
-    return "versions file, times, sure winner on 1,400 views, no winner on 140 views, history"
+    rd = os.path.join(c["out"], "repost_delivery"); os.makedirs(rd, exist_ok=True)
+    rj = os.path.join(rd, "trials", "trials.json")
+    if os.path.exists(rj):
+        os.remove(rj)
+    if ee("trials", "new", rd, files[0], "--change", "repost: new hook", check=False).returncode == 0:
+        raise RuntimeError("a repost trial without --posted should be refused")
+    ee("trials", "new", rd, files[0], "--change", "repost: new hook + new B-roll", "--posted", "https://example.com/reel/1")
+    r = json.load(open(rj, encoding="utf-8"))
+    r["versions"][0]["metrics"] = dict(views=31, skip_rate_pct=60.0, avg_watch_ms=4000, hours=30)
+    json.dump(r, open(rj, "w", encoding="utf-8"), indent=1)
+    if "LIKELY FLAGGED" not in ee("trials", "judge", rj).stdout:
+        raise RuntimeError("31 views at 30 h on a repost trial should read as LIKELY FLAGGED")
+    return "versions file, times, sure winner on 1,400 views (a new reel at 72 h), no winner on 140 views, history, repost flag"
 
 
 @step("music")

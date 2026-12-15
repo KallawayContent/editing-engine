@@ -2,6 +2,13 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.15.3
+- New: give a posted video a second life. Bring a video you already posted that did well: the engine re-edits it in a new way
+  (a new opening, most of the picture new, ideas from what works in your niche now) and posts it as a trial reel to people who
+  never saw it. It warns you when Instagram seems to treat the re-edit as a copy.
+- Changed: trial reels are read at 24 hours, and the winner is shared before 48 hours. After 48 hours the engine posts the winner
+  as a new normal reel, because a late share reaches few followers.
+
 ## 2026.12.15.2
 - The new name: your editing engine (the folder `~/editing-engine`, the skill `editing-engine`).
 

@@ -1,11 +1,15 @@
 """trials.py new | schedule | judge | history -- INSTAGRAM TRIAL REELS: the versions file, the posting times, the winner (engine/trials).
 
 A trial reel goes only to people who do not follow the account. Editing Engine posts 2-5 versions of one video as trial reels (each version
-differs in the first 2-3 s), reads their numbers, and names the one version to share to followers. The whole method: docs/TRIALS.md.
+differs in the first 2-3 s), reads their numbers, and names the one version to share to followers. It also posts ONE re-edit of a video
+that is already posted (a repost trial: "repost: ..." as its change), and warns when its numbers look like a duplicate flag.
+The whole method: docs/TRIALS.md.
 
   ee trials new DELIVERY VERSION1.mp4 VERSION2.mp4 [...] [--change "hook: inspiration video 2" ...]
         writes DELIVERY/trials/trials.json: one entry per version (file, length, its one change, and empty fields for the caption,
         the post id, the posting time and the numbers). Version 1 = the user's first pick. One --change per file, in the same order.
+  ee trials new DELIVERY REEDIT.mp4 --change "repost: new hook + new B-roll" --posted "<link or file of the posted video>"
+        a repost trial: one file is allowed, and "posted" names the video it re-edits.
   ee trials schedule --count 3 --start "2026-12-16 18:00" [--gap-hours 3] [--per-day 2]
         the posting times in this computer's time zone (ISO 8601 with the offset: give them to the posting service as scheduledFor).
         Version i goes on day i // per-day, gap-hours after the one before it on the same day. More than 5 a day is refused;
@@ -13,10 +17,13 @@ differs in the first 2-3 s), reads their numbers, and names the one version to s
   ee trials judge DELIVERY/trials/trials.json [--log] [--json]
         compares the versions on the 3-SECOND HOLD (100 - skip rate) and the AVERAGE WATCH TIME (as a share of the length):
           SURE WINNER    P(best hold) >= 0.90, at least 2 points of hold over the next version, watch share not more than 5 % under
-                         the best other version, views at least half of the most-viewed version, every version 1,000+ views,
-                         read 72 h or more after posting.
+                         the best other version, views at least half of the most-viewed version, every version 300+ views,
+                         read 24 h or more after posting.
           LEAN           the same gaps with P(best hold) >= 0.75, or a sure winner on too few views or too early. Not proof.
           NO DIFFERENCE  nothing passes: share the user's favourite (version 1).
+        HOW TO SHARE: read by 48 h after posting = "Share to everyone" in the app (it keeps its views and comments). Later than
+        48 h = post the same file again as a NEW normal reel (a late share reaches few followers).
+        One repost trial: no winner; under 50 views at 24 h = LIKELY FLAGGED as a duplicate (never post that edit again).
         Raw views never decide (they jump by chance). --log adds the test to .local/trials_log.jsonl; --json writes the verdict into
         trials.json ("result").
   ee trials history
@@ -24,7 +31,7 @@ differs in the first 2-3 s), reads their numbers, and names the one version to s
         ":" in each version's change) won how often.
 
 Numbers per version, in trials.json "metrics" (from the posting service, or typed from the Instagram app's insights):
-  {"views": 1200, "skip_rate_pct": 41.5, "avg_watch_ms": 9300, "hours": 72}   (shares, saves, likes, comments: kept, not judged)
+  {"views": 1200, "skip_rate_pct": 41.5, "avg_watch_ms": 9300, "hours": 24}   (shares, saves, likes, comments: kept, not judged)
 Licence: Python standard library (+ ffprobe for the length)."""
 import datetime as dt
 import json
@@ -37,7 +44,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import paths  # noqa: E402
 
 LOG = os.environ.get("EE_TRIALS_LOG") or os.path.join(paths.LOCAL, "trials_log.jsonl")
-SURE_P, LEAN_P, MIN_GAP, WATCH_TOL, MIN_VIEWS, MIN_HOURS, DRAWS = 0.90, 0.75, 0.02, 0.95, 1000, 72, 20000
+SURE_P, LEAN_P, MIN_GAP, WATCH_TOL, MIN_VIEWS, MIN_HOURS, DRAWS = 0.90, 0.75, 0.02, 0.95, 300, 24, 20000
+SHARE_BY_H, FLAG_VIEWS = 48, 50
 
 
 def arg(a, name, default=None):
@@ -57,14 +65,21 @@ def cmd_new(a):
     if len(a) < 3:
         sys.exit("ee trials new DELIVERY VERSION1.mp4 VERSION2.mp4 [...] [--change TEXT ...]")
     D = os.path.abspath(a[0])
-    files, changes, i = [], [], 1
+    files, changes, posted, i = [], [], "", 1
     while i < len(a):
         if a[i] == "--change" and i + 1 < len(a):
             changes.append(a[i + 1]); i += 2
+        elif a[i] == "--posted" and i + 1 < len(a):
+            posted = a[i + 1]; i += 2
         else:
             files.append(os.path.abspath(a[i])); i += 1
-    if len(files) < 2:
-        sys.exit("a trial needs 2 or more versions")
+    repost = bool(posted) or (len(changes) == 1 and kind(changes[0]) == "repost")
+    if repost and len(files) != 1:
+        sys.exit("a repost trial is ONE re-edit of a posted video (docs/TRIALS.md, 'Re-edit a posted video')")
+    if repost and not posted:
+        sys.exit('name the posted video it re-edits: --posted "<link or file>"')
+    if not repost and len(files) < 2:
+        sys.exit("a trial needs 2 or more versions (or one re-edit of a posted video: --posted)")
     if len(files) > 5:
         sys.exit("at most 5 versions of one video (the account's trial limit; docs/TRIALS.md)")
     for f in files:
@@ -79,8 +94,10 @@ def cmd_new(a):
         vs.append(dict(n=n, file=os.path.relpath(f, D) if f.startswith(D + os.sep) else f, length_s=length_s(f),
                        change=changes[n - 1] if n <= len(changes) else ("the user's first pick" if n == 1 else f"version {n}"),
                        caption="", status="made", post_id="", scheduled_for="", metrics={}))
-    json.dump(dict(video=os.path.basename(D), made=dt.datetime.now().astimezone().isoformat(timespec="seconds"), versions=vs),
-              open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    doc = dict(video=os.path.basename(D), made=dt.datetime.now().astimezone().isoformat(timespec="seconds"), versions=vs)
+    if repost:
+        doc["posted"] = posted
+    json.dump(doc, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"wrote {out}: {len(vs)} versions")
     for v in vs:
         print(f"  {v['n']}  {v['length_s']} s  {v['change']}  ({v['file']})")
@@ -105,6 +122,8 @@ def cmd_schedule(a):
 def judge(doc):
     vs = [v for v in doc["versions"] if (v.get("metrics") or {}).get("views") is not None
           and (v.get("metrics") or {}).get("skip_rate_pct") is not None]
+    if doc.get("posted"):
+        return judge_repost(doc, vs)
     if len(vs) < 2:
         return dict(verdict="NO NUMBERS", winner=None, note="numbers for 2 or more versions are needed (views + skip rate)", rows=[])
     rng = random.Random(7)
@@ -146,7 +165,31 @@ def judge(doc):
     else:
         verdict, win = "NO DIFFERENCE", None
         notes.append("share the user's favourite (version 1)")
-    return dict(verdict=verdict, winner=win, hold_gap_points=round(gap * 100, 1), note="; ".join(notes), rows=rows)
+    if hrs and max(hrs) > SHARE_BY_H:
+        how = (f"over {SHARE_BY_H} h after posting: post that version again as a NEW normal reel "
+               "(a late 'Share to everyone' reaches few followers)")
+    else:
+        how = (f"'Share to everyone' in the Instagram app before {SHARE_BY_H} h after posting "
+               f"(after that, post it as a NEW normal reel)")
+    return dict(verdict=verdict, winner=win, hold_gap_points=round(gap * 100, 1), note="; ".join(notes), how=how, rows=rows)
+
+
+def judge_repost(doc, vs):
+    """One re-edit of a posted video: no winner to pick. Warn when the numbers look like a duplicate flag."""
+    if not vs:
+        return dict(verdict="NO NUMBERS", winner=None, note="numbers are needed (views + skip rate)", rows=[])
+    m = vs[0]["metrics"]; views = int(m["views"]); hours = m.get("hours")
+    row = dict(n=vs[0]["n"], change=vs[0].get("change", ""), views=views,
+               hold=round(max(0.0, min(1.0, 1 - float(m["skip_rate_pct"]) / 100)), 4), watch_share=None, hours=hours, p_best=1.0)
+    if hours is None or hours < MIN_HOURS:
+        verdict, note = "TOO EARLY", f"read again at {MIN_HOURS} h after posting"
+    elif views < FLAG_VIEWS:
+        verdict, note = "LIKELY FLAGGED", (f"under {FLAG_VIEWS} views at {hours} h: Instagram most likely saw it as a copy of "
+                                           f"{doc['posted']}. Never post this edit again. Ask the user to open the trial in the "
+                                           "app: a notice 'looks like something you shared before' confirms it")
+    else:
+        verdict, note = "RUNNING", "not flagged. A repost trial stays a trial: its followers saw the original"
+    return dict(verdict=verdict, winner=None, note=note, how="", rows=[row])
 
 
 def cmd_judge(a):
@@ -159,6 +202,8 @@ def cmd_judge(a):
         ws = f"{x['watch_share'] * 100:.1f}" if x["watch_share"] is not None else "-"
         print(f"{x['n']:>3}  {x['views']:>7}  {x['hold'] * 100:6.1f}  {ws:>7}  {x['p_best']:7.3f}  {x['change']}")
     print(f"== {r['verdict']}" + (f": version {r['winner']}" if r["winner"] else "") + (f"  ({r['note']})" if r["note"] else ""))
+    if r.get("how") and r["verdict"] in ("SURE WINNER", "LEAN", "NO DIFFERENCE"):
+        print("== HOW TO SHARE:", r["how"])
     stamp = dt.datetime.now().astimezone().isoformat(timespec="seconds")
     if "--json" in a:
         doc["result"] = dict(r, judged=stamp)
