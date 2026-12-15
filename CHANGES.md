@@ -2,6 +2,14 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.15.4
+- New: the 24-hour check. After your trial reels go out, your computer checks their numbers 24 hours later by itself. You choose once:
+  the engine posts the winner as a normal reel for you (only when one version clearly wins), or it tells you the results and you pick.
+  It needs your Zernio API key once (`ee trials key` asks for it in a hidden box).
+- New: comment-to-DM. The engine asks if you have something to plug (a free guide, a newsletter, a product, a link) and sets up the
+  comment keyword, the DM and the call to action in the video for you. You test it before it goes on.
+- Changed: the versions of one trial test now go out on the same day, 3 hours apart.
+
 ## 2026.12.15.3
 - New: give a posted video a second life. Bring a video you already posted that did well: the engine re-edits it in a new way
   (a new opening, most of the picture new, ideas from what works in your niche now) and posts it as a trial reel to people who

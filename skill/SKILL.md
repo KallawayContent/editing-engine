@@ -1,6 +1,6 @@
 ---
 name: editing-engine
-description: Edit a talking-head video IN THE STYLE OF INSPIRATION VIDEOS with Editing Engine (local tools + Remotion, Mac or Windows). The user gives one or more inspiration videos (files or links) and a raw video, and wants the raw video edited the way the inspiration videos are edited (hooks, titles, cards, B-roll, zooms, subtitles, sound effects, music). Use whenever the user says "editing engine", "edit this in the style of these videos", "copy this editing style", "use these as inspiration and edit my video", "make my video look like this one", or drops inspiration videos together with a raw take. Also when the user edits their own videos (or has an editor) and wants feedback on a video and recommended changes ("give me feedback", "feedback on my video", "recommend changes", "notes for my editor", "what should I change in this video"). Also for the review rounds of such an edit ("I picked hook 2", "I put my picks in the YES folders", notes on a version), for Instagram trial reels of an edit ("trial reels", "test my hooks", "make variations of this hook", "post these as trials", "check my trials", "re-edit my old video", "repost this as a trial reel"), for scheduled posting and comment-to-DM through Zernio ("schedule this post", "post this on Tuesday", "comment to DM", "DM automation"), for "create my aesthetic" (the free aesthetic builder), for "update editing engine", and for "check editing engine" / an Editing Engine error.
+description: Edit a talking-head video IN THE STYLE OF INSPIRATION VIDEOS with Editing Engine (local tools + Remotion, Mac or Windows). The user gives one or more inspiration videos (files or links) and a raw video, and wants the raw video edited the way the inspiration videos are edited (hooks, titles, cards, B-roll, zooms, subtitles, sound effects, music). Use whenever the user says "editing engine", "edit this in the style of these videos", "copy this editing style", "use these as inspiration and edit my video", "make my video look like this one", or drops inspiration videos together with a raw take. Also when the user edits their own videos (or has an editor) and wants feedback on a video and recommended changes ("give me feedback", "feedback on my video", "recommend changes", "notes for my editor", "what should I change in this video"). Also for the review rounds of such an edit ("I picked hook 2", "I put my picks in the YES folders", notes on a version), for Instagram trial reels of an edit ("trial reels", "test my hooks", "make variations of this hook", "post these as trials", "check my trials", "re-edit my old video", "repost this as a trial reel", "set up comment to DM"), for scheduled posting and comment-to-DM through Zernio ("schedule this post", "post this on Tuesday", "comment to DM", "DM automation"), for "create my aesthetic" (the free aesthetic builder), for "update editing engine", and for "check editing engine" / an Editing Engine error.
 ---
 
 # Editing Engine
@@ -73,9 +73,14 @@ style."), then start.
   video's raw footage; read docs/TRIALS.md "Re-edit a posted video" first (the re-edit must be new enough not to count as a copy).
 
 ### 3. The first-time choices
-"The first time with a user" below: the sound effects (edit mode only), then the visual style offer (both modes).
+"The first time with a user" below: the sound effects (edit mode only), then the visual style offer (both modes), then the
+comment-to-DM offer (both modes).
 
-### 4. The inbox: guide the user one step at a time
+### 4. Trial results first
+Run `ee trials inbox`. Results waiting (the 24-hour check of a trial test) or a LATE check: deal with them first (docs/TRIALS.md "The
+24-hour check"), then go on.
+
+### 5. The inbox: guide the user one step at a time
 When the user has not given BOTH the inspiration video(s) AND their video, walk them through it, one step at a time. Never ask them to
 type a file path.
 1. Run `ee inbox show`. If both folders already hold videos, confirm them ("I see 3 inspiration videos and 1 raw video: ...") and go on.
@@ -148,8 +153,12 @@ type a file path.
      two paths as `aesthetic_file` and `aesthetic_assets_dir`.
    - **"skip"**: go on. Never offer it again; "create my aesthetic" still works later.
    - Save the answer as `aesthetic_choice` ("done" or "skipped").
-3. Their music folder (optional): `music_dir`.
-4. Where finished videos go: `output_dir` (default `~/Editing Engine Videos`).
+3. **Something to plug (both modes):** right after the visual style answer, offer comment-to-DM: "Do you have something you plug in
+   your videos, like a free guide, a newsletter, a product or a booking link? I recommend a comment-to-DM: people comment one word
+   and get your link in their DMs automatically. Want me to set it up?" Yes = docs/POSTING.md "Comment-to-DM" (you do all of it; they
+   answer and approve). Save `plug` in config. No = `{"none": true}`.
+4. Their music folder (optional): `music_dir`.
+5. Where finished videos go: `output_dir` (default `~/Editing Engine Videos`).
 Never ask again once saved. Never upload their footage anywhere.
 
 ## The method in short (edit mode; METHOD.md has every rule)
@@ -180,10 +189,12 @@ Never ask again once saved. Never upload their footage anywhere.
    versions with ONE visible change each (more real hooks of the same creator, a new title, a new first picture, a new first line the
    creator said). The engine checks every version (the normal QC + the join), then the user watches every version and says "post
    them". Posting goes through the user's own Zernio account (connected once, with Zernio's connector in your agent), as MANUAL
-   trials on a schedule (`ee trials schedule`); the numbers are judged with `ee trials judge` at 24 h; the user shares the winner
-   before 48 h with one tap (later = the engine posts it as a new normal reel). A posted video = ONE repost trial, a real re-edit.
+   trials on one day (`ee trials schedule`), and `ee trials watch` sets THE 24-HOUR CHECK on this computer: it reads the numbers,
+   judges them, and posts the winner as a normal reel ("auto", when it clearly wins) or tells the user the results ("ask"); the user
+   chooses the mode once (`trial_winner`). A posted video = ONE repost trial, a real re-edit.
 11. **Posting and DMs** (docs/POSTING.md): when the user wants trial reels, a scheduled post, or comment-to-DM ("comment GUIDE and I'll
    send it"), connect them to Zernio once (their own account, their own sign-in; Zernio's connector in your agent) and show them how.
+   When a `plug` is saved, ask before each post: "Should this video plug <the thing>?" (POSTING.md "Comment-to-DM").
    Editing Engine never posts or sends a DM without the user's yes on the video and the text.
 
 ## Feedback mode (docs/FEEDBACK.md has every rule)

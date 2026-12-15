@@ -10,7 +10,7 @@ The whole method: docs/TRIALS.md.
         the post id, the posting time and the numbers). Version 1 = the user's first pick. One --change per file, in the same order.
   ee trials new DELIVERY REEDIT.mp4 --change "repost: new hook + new B-roll" --posted "<link or file of the posted video>"
         a repost trial: one file is allowed, and "posted" names the video it re-edits.
-  ee trials schedule --count 3 --start "2026-12-16 18:00" [--gap-hours 3] [--per-day 2]
+  ee trials schedule --count 3 --start "2026-12-16 12:00" [--gap-hours 3] [--per-day 3]
         the posting times in this computer's time zone (ISO 8601 with the offset: give them to the posting service as scheduledFor).
         Version i goes on day i // per-day, gap-hours after the one before it on the same day. More than 5 a day is refused;
         under 3 hours apart prints a warning.
@@ -26,6 +26,10 @@ The whole method: docs/TRIALS.md.
         One repost trial: no winner; under 50 views at 24 h = LIKELY FLAGGED as a duplicate (never post that edit again).
         Raw views never decide (they jump by chance). --log adds the test to .local/trials_log.jsonl; --json writes the verdict into
         trials.json ("result").
+  ee trials key | watch | check | inbox
+        THE 24-HOUR CHECK (engine/trials/auto.py): a one-time job on this computer reads the numbers from Zernio at the last
+        posting time + 24 h, judges them, and posts the winner as a normal reel (mode "auto", when it passes the user's bar) or
+        tells the user that the results are ready (mode "ask"). `ee trials key` keeps the user's Zernio API key on this computer.
   ee trials history
         over all this user's logged tests: which kind of change ("hook", "title", "first picture", "first line" = the text before
         ":" in each version's change) won how often.
@@ -104,7 +108,7 @@ def cmd_new(a):
 
 
 def cmd_schedule(a):
-    count = int(arg(a, "--count", 3)); gap = float(arg(a, "--gap-hours", 3)); per = int(arg(a, "--per-day", 2))
+    count = int(arg(a, "--count", 3)); gap = float(arg(a, "--gap-hours", 3)); per = int(arg(a, "--per-day", 3))
     start = arg(a, "--start")
     if per > 5:
         sys.exit("more than 5 trial reels a day is refused (docs/TRIALS.md)")
@@ -243,8 +247,12 @@ def main():
     if not a or a[0] in ("-h", "--help"):
         print(__doc__); sys.exit(0 if a else 2)
     cmds = dict(new=cmd_new, schedule=cmd_schedule, judge=cmd_judge, history=cmd_history)
+    if a[0] in ("key", "watch", "check", "inbox"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import auto
+        return dict(key=auto.cmd_key, watch=auto.cmd_watch, check=auto.cmd_check, inbox=auto.cmd_inbox)[a[0]](a[1:])
     if a[0] not in cmds:
-        sys.exit(f"unknown: {a[0]} (new, schedule, judge, history)")
+        sys.exit(f"unknown: {a[0]} (new, schedule, judge, history, key, watch, check, inbox)")
     cmds[a[0]](a[1:])
 
 

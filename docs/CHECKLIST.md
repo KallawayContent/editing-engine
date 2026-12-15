@@ -10,7 +10,8 @@
       write them as `sounds_dir` / `music_dir` in `.local/config.json`), and whether the user wants titles.
 - [ ] A sound folder that is new or changed: `ee sortsounds "<folder>"` (one time).
 - [ ] The first time with a user: the introduction and the mode (edit / feedback; feedback = FEEDBACK.md, not this checklist), the sound
-      choice (edit mode), then the optional visual style offer (skill: "create my aesthetic"). A saved
+      choice (edit mode), then the optional visual style offer (skill: "create my aesthetic"), then the comment-to-DM offer (POSTING.md;
+      saved as `plug`). Every session starts with `ee trials inbox` (trial results first). A saved
       aesthetic (`aesthetic_file`, `aesthetic_assets_dir`) feeds every B-roll search (METHOD.md B9).
 
 ## 1. Analyse (one command, it runs in parallel)
@@ -69,9 +70,11 @@
 - [ ] Every version: `ee qc`, `ee events pair` on its hook, `ee still`, and the join at full size (1 s before and after the cut).
 - [ ] Deliver into `<delivery>/trials/` (`1 <name>.mp4`, `2 ...`, `3 ...` + a README with each version's ONE change), then
       `ee trials new "<delivery>" <files> --change "hook: ..." --change "title: ..." ...`. STOP: the user watches every version.
-- [ ] On "post them": Zernio connected (once; TRIALS.md), a new caption per version, `ee trials schedule --count N --start "<time>"`,
-      upload + `create_post` with `platformOptions: { trialParams: { graduationStrategy: "MANUAL" } }`; the post ids + times into
-      `trials.json`.
+- [ ] On "post them": Zernio connected (once; TRIALS.md), the winner choice asked once (`trial_winner`; `ee trials key`), a new
+      caption per version (+ a final caption each in "auto" mode), the plug question when a `plug` is saved,
+      `ee trials schedule --count N --start "<about midday>"` (one day), upload + `create_post` with
+      `platformOptions: { trialParams: { graduationStrategy: "MANUAL" } }`; the post ids + times into `trials.json`; then
+      `ee trials watch "<delivery>/trials/trials.json"` (the 24-hour check).
 - [ ] Feedback mode: the same trial steps for the versions their editor made (FEEDBACK.md); `ee qc` on each first.
-- [ ] At 24 h and 72 h: `get_post_metrics` -> `trials.json`, then `ee trials judge "<delivery>/trials/trials.json" --json`
-      (`--log` at 72 h). Tell the user the verdict and how to share the winner (View insights -> Share to everyone).
+- [ ] The 24-hour check runs by itself (TRIALS.md "The 24-hour check"). Its result waits in `ee trials inbox`: tell the user first
+      at the next session; post their pick as a normal reel, or they tap "Share to everyone" within 48 h. `--log` it.

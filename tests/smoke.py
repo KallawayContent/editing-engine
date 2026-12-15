@@ -4,7 +4,7 @@ Run it with the engine's own Python:  ee tests/smoke.py   (GitHub Actions runs i
 It makes its own test video: a computer voice reads a short script (macOS `say` or Windows speech) over the public-domain NASA portrait in
 tests/fixtures/ (a slow zoom), with one line said twice (a retake). Then it runs every main tool on it, the way an edit does:
   doctor, ocr, transcribe, cut, faces, events, zoom, matte (SAM 2, 12 frames), sortsounds, creatorsounds, music, mix, analyze (rea-video), newproject +
-  render (Remotion, 45 frames, with the mix), qc, older, trials, pinterest (network; a failure is only a warning).
+  render (Remotion, 45 frames, with the mix), qc, older, trials, trialauto, pinterest (network; a failure is only a warning).
 Each step prints PASS / FAIL / WARN with its time. Exit 1 when a required step fails. Results: OUT_DIR/results.json (default tests/out/).
 """
 import argparse
@@ -247,9 +247,9 @@ def s_trials(c):
        "--change", "title: a number title")
     if ee("trials", "schedule", "--count", "3", "--per-day", "6", check=False).returncode == 0:
         raise RuntimeError("6 trials a day should be refused")
-    times = ee("trials", "schedule", "--count", "3", "--start", "2030-01-02 18:00").stdout
-    if "2030-01-03T18:00" not in times:
-        raise RuntimeError("version 3 should go on the next day at 18:00: " + times)
+    times = ee("trials", "schedule", "--count", "3", "--start", "2030-01-02 12:00").stdout
+    if "2030-01-02T18:00" not in times:
+        raise RuntimeError("the 3 versions should go out the same day, 3 hours apart (version 3 at 18:00): " + times)
     j = json.load(open(tj, encoding="utf-8"))
     for v, (views, skip, watch) in zip(j["versions"], ((1400, 48.0, 9100), (1350, 39.5, 10400), (1500, 47.0, 8800))):
         v["metrics"] = dict(views=views, skip_rate_pct=skip, avg_watch_ms=watch, hours=72)
@@ -280,6 +280,114 @@ def s_trials(c):
     if "LIKELY FLAGGED" not in ee("trials", "judge", rj).stdout:
         raise RuntimeError("31 views at 30 h on a repost trial should read as LIKELY FLAGGED")
     return "versions file, times, sure winner on 1,400 views (a new reel at 72 h), no winner on 140 views, history, repost flag"
+
+
+@step("trialauto")
+def s_trialauto(c):
+    """The 24-hour check against a fake Zernio on this computer: numbers in, the winner posted once, "ask" mode posts nothing."""
+    import datetime as dt
+    import http.server
+    import threading
+    got = dict(posts=[], puts=0)
+    numbers = {"p1": (1400, 48.0, 9100), "p2": (1350, 39.5, 10400), "p3": (1500, 47.0, 8800)}
+
+    class Fake(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def answer(self, code, obj=None, loc=""):
+            b = json.dumps(obj or {}).encode()
+            self.send_response(code); self.send_header("Content-Type", "application/json")
+            if loc:
+                self.send_header("Location", loc)
+            self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+
+        def body(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            return self.rfile.read(n) if n else b""
+
+        def do_GET(self):
+            if self.headers.get("Authorization") != "Bearer sk_test_smoke":
+                return self.answer(401, {"error": "key"})
+            if self.path.startswith("/v2/metrics/posts?postId="):
+                v, sk, w = numbers[self.path.split("=")[-1]]
+                return self.answer(200, {"data": [{"metrics": {"views": v, "skipRate": sk, "averageWatchTime": w}}]})
+            if self.path.startswith("/v2/jobs/"):
+                return self.answer(200, {"data": {"status": "succeeded"}})
+            return self.answer(200, {"data": []})
+
+        def do_PUT(self):
+            self.body(); got["puts"] += 1; self.answer(200)
+
+        def do_POST(self):
+            raw = self.body()
+            if self.path == "/v2/media/uploads":
+                return self.answer(201, {"id": "u1", "uploadUrl": f"http://127.0.0.1:{port}/put/u1", "url": "https://x/u1.mp4"})
+            if self.path == "/v2/media/uploads/u1/complete":
+                return self.answer(200, {"url": "https://x/u1.mp4"})
+            if self.path == "/v2/posts":
+                got["posts"].append(dict(json.loads(raw), idem=self.headers.get("Idempotency-Key")))
+                return self.answer(202, {}, loc="/v2/jobs/j1")
+            return self.answer(404)
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fake); port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    os.environ.update(EE_ZERNIO_BASE=f"http://127.0.0.1:{port}/v2", EE_ZERNIO_KEY="sk_test_smoke", EE_NO_NOTIFY="1",
+                      EE_TRIALS_INBOX=os.path.join(c["out"], "trials_inbox.jsonl"), EE_TRIAL_ACCOUNT="acct1",
+                      EE_TRIALS_LOG=os.path.join(c["out"], "trials_log.jsonl"))
+    if os.path.exists(os.environ["EE_TRIALS_INBOX"]):
+        os.remove(os.environ["EE_TRIALS_INBOX"])
+    try:
+        when = (dt.datetime.now().astimezone() - dt.timedelta(hours=30)).isoformat(timespec="minutes")
+        made = {}
+        for mode in ("auto", "ask"):
+            d = os.path.join(c["out"], f"trialauto_{mode}"); os.makedirs(d, exist_ok=True)
+            tj = os.path.join(d, "trials", "trials.json")
+            if os.path.exists(tj):
+                os.remove(tj)
+            files = []
+            for i in (1, 2, 3):
+                f = os.path.join(d, f"{i} version.mp4"); files.append(f)
+                if not os.path.exists(f):
+                    ff("-f", "lavfi", "-i", f"color=c=gray:s=180x320:d={20 + i}", "-t", str(20 + i), f)
+            ee("trials", "new", d, *files, "--change", "hook: a", "--change", "hook: b", "--change", "title: c")
+            j = json.load(open(tj, encoding="utf-8"))
+            for v in j["versions"]:
+                v.update(post_id=f"p{v['n']}", scheduled_for=when, caption=f"trial caption {v['n']}",
+                         final_caption=f"final caption {v['n']}")
+            json.dump(j, open(tj, "w", encoding="utf-8"), indent=1)
+            made[mode] = tj
+        dry = ee("trials", "watch", made["auto"], "--dry-run").stdout
+        if "24-hour check runs at" not in dry:
+            raise RuntimeError("watch --dry-run should name the time: " + dry)
+        out = ee("trials", "check", made["auto"], "--mode", "auto", "--bar", "clear").stdout
+        if len(got["posts"]) != 1 or got["posts"][0]["content"] != "final caption 2" or not got["posts"][0]["publishNow"]:
+            raise RuntimeError(f"version 2 should be posted once with its final caption: {got['posts']}\n{out}")
+        if not got["posts"][0]["idem"] or got["puts"] != 1:
+            raise RuntimeError("the post needs an Idempotency-Key and one upload: " + str(got))
+        ee("trials", "check", made["auto"], "--mode", "auto", "--bar", "clear")
+        if len(got["posts"]) != 1:
+            raise RuntimeError("a second check must never post the winner again")
+        ask = ee("trials", "check", made["ask"], "--mode", "ask").stdout
+        if len(got["posts"]) != 1 or "ready" not in ask:
+            raise RuntimeError("ask mode must post nothing and say the results are ready: " + ask)
+        inbox = ee("trials", "inbox").stdout
+        if "POSTED as a normal reel" not in inbox or "waiting for the user" not in inbox:
+            raise RuntimeError("the inbox should list both results: " + inbox)
+        if paths.IS_WIN and os.environ.get("CI"):  # the real Task Scheduler, once, on GitHub's Windows computer
+            w = ee("trials", "watch", made["ask"], "--at", "2030-01-01 12:00").stdout
+            name = w.split("Windows task ")[-1].rstrip(")\n ")
+            q = subprocess.run(["powershell", "-NoProfile", "-Command", f"(Get-ScheduledTask -TaskName '{name}').State"],
+                               capture_output=True, text=True)
+            subprocess.run(["powershell", "-NoProfile", "-Command", f"Unregister-ScheduledTask -TaskName '{name}' -Confirm:$false"],
+                           capture_output=True)
+            if "Ready" not in q.stdout:
+                raise RuntimeError(f"Task Scheduler did not take the job: {w} {q.stdout} {q.stderr}")
+    finally:
+        srv.shutdown()
+        for k in ("EE_ZERNIO_BASE", "EE_ZERNIO_KEY", "EE_NO_NOTIFY", "EE_TRIALS_INBOX", "EE_TRIAL_ACCOUNT"):
+            os.environ.pop(k, None)
+    return "watch (dry run), numbers from a fake Zernio, the winner posted once (auto), nothing posted (ask), the inbox"
 
 
 @step("music")
@@ -406,7 +514,7 @@ def main():
         ctx["only"].add("make video")
     print(f"Editing Engine smoke test on {paths.machine()}, Python {sys.version.split()[0]}", flush=True)
     for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_still, s_zoom, s_matte, s_sort, s_creator, s_music, s_mix, s_analyze,
-               s_render, s_qc, s_older, s_trials, s_pin):
+               s_render, s_qc, s_older, s_trials, s_trialauto, s_pin):
         fn(ctx)
     json.dump(results, open(os.path.join(ctx["out"], "results.json"), "w", encoding="utf-8"), indent=1)
     bad = [r for r in results if r["status"] == "FAIL"]

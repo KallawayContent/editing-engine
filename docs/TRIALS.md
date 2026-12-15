@@ -124,11 +124,26 @@ account connected by the person who uses it, the Zernio connector in your agent,
 
 ## Post them
 
+0. **The winner choice (ask once, the first time; save it as `trial_winner` in config):** say, in your own words:
+   > "24 hours after the last version goes out, I check the numbers for you. Then I can either:
+   > 1. **Post the winner for you** as a normal reel, but only when one version clearly beats the others. When none does, I just
+   >    tell you the results.
+   > 2. **Tell you the results**, and you pick which one to post, or none.
+   > Which do you want?"
+   - **Post it for me** = `{"mode": "auto", "bar": "clear"}`. If the user wants it to post more often, `"bar": "likely"` (a clear
+     winner or a likely one). If they name a minimum ("only above 5,000 views"), add `"min_views": 5000`.
+   - **Tell me** = `{"mode": "ask"}`.
+   - For both, the check needs the user's **Zernio API key** on this computer: run `ee trials key`. It opens a hidden box where they
+     paste it (Zernio: Settings > API keys > Create API key), so the key never goes into the chat. It tests the key and keeps it in
+     `.local/zernio_key`. Without a key, the check only reminds the user at 24 hours.
 1. **Captions**: a NEW caption for each version (the same idea, other words; the call to action stays), at most 5 hashtags. No
-   watermark of another app in any version.
-2. **Times**: `ee trials schedule --count 3 --start "<the user's best time>"`. The rules (save the user's own choice as
-   `trial_schedule` in config, and use it after that):
-   - at least 3 hours between two trials; at most 2 trials a day from Editing Engine; the versions of one video over 1-2 days;
+   watermark of another app in any version. In "auto" mode, also write each version's **final caption** (its caption as a normal
+   reel, other words than its trial caption: Zernio refuses the same text twice in 24 hours). The user approves both. Save them as
+   `caption` and `final_caption` in trials.json.
+2. **Times**: `ee trials schedule --count 3 --start "<the user's best time, about midday>"`. All the versions of one test go out on
+   the SAME day, 3 hours apart (12:00, 15:00, 18:00), so that the check 24 hours after the last one sees them all. The rules (save the
+   user's own choice as `trial_schedule` in config, and use it after that):
+   - at least 3 hours between two trials; at most 3 trials a day from Editing Engine (one test);
    - never more than 5 trial reels a day on one account, all sources together.
 3. **Upload each file** to Zernio (POSTING.md, "A scheduled post", step 3).
 4. **Create each post** with `create_post`: `content` = the caption, `mediaItems` = the uploaded video, `scheduledFor` = its time,
@@ -137,8 +152,11 @@ account connected by the person who uses it, the Zernio connector in your agent,
    field, its answer names the accepted fields and nothing is published: fix it and send again.
    - **Always "MANUAL"**, never "SS_PERFORMANCE" (that one shares a trial to the followers by itself: two versions of one video could
      both reach the followers).
-5. Write each post's id, time and caption into `trials.json` (status "scheduled"). Tell the user: the posting times, that the computer
-   can be off, and when the numbers are ready (read at 24 h; the decision by 48 h).
+5. Write each post's id, time and caption into `trials.json` (status "scheduled").
+6. **Set the 24-hour check**: `ee trials watch "<delivery>/trials/trials.json"`. It sets a one-time job on this computer at the last
+   posting time + 24 hours. Tell the user: the posting times; that Zernio posts them even when the computer is off; and that the
+   check runs at <time> on this computer (asleep = it runs when the computer wakes; turned off = it runs the next time they open
+   their editing engine).
 
 **Errors** (the Instagram message is in the post's error text):
 - "maximum number of trial reels" (code 9, subcode 2207078): the account's trial limit. Post nothing for 48 hours; move the next times.
@@ -147,9 +165,26 @@ account connected by the person who uses it, the Zernio connector in your agent,
 - 2207042: 100 posts in 24 hours (Instagram's API limit). Wait a day.
 - A spam or action-block message: stop all posting on the account and tell the user.
 
-## Read the numbers and name the winner
+## The 24-hour check (automatic)
 
-1. The user says "check my trials" (or your agent checks at 24 h and 40 h, if it can schedule a task: offer it). Read every post with
+At its time, the job runs `ee trials check`: it reads each version's views, skip rate and average watch time from Zernio, judges
+them (the judge below), and then:
+- **"auto" + a winner that passes the bar** (a clear winner; or a likely one with `"bar": "likely"`; and `min_views`): it posts that
+  version NOW as a normal reel through Zernio (the same file, its approved final caption) and shows a notice: "version 2 won. I
+  posted it as a normal reel." It never posts a winner twice.
+- **Anything else** ("ask" mode, no clear winner, no final caption): a notice, "your trial results are ready", and the result waits.
+- Numbers not in yet (Zernio reads them about every 90 minutes): it tries again in 3 hours, up to 3 times.
+- A repost trial: a notice with its reading (LIKELY FLAGGED or not). It never posts a repost trial to the followers.
+
+**At the start of every session, run `ee trials inbox`.** Tell the user about each waiting result FIRST ("Your trial results of
+<video> are in: version 2 won with a 61 % hold against 52 %. Do you want me to post it as a normal reel, post another, or none?").
+On their pick, post that version as a normal reel (POSTING.md "A scheduled post", now or at a time they choose, with a final caption
+they approve), or within 48 hours they can tap "Share to everyone" themselves. A "LATE" line = the computer was off at the check's
+time: run `ee trials check` on that file now. Then `ee trials inbox --clear`.
+
+## Read the numbers by hand and name the winner
+
+1. The user says "check my trials" (or the 24-hour check could not run). Read every post with
    `get_post_metrics` (`postId` = the ids in trials.json): views, skipRate, averageWatchTime, and also shares, saves, likes, comments.
    Write them into each version's `metrics` in trials.json, with `hours` since its posting time.
 2. Numbers missing for a version (rare): ask the user to open it in the Instagram app -> View insights, and to tell you its views, skip
@@ -178,5 +213,6 @@ account connected by the person who uses it, the Zernio connector in your agent,
 - One change per version, visible in the first 2-3 seconds. Never an invisible change.
 - Never the same file twice as a trial, never a failed or flagged trial posted again unchanged. A posted video comes back as a trial
   only as a real re-edit ("Re-edit a posted video"), and a repost trial is never shared to the followers.
-- MANUAL only. One version shared to the followers, never two.
+- MANUAL only. One version shared to the followers, never two. The automatic post of a winner happens only in "auto" mode, which
+  the user chose, with a final caption the user approved.
 - Never sign up, sign in or pay for the user. Never use a VPN or another person's login.
