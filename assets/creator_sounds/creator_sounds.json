@@ -1,5 +1,5 @@
 {
- "about": "THE CREATOR'S SOUND PACK: the sound effects the creator of Engine Edit uses, each tested in real edits and set up for its job (jobs = engine/sound/jobs.json; weight 3 = a favourite, used most; start_s/end_s = the part of the file to play). The files are NOT in this repository: their licences do not allow sharing. Each user downloads them with their own account; then `ee creatorsounds install FOLDER` finds them and puts them first in each job. Checked 2026-12-14: every Epidemic Sound id below was matched to the creator's own file by its audio.",
+ "about": "THE CREATOR'S SOUND PACK: the sound effects the creator of Editing Engine uses, each tested in real edits and set up for its job (jobs = engine/sound/jobs.json; weight 3 = a favourite, used most; start_s/end_s = the part of the file to play). The files are NOT in this repository: their licences do not allow sharing. Each user downloads them with their own account; then `ee creatorsounds install FOLDER` finds them and puts them first in each job. Checked 2026-12-14: every Epidemic Sound id below was matched to the creator's own file by its audio.",
  "epidemic_sound": {
   "plan": "Creator",
   "price": "$9.99 a month billed yearly ($119.88), or $17.99 month to month (checked 2026-12-14)",

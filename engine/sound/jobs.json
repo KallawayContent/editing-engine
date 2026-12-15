@@ -1,5 +1,5 @@
 {
- "about": "THE SOUND JOBS of Engine Edit. Each event of a video (a word appears, a card cuts in, a number counts up ...) gets ONE job; the job decides WHAT KIND of sound it gets. The FILE comes from the user's sorted library (.local/sound_jobs.json, made by `ee sortsounds`) or from the starter pack (assets/sounds/, public domain). prompts = what the job sounds like, for the CLAP sorting of a user's own folder. The rules are in docs/SOUND.md.",
+ "about": "THE SOUND JOBS of Editing Engine. Each event of a video (a word appears, a card cuts in, a number counts up ...) gets ONE job; the job decides WHAT KIND of sound it gets. The FILE comes from the user's sorted library (.local/sound_jobs.json, made by `ee sortsounds`) or from the starter pack (assets/sounds/, public domain). prompts = what the job sounds like, for the CLAP sorting of a user's own folder. The rules are in docs/SOUND.md.",
  "jobs": {
   "text_appears": {
    "when": "a word or a line of text comes on screen (not the hook words)",

@@ -1,4 +1,4 @@
-# THE METHOD: how Engine Edit edits a video in the style of inspiration videos
+# THE METHOD: how the editing engine edits a video in the style of inspiration videos
 
 Read this before every edit. `skill/SKILL.md` is the short version; this file has the reasons.
 

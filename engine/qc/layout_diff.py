@@ -14,7 +14,7 @@ For each pair of moments (the same shot of the hook in the reference and in ours
 5. THE TABLE: every measure side by side, the difference in px at 1080 wide (or in % of the panel for faces) and PASS / FAIL with the
    tolerance --tol (% of the frame height for positions and sizes, default 1.5 % = 29 px at 1920; faces: 4 % of the panel).
    A picture per pair (reference | ours) with the boxes and the seams drawn.
-Exit 1 when a measure FAILS. Python: the Engine Edit Python (numpy, opencv, mediapipe). Licences: OpenCV Apache-2.0, MediaPipe Apache-2.0, Apple Vision
+Exit 1 when a measure FAILS. Python: the Editing Engine Python (numpy, opencv, mediapipe). Licences: OpenCV Apache-2.0, MediaPipe Apache-2.0, Apple Vision
 (macOS system framework) on a Mac, RapidOCR on Windows (engine/ocr/visionscan.py).
 Run: ee layoutdiff REF.mp4 OURS.mp4 --pair REF_T:OURS_T [--out DIR]
 """

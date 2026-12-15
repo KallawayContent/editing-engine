@@ -1,6 +1,6 @@
-# setup.ps1 -- the first run of Engine Edit on Windows: uv (into .tools\bin), Python 3.12 (managed by uv, inside .tools), the .venv,
+# setup.ps1 -- the first run of Editing Engine on Windows: uv (into .tools\bin), Python 3.12 (managed by uv, inside .tools), the .venv,
 # then setup\setup.py does the rest. No admin rights. Safe to run again. Run it with:
-#   powershell -ExecutionPolicy Bypass -File "<engine-edit folder>\setup\setup.ps1"
+#   powershell -ExecutionPolicy Bypass -File "<editing-engine folder>\setup\setup.ps1"
 # Arguments go on to setup.py (e.g. --no-models).
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"

@@ -9,7 +9,7 @@ the original by --strength (0.7 default: the clip keeps some of its own colour, 
 measured once on 8 frames of the clip, so the grade does not flicker. The L spread ratio is limited to 0.7-1.5 and the a/b ratio to 0.6-1.3
 (no extreme pushes on a flat clip).
 A target JSON: {"L": [mean, sd], "a": [mean, sd], "b": [mean, sd]} in OpenCV Lab units (L 0-255, a/b 0-255 centred on 128).
-Python: the Engine Edit Python (numpy + opencv). ffmpeg reads and writes (libx264, no audio).
+Python: the Editing Engine Python (numpy + opencv). ffmpeg reads and writes (libx264, no audio).
 Licences: numpy, OpenCV (Apache-2.0); the method is a published algorithm (Reinhard et al. 2001), no weights.
 """
 import json, subprocess, sys

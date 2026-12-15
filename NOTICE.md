@@ -1,6 +1,6 @@
 # Third-party parts
 
-Engine Edit's own code is MIT (LICENSE). These parts keep their own licences. The setup downloads them; only the files marked
+Editing Engine's own code is MIT (LICENSE). These parts keep their own licences. The setup downloads them; only the files marked
 "in the repository" are part of this repository.
 
 | Part | Where | Licence |

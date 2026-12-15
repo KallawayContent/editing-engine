@@ -41,7 +41,7 @@ Models and licences:
   use OK, English only. w2v-large = WAV2VEC2_ASR_LARGE_LV60K_960H (MIT): commercial OK, slower, bigger.
   mms = torchaudio MMS_FA: weights CC BY-NC 4.0 = NON-COMMERCIAL use only; many languages.
 - Silero VAD v5: MIT, commercial OK.
-Python: the Engine Edit Python (setup makes it).
+Python: the Editing Engine Python (setup makes it).
 """
 import argparse, json, os, subprocess, sys
 
@@ -102,7 +102,7 @@ def run_whisper_py(wav, model, out_base, lang, prompt, context=True):
 
 def run_whisper(wav, model, out_base, lang, prompt, context=True):
     if not os.path.exists(model):
-        raise SystemExit(f"no whisper model at {model}: run the Engine Edit setup again (it downloads the model)")
+        raise SystemExit(f"no whisper model at {model}: run the Editing Engine setup again (it downloads the model)")
     if not WHISPER:
         return run_whisper_py(wav, model, out_base, lang, prompt, context)
     cmd = [WHISPER, "-m", model, "-f", wav, "-l", lang, "-oj", "-ojf", "-of", out_base, "-np", "-bs", "5", "-bo", "5"]

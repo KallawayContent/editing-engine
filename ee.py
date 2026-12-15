@@ -1,9 +1,9 @@
-"""ee.py -- THE ONE COMMAND that runs every Engine Edit tool, the same way on a Mac and on Windows.
+"""ee.py -- THE ONE COMMAND that runs every Editing Engine tool, the same way on a Mac and on Windows.
 
-  Mac:      ~/engine-edit/ee <tool> [arguments]
-  Windows:  %USERPROFILE%\\engine-edit\\ee.cmd <tool> [arguments]
+  Mac:      ~/editing-engine/ee <tool> [arguments]
+  Windows:  %USERPROFILE%\\editing-engine\\ee.cmd <tool> [arguments]
 
-It runs the tool with the Engine Edit Python, with ffmpeg + Node.js on the PATH, UTF-8 text, and the model folder set.
+It runs the tool with the Editing Engine Python, with ffmpeg + Node.js on the PATH, UTF-8 text, and the model folder set.
 `ee list` prints every tool. `ee <path/to/a/script.py> ...` runs any script with the same Python and settings.
 """
 import os
@@ -15,8 +15,8 @@ E = os.path.join(ROOT, "engine")
 
 TOOLS = {
     # name: (script, what it does)
-    "doctor":     ("setup/doctor.py", "check that every part of Engine Edit works on this computer"),
-    "update":     ("setup/update.py", "download the newest Engine Edit and run the setup again"),
+    "doctor":     ("setup/doctor.py", "check that every part of Editing Engine works on this computer"),
+    "update":     ("setup/update.py", "download the newest Editing Engine and run the setup again"),
     "creatorsounds": ("engine/sound/creator_sounds.py", "the creator's sound pack: links, price, install the downloaded files into the jobs"),
     "inbox":      ("engine/inbox/inbox.py", "where a new user puts the inspiration videos + the raw video (show / open / get LINK / new NAME)"),
     "analyze":    ("engine/analyze/analyze.py", "break down an inspiration video: shots, text, stems (voice / music / effects), words"),
@@ -55,7 +55,7 @@ def env():
     e["PYTHONUTF8"] = "1"
     e["PYTHONIOENCODING"] = "utf-8"
     e.setdefault("PYTHONWARNINGS", "ignore")
-    models = e.get("ENGINE_EDIT_MODELS") or os.path.join(ROOT, "models")
+    models = e.get("EDITING_ENGINE_MODELS") or os.path.join(ROOT, "models")
     e.setdefault("HF_HOME", os.path.join(models, "huggingface"))
     e.setdefault("TORCH_HOME", os.path.join(models, "torch"))
     e.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
@@ -63,13 +63,13 @@ def env():
     bins = [os.path.join(ROOT, ".tools", "bin"), os.path.join(ROOT, ".tools", "node", "bin"), os.path.join(ROOT, ".tools", "node"),
             os.path.dirname(sys.executable)]
     e["PATH"] = os.pathsep.join([b for b in bins if os.path.isdir(b)] + [e.get("PATH", "")])
-    e["ENGINE_EDIT_ROOT"] = ROOT
+    e["EDITING_ENGINE_ROOT"] = ROOT
     return e
 
 
 def main(argv):
     if not argv or argv[0] in ("-h", "--help", "help", "list"):
-        print("Engine Edit tools (run: ee <tool> --help for the details of one tool):")
+        print("Editing Engine tools (run: ee <tool> --help for the details of one tool):")
         for k, (s, d) in TOOLS.items():
             print(f"  {k:11s} {d}")
         return 0

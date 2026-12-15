@@ -1,3 +1,3 @@
-# Engine Edit
+# Editing Engine
 
-Read AGENTS.md: it says how to install Engine Edit and how to use it (skill/SKILL.md).
+Read AGENTS.md: it says how to install the editing engine and how to use it (skill/SKILL.md).

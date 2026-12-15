@@ -43,7 +43,7 @@
 ## The files
 
 - **The starter pack** (`assets/sounds/`, public domain): basic sounds for every job, so the engine works out of the box.
-- **The creator's sound pack** (optional, `docs/CREATOR_SOUNDS.md`): the 45 sounds the creator of Engine Edit uses, tested and set up
+- **The creator's sound pack** (optional, `docs/CREATOR_SOUNDS.md`): the 45 sounds the creator of Editing Engine uses, tested and set up
   for their jobs (42 from Epidemic Sound, a paid subscription; 3 free). The user downloads them with their own account; then
   `ee creatorsounds install "<folder>"` puts them FIRST in each job. A sound with `start_s`/`end_s` in `.local/sound_jobs.json`
   plays only that part (one take of a file with many takes): copy both into the sound in MIX.json. Read its `for` note: it says

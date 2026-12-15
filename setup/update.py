@@ -1,11 +1,11 @@
-"""update.py -- GET THE NEWEST ENGINE EDIT (run: ee update). Your settings, models, videos and installed tools stay.
+"""update.py -- GET THE NEWEST EDITING ENGINE (run: ee update). Your settings, models, videos and installed tools stay.
 `ee update --check` only says whether a newer version is on GitHub (once a day) and what is new; it changes nothing.
 A git copy: `git pull`. A downloaded copy: the newest code comes as a zip from GitHub and replaces the code files only
 (never .venv, .tools, models, .local, node_modules, skill/ENGINE_PATH.txt). Then the setup runs again (it skips what is done)."""
 import datetime, io, json, os, re, shutil, subprocess, sys, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-REPO = os.environ.get("ENGINE_EDIT_REPO", "KallawayContent/engine-edit")
+REPO = os.environ.get("EDITING_ENGINE_REPO", "KallawayContent/editing-engine")
 KEEP = {".venv", ".tools", "models", ".local", "node_modules", ".git", "ENGINE_PATH.txt"}
 
 
@@ -19,7 +19,7 @@ def vtuple(v):
 def fetch(name):
     """A file of the newest version on GitHub, as text (urllib, then curl as a fallback)."""
     try:
-        req = urllib.request.Request(RAW + name, headers={"User-Agent": "engine-edit-update"})
+        req = urllib.request.Request(RAW + name, headers={"User-Agent": "editing-engine-update"})
         return urllib.request.urlopen(req, timeout=8).read().decode("utf-8")
     except Exception:
         curl = shutil.which("curl") or shutil.which("curl.exe")
@@ -65,7 +65,7 @@ def main():
     else:
         url = f"https://codeload.github.com/{REPO}/zip/refs/heads/main"
         print("downloading", url)
-        data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "engine-edit-update"}), timeout=120).read()
+        data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "editing-engine-update"}), timeout=120).read()
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
             top = zf.namelist()[0].split("/")[0]
             for n in zf.namelist():

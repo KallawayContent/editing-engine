@@ -1,5 +1,5 @@
 """render.py REMOTION_DIR NAME [--plan PLAN.json] [--frames 0-89] [--mixes MIX_DIR] [--out OUT_DIR]
-RENDER AN ENGINE EDIT VIDEO: Remotion renders the "Main" composition with no sound, then ffmpeg puts each mix on it.
+RENDER AN EDITING ENGINE VIDEO: Remotion renders the "Main" composition with no sound, then ffmpeg puts each mix on it.
 - PLAN: a plan file (default: REMOTION_DIR/public/plan.json). With --props a plan MERGES over the default plan: write every key.
 - MIX_DIR: the folder of `ee mix` (mix_music.wav, mix_nomusic.wav). Out: NAME_silent.mp4, NAME_music.mp4, NAME_nomusic.mp4 in OUT_DIR
   (default: REMOTION_DIR/../renders). With --frames A-B the mixes are cut to the same stretch.

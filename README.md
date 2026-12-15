@@ -1,14 +1,14 @@
-# Engine Edit
+# Editing Engine
 
 **Edit your talking-head video in the style of the videos you love.** Give your AI agent (Claude Code or Codex) one or more
-inspiration videos and your raw video. Engine Edit measures how the inspiration videos are edited, frame by frame (the hook, the titles,
+inspiration videos and your raw video. Editing Engine measures how the inspiration videos are edited, frame by frame (the hook, the titles,
 the cards, the zooms, the B-roll, the sounds, the music), cuts your raw takes, and builds your video in that style.
 
 Everything runs on your own computer. It is free: no paid API, no account, no upload of your footage.
 
 ## Install (paste this to your agent)
 
-> Read https://github.com/KallawayContent/engine-edit/blob/main/AGENTS.md and follow it to install Engine Edit on this computer.
+> Read https://github.com/KallawayContent/editing-engine/blob/main/AGENTS.md and follow it to install your editing engine on this computer.
 
 You need: a Mac with Apple Silicon (M1 or newer, macOS 14+) or a Windows 10/11 PC, about 12 GB of free disk, and Claude Code or Codex.
 The install takes 10-30 minutes and needs no admin password. When it is done, start a new agent session.
@@ -23,8 +23,8 @@ Talk to your agent:
 - "I picked hook 2." / "I put my picks in the YES folders." / "The sound effects are too loud."
 - "Use my sound effects folder `D:\Sounds`." (Better than the starter sounds.)
 - "Use the creator's sounds." The 45 sound effects the creator uses, set up for their jobs ([the list](docs/CREATOR_SOUNDS.md)).
-  Optional: 42 need your own Epidemic Sound subscription; 3 are free. Without them, Engine Edit uses your sounds or the free starter pack.
-- "Update Engine Edit." / "Check Engine Edit." (The agent also tells you, once a day, when a new version is ready.)
+  Optional: 42 need your own Epidemic Sound subscription; 3 are free. Without them, Editing Engine uses your sounds or the free starter pack.
+- "Update Editing Engine." / "Check Editing Engine." (The agent also tells you, once a day, when a new version is ready.)
 
 How an edit goes:
 
@@ -69,9 +69,9 @@ Third-party details: `NOTICE.md`.
 
 ## Uninstall
 
-Delete the Engine Edit folder (`~/engine-edit` or `%USERPROFILE%\engine-edit`) and the skill link `engine-edit` in `~/.claude/skills/`
+Delete the Editing Engine folder (`~/editing-engine` or `%USERPROFILE%\editing-engine`) and the skill link `editing-engine` in `~/.claude/skills/`
 and `~/.codex/skills/`. Nothing else was installed.
 
 ## Licence
 
-The Engine Edit code is MIT licensed (`LICENSE`). The models and tools it downloads keep their own licences (`NOTICE.md`).
+The Editing Engine code is MIT licensed (`LICENSE`). The models and tools it downloads keep their own licences (`NOTICE.md`).

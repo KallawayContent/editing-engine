@@ -1,4 +1,4 @@
-"""doctor.py [--quick] [--json OUT.json] -- CHECKS EVERY PART OF ENGINE EDIT ON THIS COMPUTER (run: ee doctor).
+"""doctor.py [--quick] [--json OUT.json] -- CHECKS EVERY PART OF EDITING ENGINE ON THIS COMPUTER (run: ee doctor).
 Each line: ok / MISSING / FAIL, and what to do. --quick does not load the big models (it checks that their files are there).
 Exit 0 = every required part works; exit 1 = a required part is missing (the line says what to run)."""
 import argparse
@@ -119,11 +119,11 @@ def skill():
     mine = os.path.normcase(os.path.realpath(os.path.join(ROOT, "skill")))
     links, other = [], []
     for ag in (".claude", ".codex"):
-        d = os.path.join(os.path.expanduser("~"), ag, "skills", "engine-edit")
+        d = os.path.join(os.path.expanduser("~"), ag, "skills", "editing-engine")
         if os.path.exists(d):
             (links if os.path.normcase(os.path.realpath(d)) == mine else other).append(ag)
     if not links:
-        raise FileNotFoundError("the skill is not linked" + (f" ({', '.join(other)} has another engine-edit skill)" if other else "") +
+        raise FileNotFoundError("the skill is not linked" + (f" ({', '.join(other)} has another editing-engine skill)" if other else "") +
                                 ": run the setup without --no-skill-link")
     return "linked for " + ", ".join(links)
 

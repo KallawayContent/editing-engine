@@ -22,7 +22,7 @@ CHECKS OF A CUT, ON THE OUTPUT (a listen proxy: the numbers a careful listener w
    that may be clipped).
 Works on an older timeline format too (clips with src_in / src_out / t; words with src_i): pass --words (engine words.json of the same
 source) and the voice is rebuilt from the source.
-Python: the Engine Edit Python. No model.
+Python: the Editing Engine Python. No model.
 """
 import argparse, json, os, subprocess, sys
 from fractions import Fraction

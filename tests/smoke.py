@@ -1,4 +1,4 @@
-"""smoke.py [OUT_DIR] [--skip NAME,NAME] [--only NAME,NAME] -- THE END-TO-END TEST of Engine Edit on this computer (Mac or Windows).
+"""smoke.py [OUT_DIR] [--skip NAME,NAME] [--only NAME,NAME] -- THE END-TO-END TEST of Editing Engine on this computer (Mac or Windows).
 Run it with the engine's own Python:  ee tests/smoke.py   (GitHub Actions runs it on Windows and on a Mac: .github/workflows/test.yml)
 
 It makes its own test video: a computer voice reads a short script (macOS `say` or Windows speech) over the public-domain NASA portrait in
@@ -390,7 +390,7 @@ def main():
     os.makedirs(paths.SOUND_LOCAL, exist_ok=True)
     if ctx["only"]:
         ctx["only"].add("make video")
-    print(f"Engine Edit smoke test on {paths.machine()}, Python {sys.version.split()[0]}", flush=True)
+    print(f"Editing Engine smoke test on {paths.machine()}, Python {sys.version.split()[0]}", flush=True)
     for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_still, s_zoom, s_matte, s_sort, s_creator, s_music, s_mix, s_analyze,
                s_render, s_qc, s_older, s_trials, s_pin):
         fn(ctx)

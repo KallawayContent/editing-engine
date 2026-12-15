@@ -1,4 +1,4 @@
-"""setup.py -- installs everything Engine Edit needs, inside its own folder (no admin rights, nothing system-wide).
+"""setup.py -- installs everything Editing Engine needs, inside its own folder (no admin rights, nothing system-wide).
 The first-run scripts (setup/setup.sh on a Mac, setup/setup.ps1 on Windows) make the Python environment and then run this file.
 Safe to run again: each step checks first and skips what is done.
 
@@ -63,7 +63,7 @@ def download(url, dst, label=None):
     for attempt in range(5):
         try:
             have = os.path.getsize(part) if os.path.exists(part) else 0
-            req = urllib.request.Request(url, headers={"User-Agent": "engine-edit-setup", **({"Range": f"bytes={have}-"} if have else {})})
+            req = urllib.request.Request(url, headers={"User-Agent": "editing-engine-setup", **({"Range": f"bytes={have}-"} if have else {})})
             with urllib.request.urlopen(req, timeout=60) as r:
                 if have and r.status != 206:
                     have = 0
@@ -135,7 +135,7 @@ def step_ffmpeg():
     say("2/7 ffmpeg")
     mine = os.path.join(BIN, "ffmpeg" + paths.EXE)
     if ffmpeg_ok(mine) and os.path.exists(os.path.join(BIN, "ffprobe" + paths.EXE)):
-        say("  ffmpeg ready (Engine Edit's own copy)"); return
+        say("  ffmpeg ready (Editing Engine's own copy)"); return
     sys_ff = shutil.which("ffmpeg")
     if ffmpeg_ok(sys_ff) and shutil.which("ffprobe"):
         say(f"  ffmpeg ready (this computer's: {sys_ff})"); return
@@ -180,11 +180,11 @@ def step_node():
     say("3/7 Node.js (for Remotion)")
     mine = os.path.join(node_dir(), "node" + paths.EXE)
     if os.path.exists(mine) and (node_version(mine) or (0,)) >= (18, 0):
-        say("  Node.js ready (Engine Edit's own copy)"); return
+        say("  Node.js ready (Editing Engine's own copy)"); return
     sys_node = shutil.which("node")
     if sys_node and (node_version(sys_node) or (0,)) >= (18, 0):
         say(f"  Node.js ready (this computer's: {sys_node})"); return
-    idx = json.load(urllib.request.urlopen(urllib.request.Request("https://nodejs.org/dist/index.json", headers={"User-Agent": "engine-edit-setup"}), timeout=60))
+    idx = json.load(urllib.request.urlopen(urllib.request.Request("https://nodejs.org/dist/index.json", headers={"User-Agent": "editing-engine-setup"}), timeout=60))
     rel = next(r for r in idx if r.get("lts") and r["version"].startswith("v22."))
     v = rel["version"]
     tmp = os.path.join(TOOLS, "dl"); os.makedirs(tmp, exist_ok=True)
@@ -279,7 +279,7 @@ def step_skill(a):
         say("  skill link skipped (--no-skill-link)"); return
     home = os.path.expanduser("~")
     for agent in (".claude", ".codex"):
-        say(f"  {agent}/skills/engine-edit: {link(skill, os.path.join(home, agent, 'skills', 'engine-edit'))}")
+        say(f"  {agent}/skills/editing-engine: {link(skill, os.path.join(home, agent, 'skills', 'editing-engine'))}")
 
 
 def step_config():
@@ -289,7 +289,7 @@ def step_config():
     c = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
     c.setdefault("sounds_dir", None)
     c.setdefault("music_dir", None)
-    c.setdefault("output_dir", os.path.join(os.path.expanduser("~"), "Engine Edit Videos"))
+    c.setdefault("output_dir", os.path.join(os.path.expanduser("~"), "Editing Engine Videos"))
     json.dump(c, open(p, "w", encoding="utf-8"), indent=1)
     os.makedirs(c["output_dir"], exist_ok=True)
     subprocess.run([sys.executable, os.path.join(ROOT, "engine", "inbox", "inbox.py"), "show"], capture_output=True)   # makes the inbox folders

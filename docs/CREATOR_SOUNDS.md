@@ -1,8 +1,8 @@
 # The creator's sound pack
 
-The sound effects the creator of Engine Edit uses. Each one is tested in real edits and set up for its job.
+The sound effects the creator of Editing Engine uses. Each one is tested in real edits and set up for its job.
 The files are not in this repository (their licences do not allow sharing). Download them with your own account,
-then tell your agent the folder (`ee creatorsounds install <folder>`). Optional: Engine Edit works without them.
+then tell your agent the folder (`ee creatorsounds install <folder>`). Optional: Editing Engine works without them.
 
 - **Epidemic Sound** (42 sounds): Creator plan, $9.99 a month billed yearly ($119.88), or $17.99 month to month (checked 2026-12-14). The Creator plan covers your own channels. Editing for clients needs the Pro plan. [Pricing](https://www.epidemicsound.com/pricing/)
 - **Pixabay** (3 sounds): free. Pixabay Content License: free to use in videos, no credit needed.

@@ -15,7 +15,7 @@ VID = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi", ".mts", ".mxf")
 
 
 def inbox():
-    base = paths.setting("output_dir") or os.path.join(os.path.expanduser("~"), "Engine Edit Videos")
+    base = paths.setting("output_dir") or os.path.join(os.path.expanduser("~"), "Editing Engine Videos")
     box = os.path.join(base, "_NEW VIDEO")
     for sub in ("inspiration videos", "my raw video"):
         os.makedirs(os.path.join(box, sub), exist_ok=True)

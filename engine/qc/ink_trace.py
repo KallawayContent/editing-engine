@@ -15,7 +15,7 @@ THE METHOD. At the settle time T the element is on screen and still:
    over 3+ frames (a write-on / typewriter). The exit (looking forward): the last frame over 0.5, and how (cut / fade / flicker).
 4. compare: the elements are matched by their place on the frame (centre, normalised 0-1), then by size. A difference in the entrance TYPE,
    the blink count, or more than 2 frames (at the reference's rate, in seconds) in the time to 95 % = DIFFERENT.
-Times in seconds AND frames at the file's real rate. Python: the Engine Edit Python (numpy, opencv). Licences: numpy BSD, OpenCV Apache-2.0,
+Times in seconds AND frames at the file's real rate. Python: the Editing Engine Python (numpy, opencv). Licences: numpy BSD, OpenCV Apache-2.0,
 Apple Vision on a Mac, RapidOCR on Windows (engine/ocr/visionscan.py).
 """
 import argparse, json, os, subprocess, sys, tempfile

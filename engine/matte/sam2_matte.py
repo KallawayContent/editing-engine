@@ -36,7 +36,7 @@ STEPS
    joined to the main shape, touches the frame edge and is 450 px or more (a piece of the room). DROP = the SAM 2 area < 80 % of the median of
    the 10 frames round it (a lost arm, a lost earring). Also the edge flicker (mean |a_k - a_k-1| in a 12 px band round S; and on still
    pixels only). check.json + check_sheet.jpg (each checked frame over --check-bg, flags boxed in red). --strict: exit 1 on a flag.
-RUN: ee matte VIDEO OUT_DIR ... (the Engine Edit Python; setup downloads SAM 2.1 large into models/sam2/).
+RUN: ee matte VIDEO OUT_DIR ... (the Editing Engine Python; setup downloads SAM 2.1 large into models/sam2/).
 Speed (M5 Pro Mac, 1080 x 1920; a computer with no GPU is much slower): SAM 2 ~1.3 s/frame for the body, ~0.7 s/frame for each extra object state; gf 0.5 s/frame; webm ~1 s/frame.
 LICENCES: SAM 2 code + weights Apache-2.0; pymatting MIT; the guided filter = an algorithm, no weights; Apple Vision = a macOS API;
 MediaPipe (Windows person matte) Apache-2.0."""
@@ -66,7 +66,7 @@ if a.size == "auto":
         a.size = next((k for k in ("large", "small", "tiny") if os.path.exists(paths.model("sam2", _SIZES[k][0]))), a.size)
 a.ckpt = a.ckpt or paths.model("sam2", _SIZES[a.size][0]); a.cfg = a.cfg or _SIZES[a.size][1]
 if not os.path.exists(a.ckpt):
-    raise SystemExit(f"no SAM 2 model at {a.ckpt}: run the Engine Edit setup again")
+    raise SystemExit(f"no SAM 2 model at {a.ckpt}: run the Editing Engine setup again")
 T0 = time.time()
 log = lambda *x: print(f"[{time.time() - T0:6.0f}s]", *x, flush=True)
 

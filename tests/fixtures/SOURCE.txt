@@ -1,4 +1,4 @@
 portrait.jpg: "Official portrait of NASA astronaut Jack Hathaway" (NASA ID jsc2025e068207_alt, NASA Johnson Space Center, 2025-09-19),
 from https://images.nasa.gov/details/jsc2025e068207_alt, scaled to 720 px wide.
 NASA images are public domain in the United States (a work of the US federal government); NASA asks that its images are not used to
-suggest an endorsement. Engine Edit uses it only as a test face for the face tracker and the cut-out tests.
+suggest an endorsement. Editing Engine uses it only as a test face for the face tracker and the cut-out tests.

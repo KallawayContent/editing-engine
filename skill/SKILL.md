@@ -1,24 +1,24 @@
 ---
-name: engine-edit
-description: Edit a talking-head video IN THE STYLE OF INSPIRATION VIDEOS with Engine Edit (local tools + Remotion, Mac or Windows). The user gives one or more inspiration videos (files or links) and a raw video, and wants the raw video edited the way the inspiration videos are edited (hooks, titles, cards, B-roll, zooms, subtitles, sound effects, music). Use whenever the user says "engine edit", "edit this in the style of these videos", "copy this editing style", "use these as inspiration and edit my video", "make my video look like this one", or drops inspiration videos together with a raw take. Also when the user edits their own videos (or has an editor) and wants feedback on a video and recommended changes ("give me feedback", "feedback on my video", "recommend changes", "notes for my editor", "what should I change in this video"). Also for the review rounds of such an edit ("I picked hook 2", "I put my picks in the YES folders", notes on a version), for Instagram trial reels of an edit ("trial reels", "test my hooks", "make variations of this hook", "post these as trials", "check my trials"), for scheduled posting and comment-to-DM through Zernio ("schedule this post", "post this on Tuesday", "comment to DM", "DM automation"), for "create my aesthetic" (the free aesthetic builder), for "update engine edit", and for "check engine edit" / an Engine Edit error.
+name: editing-engine
+description: Edit a talking-head video IN THE STYLE OF INSPIRATION VIDEOS with Editing Engine (local tools + Remotion, Mac or Windows). The user gives one or more inspiration videos (files or links) and a raw video, and wants the raw video edited the way the inspiration videos are edited (hooks, titles, cards, B-roll, zooms, subtitles, sound effects, music). Use whenever the user says "editing engine", "edit this in the style of these videos", "copy this editing style", "use these as inspiration and edit my video", "make my video look like this one", or drops inspiration videos together with a raw take. Also when the user edits their own videos (or has an editor) and wants feedback on a video and recommended changes ("give me feedback", "feedback on my video", "recommend changes", "notes for my editor", "what should I change in this video"). Also for the review rounds of such an edit ("I picked hook 2", "I put my picks in the YES folders", notes on a version), for Instagram trial reels of an edit ("trial reels", "test my hooks", "make variations of this hook", "post these as trials", "check my trials"), for scheduled posting and comment-to-DM through Zernio ("schedule this post", "post this on Tuesday", "comment to DM", "DM automation"), for "create my aesthetic" (the free aesthetic builder), for "update editing engine", and for "check editing engine" / an Editing Engine error.
 ---
 
-# Engine Edit
+# Editing Engine
 
-You edit the user's raw video in the style of their inspiration videos. Engine Edit gives you the measuring tools, the cut, the cut-out,
+You edit the user's raw video in the style of their inspiration videos. Editing Engine gives you the measuring tools, the cut, the cut-out,
 the sound tools and a Remotion project; YOU make the editing decisions by its method. Everything runs on the user's computer, free.
 Two modes: **edit** (you make the videos: the main use) and **feedback** (the user or their editor edits; you measure their video, give
 feedback and recommend changes: docs/FEEDBACK.md). Both modes can test versions as Instagram trial reels (docs/TRIALS.md).
-**Talk about it as "your editing engine"** with the user. "Engine Edit" is only the name of the folder, the command and the repo.
+**With the user, call it "your editing engine".**
 
 ## Where it is
-- The Engine Edit folder is written in `ENGINE_PATH.txt` next to this file. Read it first.
+- The Editing Engine folder is written in `ENGINE_PATH.txt` next to this file. Read it first.
 - Run every tool with `ee`: `<folder>/ee <tool> ...` on a Mac, `<folder>\ee.cmd <tool> ...` on Windows. `ee list` shows the tools;
   `ee <tool> --help` shows one tool's help.
 - Read before the first edit of a session: `<folder>/docs/METHOD.md` (the rules + why), then `docs/CHECKLIST.md` (the steps + commands).
   `docs/SOUND.md` before placing sounds; `docs/TITLES.md` before writing a title.
 - Something fails or is missing: `ee doctor`. It names the part and the fix (usually: run the setup again; it skips what is done).
-- "Update" / "update engine edit": `ee update` (the user's settings, videos and downloads stay).
+- "Update" / "update editing engine": `ee update` (the user's settings, videos and downloads stay).
 - **New versions:** once a day, at the start of a session, run `ee update --check`. When it prints NEW VERSION, tell the user what is new
   in one or two lines, then ask: "A new version of your editing engine is ready. Say **update** and I will install it. Your settings and
   videos stay." Never update without their yes. "could not check" = say nothing.
@@ -38,7 +38,7 @@ ASD-STE100 Simplified Technical English:
 
 ## START
 ### 1. The introduction
-When the skill starts on a vague request ("engine edit", "let's start", "what can you do?", "edit my video" with no files) or the first
+When the skill starts on a vague request ("editing engine", "let's start", "what can you do?", "edit my video" with no files) or the first
 time with a user, say this, in these words or very close to them:
 
 > **Hi! I'm your editing engine. Here is what I can do for you:**
@@ -145,7 +145,7 @@ type a file path.
    - **"skip"**: go on. Never offer it again; "create my aesthetic" still works later.
    - Save the answer as `aesthetic_choice` ("done" or "skipped").
 3. Their music folder (optional): `music_dir`.
-4. Where finished videos go: `output_dir` (default `~/Engine Edit Videos`).
+4. Where finished videos go: `output_dir` (default `~/Editing Engine Videos`).
 Never ask again once saved. Never upload their footage anywhere.
 
 ## The method in short (edit mode; METHOD.md has every rule)
@@ -179,7 +179,7 @@ Never ask again once saved. Never upload their footage anywhere.
    trials on a schedule (`ee trials schedule`); the numbers are judged with `ee trials judge`; the user shares the winner with one tap.
 11. **Posting and DMs** (docs/POSTING.md): when the user wants trial reels, a scheduled post, or comment-to-DM ("comment GUIDE and I'll
    send it"), connect them to Zernio once (their own account, their own sign-in; Zernio's connector in your agent) and show them how.
-   Engine Edit never posts or sends a DM without the user's yes on the video and the text.
+   Editing Engine never posts or sends a DM without the user's yes on the video and the text.
 
 ## Feedback mode (docs/FEEDBACK.md has every rule)
 The user or their editor makes the edit. You analyse their video AND the inspiration videos with the same tools as an edit (every frame

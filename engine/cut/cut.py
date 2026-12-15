@@ -29,7 +29,7 @@ timeline.json: {"source", "fps": "30/1", "fps_float", "duration", "duration_f",
   "cuts": [t of each cut], "pause_cuts": [{"src_from", "src_to", "removed", "after", "before"}], "params", "notes"}
 Seconds AND frames everywhere. The field names (clips: src_in, src_out, t, label, gain_db; words: w, start, end, clip, line, src_i)
 follow an older timeline format, so checks written for that format can read it.
-Python: the Engine Edit Python. ffmpeg for the render (libx264, LGPL/GPL build: a tool on the machine, not shipped code).
+Python: the Editing Engine Python. ffmpeg for the render (libx264, LGPL/GPL build: a tool on the machine, not shipped code).
 """
 import argparse, os, subprocess, sys
 from fractions import Fraction

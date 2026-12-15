@@ -1,5 +1,5 @@
 """analyze.py PROJECT_DIR INSPIRATION_VIDEO [INSPIRATION_VIDEO ...] [--lang en] [--raw RAW_VIDEO [--script SCRIPT]]
-STEP 1 OF EVERY ENGINE EDIT: break down each inspiration video, and (with --raw) cut the creator's raw video, all in one command.
+STEP 1 OF EVERY EDITING ENGINE: break down each inspiration video, and (with --raw) cut the creator's raw video, all in one command.
 
 For each inspiration video (named r1, r2 ... in the order given):
   PROJECT_DIR/ref/rN.mp4                   a copy of the inspiration video (the original is never changed)

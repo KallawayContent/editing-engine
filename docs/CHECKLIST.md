@@ -1,6 +1,6 @@
 # CHECKLIST: one video, step by step (with the commands)
 
-`ee` = the Engine Edit command: `<engine folder>/ee` on a Mac, `<engine folder>\ee.cmd` on Windows (the folder is in
+`ee` = the Editing Engine command: `<engine folder>/ee` on a Mac, `<engine folder>\ee.cmd` on Windows (the folder is in
 `skill/ENGINE_PATH.txt`). `ee <tool> --help` prints a tool's full help. PROJECT = a work folder for this video
 (default: `<output_dir>/<our video name> (<date>)/work/`). Rules: `METHOD.md`, `SOUND.md`, `TITLES.md`.
 

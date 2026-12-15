@@ -1,7 +1,7 @@
 #!/bin/sh
-# ee -- run an Engine Edit tool with the Engine Edit Python (Mac). `ee list` shows the tools.
+# ee -- run an Editing Engine tool with the Editing Engine Python (Mac). `ee list` shows the tools.
 DIR="$(cd "$(dirname "$0")" && pwd)"
 if [ ! -x "$DIR/.venv/bin/python" ]; then
-  echo "Engine Edit is not set up yet: run  sh \"$DIR/setup/setup.sh\""; exit 2
+  echo "Editing Engine is not set up yet: run  sh \"$DIR/setup/setup.sh\""; exit 2
 fi
 exec "$DIR/.venv/bin/python" "$DIR/ee.py" "$@"

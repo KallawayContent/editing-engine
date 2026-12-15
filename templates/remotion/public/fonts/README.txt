@@ -1,1 +1,1 @@
-Font files the user owns (with a licence for video use). Engine Edit ships no fonts.
+Font files the user owns (with a licence for video use). Editing Engine ships no fonts.

@@ -1,7 +1,7 @@
-"""paths.py -- where Engine Edit keeps its files on this computer (Mac or Windows). Every engine tool imports it first.
+"""paths.py -- where Editing Engine keeps its files on this computer (Mac or Windows). Every engine tool imports it first.
 
-  ROOT    = the Engine Edit folder (the one that holds engine/, skill/, setup/)
-  MODELS  = ROOT/models  (the model files that setup downloads: whisper, SAM 2 ...; env ENGINE_EDIT_MODELS moves it)
+  ROOT    = the Editing Engine folder (the one that holds engine/, skill/, setup/)
+  MODELS  = ROOT/models  (the model files that setup downloads: whisper, SAM 2 ...; env EDITING_ENGINE_MODELS moves it)
   LOCAL   = ROOT/.local  (config.json + caches; never in git)
   TOOLS   = ROOT/.tools  (ffmpeg, ffprobe and Node.js when setup had to download them; their bin folder goes first on PATH)
 
@@ -18,7 +18,7 @@ import sys
 
 ENGINE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(ENGINE)
-MODELS = os.environ.get("ENGINE_EDIT_MODELS") or os.path.join(ROOT, "models")
+MODELS = os.environ.get("EDITING_ENGINE_MODELS") or os.path.join(ROOT, "models")
 LOCAL = os.path.join(ROOT, ".local")
 # the sound-job files (sound_jobs.json, the CLAP cache, the installed creator sounds); the tests point it at a test folder
 SOUND_LOCAL = os.environ.get("EE_SOUND_LOCAL") or LOCAL

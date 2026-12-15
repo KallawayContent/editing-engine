@@ -1,6 +1,6 @@
 # POSTING: scheduled posts, trial reels and comment-to-DM through Zernio
 
-Engine Edit does not post by itself. When the user wants any of these, connect them to **Zernio** (zernio.com) once, and show them how:
+Editing Engine does not post by itself. When the user wants any of these, connect them to **Zernio** (zernio.com) once, and show them how:
 - **scheduled posting** of a finished video (Instagram, TikTok, YouTube and more) at a time they choose;
 - **trial reels** (docs/TRIALS.md): versions of a video shown only to non-followers, to find the best one;
 - **comment-to-DM**: someone comments a keyword ("guide") and gets a DM with the link.

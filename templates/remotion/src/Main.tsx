@@ -1,4 +1,4 @@
-// Main.tsx -- the starter video of Engine Edit. It shows the patterns every edit uses; the agent adds the devices of the inspiration
+// Main.tsx -- the starter video of Editing Engine. It shows the patterns every edit uses; the agent adds the devices of the inspiration
 // video's look (a title, a card, a counter ...) as new files in src/devices/ and puts them in the plan.
 //
 // LAYERS, back to front:

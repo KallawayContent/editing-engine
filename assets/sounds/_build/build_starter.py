@@ -1,11 +1,11 @@
-"""build_starter.py KENNEY_DIR -- builds assets/sounds/ (the STARTER PACK of Engine Edit; all public domain, CC0).
+"""build_starter.py KENNEY_DIR -- builds assets/sounds/ (the STARTER PACK of Editing Engine; all public domain, CC0).
 Two sources:
   1. Kenney.nl packs (CC0): Interface Sounds, UI Audio, Digital Audio, Impact Sounds. The files CLAP ranked best for each job are copied
      (as 48 kHz WAV). KENNEY_DIR = a folder that holds the unpacked packs.
   2. Sounds made here from numbers (no recording; CC0 like the rest): whooshes (noise through a moving band), risers (a rising tone +
      noise that peaks at the END: the peak goes on the word), camera shutters (two clicks 70 ms apart), typing and counters (Kenney clicks
      in a fast, uneven row), flickers (a buzz that goes off and on three times).
-The starter pack is basic. For a pro result, point Engine Edit at your own sound library (`ee sortsounds YOUR_FOLDER`)."""
+The starter pack is basic. For a pro result, point Editing Engine at your own sound library (`ee sortsounds YOUR_FOLDER`)."""
 import glob, json, os, subprocess, sys
 import numpy as np
 from scipy import signal

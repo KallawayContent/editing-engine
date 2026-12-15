@@ -1,5 +1,5 @@
 #!/bin/sh
-# setup.sh -- the first run of Engine Edit on a Mac: uv (into .tools/bin), Python 3.12 (managed by uv, inside .tools), the .venv,
+# setup.sh -- the first run of Editing Engine on a Mac: uv (into .tools/bin), Python 3.12 (managed by uv, inside .tools), the .venv,
 # then setup/setup.py does the rest. No admin password. Safe to run again. Arguments go on to setup.py (e.g. --no-models).
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

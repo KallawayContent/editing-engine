@@ -24,7 +24,7 @@ For each sound with a file:
 Without a file: HEARD = a spectral-flux peak within +-tol that is 3x the median flux of the +-1 s around it.
 
 Licences: numpy, scipy (BSD); ffmpeg (LGPL/GPL build, called as a program).
-Run: ee engine/qc/sounds.py RENDER.mp4 SOUNDS.json (the Engine Edit Python: numpy, scipy). qc.py runs it with --expect-sounds.
+Run: ee engine/qc/sounds.py RENDER.mp4 SOUNDS.json (the Editing Engine Python: numpy, scipy). qc.py runs it with --expect-sounds.
 """
 import json, os, subprocess, sys
 import numpy as np

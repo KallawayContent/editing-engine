@@ -4,7 +4,7 @@ A **trial reel** is an Instagram reel that goes ONLY to people who do not follow
 followers do not see it. After it runs, the creator can share it to the followers. So trial reels are an A/B test: post 2-5 versions of
 one video as trials, compare their numbers, and share only the best one to the followers.
 
-Engine Edit makes the versions, checks them, posts them as trials on a schedule through a posting service, reads the numbers, and names
+Editing Engine makes the versions, checks them, posts them as trials on a schedule through a posting service, reads the numbers, and names
 the winner. The creator approves the versions once and shares the winner with one tap. The tool: `ee trials` (new, schedule, judge,
 history).
 
@@ -14,7 +14,7 @@ history).
 |---|---|
 | Round 1, the hooks are delivered | "Pick your favourite hook and I make the full video. Or, if you want to test them as Instagram trial reels: tell me your top 3 (your favourite first). I build the body once and make 3 full videos, one with each hook." |
 | A full video is delivered (one hook) | "Do you want to test this video as Instagram trial reels? I make 2 more versions with a different opening, and post all 3 as trials. The best one is the one you share to your followers." |
-| The user asks for it alone | "make trial reels of this video", "test hooks", "make variations of this hook": an Engine Edit project of an earlier video, or a finished video from anywhere (see "Versions from a finished video"). |
+| The user asks for it alone | "make trial reels of this video", "test hooks", "make variations of this hook": an Editing Engine project of an earlier video, or a finished video from anywhere (see "Versions from a finished video"). |
 | Feedback mode, the brief is delivered | The brief's trial plan names the versions; their editor makes them (FEEDBACK.md "After the brief"). |
 
 Offer it once per video. "No" is fine: deliver the normal video.
@@ -76,7 +76,7 @@ account connected by the person who uses it, the Zernio connector in your agent,
    watermark of another app in any version.
 2. **Times**: `ee trials schedule --count 3 --start "<the user's best time>"`. The rules (save the user's own choice as
    `trial_schedule` in config, and use it after that):
-   - at least 3 hours between two trials; at most 2 trials a day from Engine Edit; the versions of one video over 1-2 days;
+   - at least 3 hours between two trials; at most 2 trials a day from Editing Engine; the versions of one video over 1-2 days;
    - never more than 5 trial reels a day on one account, all sources together.
 3. **Upload each file** to Zernio (POSTING.md, "A scheduled post", step 3).
 4. **Create each post** with `create_post`: `content` = the caption, `mediaItems` = the uploaded video, `scheduledFor` = its time,

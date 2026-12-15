@@ -1,5 +1,5 @@
 """creator_sounds.py [info | open | install FOLDER ... | links | doc] -- THE CREATOR'S SOUND PACK (run: ee creatorsounds ...).
-The sound effects the creator of Engine Edit uses, each tested in real edits and set up for its job (which event it goes on, how much it
+The sound effects the creator of Editing Engine uses, each tested in real edits and set up for its job (which event it goes on, how much it
 is used, which part of the file plays). The list is assets/creator_sounds/creator_sounds.json. The FILES are not in this repository:
 most come from Epidemic Sound (a paid subscription) and their licence does not allow sharing them; three are free (Pixabay).
 A user who wants them downloads them with their own account, then this tool finds them and puts them first in each sound job.
@@ -188,9 +188,9 @@ def merge(jobs):
 def doc():
     P = pack(); es = P["epidemic_sound"]
     L = ["# The creator's sound pack", "",
-         "The sound effects the creator of Engine Edit uses. Each one is tested in real edits and set up for its job.",
+         "The sound effects the creator of Editing Engine uses. Each one is tested in real edits and set up for its job.",
          "The files are not in this repository (their licences do not allow sharing). Download them with your own account,",
-         "then tell your agent the folder (`ee creatorsounds install <folder>`). Optional: Engine Edit works without them.", "",
+         "then tell your agent the folder (`ee creatorsounds install <folder>`). Optional: Editing Engine works without them.", "",
          f"- **Epidemic Sound** ({sum(s['source'] == 'epidemic' for s in P['sounds'])} sounds): {es['plan']} plan, {es['price']}. "
          f"{es['licence_note']} [Pricing]({es['pricing_url']})",
          f"- **Pixabay** ({sum(s['source'] == 'pixabay' for s in P['sounds'])} sounds): free. {P['pixabay']['licence_note']}",

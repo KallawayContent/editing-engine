@@ -1,4 +1,4 @@
-// Engine Edit renders: H.264 at a high quality. Remotion picks how many frames to render at once from the computer's cores.
+// Editing Engine renders: H.264 at a high quality. Remotion picks how many frames to render at once from the computer's cores.
 import {Config} from "@remotion/cli/config";
 Config.setVideoImageFormat("jpeg");
 Config.setJpegQuality(95);

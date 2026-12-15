@@ -6,7 +6,7 @@ distance). Any frame size; times in seconds AND frames at the file's real frame 
 videos with punch-ins.
 
 Licences: MediaPipe Face Landmarker (code + model) Apache-2.0; YuNet MIT; OpenCV Apache-2.0. All commercial-safe.
-Needs: mediapipe, opencv-contrib, numpy, scipy (the Engine Edit Python has them).
+Needs: mediapipe, opencv-contrib, numpy, scipy (the Editing Engine Python has them).
 
 --pick main (default): the main person's usual face only (faces in pictures, phones and cards are dropped; see facelib.pick_her).
   "her" is an older name for "main" and still works.

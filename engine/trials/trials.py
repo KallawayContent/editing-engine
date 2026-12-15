@@ -1,6 +1,6 @@
 """trials.py new | schedule | judge | history -- INSTAGRAM TRIAL REELS: the versions file, the posting times, the winner (engine/trials).
 
-A trial reel goes only to people who do not follow the account. Engine Edit posts 2-5 versions of one video as trial reels (each version
+A trial reel goes only to people who do not follow the account. Editing Engine posts 2-5 versions of one video as trial reels (each version
 differs in the first 2-3 s), reads their numbers, and names the one version to share to followers. The whole method: docs/TRIALS.md.
 
   ee trials new DELIVERY VERSION1.mp4 VERSION2.mp4 [...] [--change "hook: inspiration video 2" ...]

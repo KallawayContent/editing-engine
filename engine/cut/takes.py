@@ -31,7 +31,7 @@ Takes are labelled A, B, C ... in recording order. --keep-chosen keeps a "chosen
 Output: {"mode", "source", "lines": [{"id", "text"}], "takes": {"L1": {"auto", "chosen", "candidates": [...]}}, "asides", "utterances"}
 Each candidate: id, w0, w1 (word indexes of words.json), src_start, src_end, start_f, end_f, text, match, wps, loud_db, conf, fa,
 missing / changed / extra / diff (weighted wording differences), pauses, stumble_s, edge_clean, sharp, fails, score.
-Python: the Engine Edit Python (numpy, opencv-python-headless). No ML model in this tool.
+Python: the Editing Engine Python (numpy, opencv-python-headless). No ML model in this tool.
 """
 import argparse, difflib, json, os, sys
 

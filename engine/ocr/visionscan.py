@@ -107,7 +107,7 @@ def scan_python(path, do_text=True, do_faces=True):
 
 
 def self_test():
-    """Draw "ENGINE EDIT 2026" on a picture, read it back, and say which route read it (exit 1 if the words do not come back)."""
+    """Draw "EDITING ENGINE 2026" on a picture, read it back, and say which route read it (exit 1 if the words do not come back)."""
     import tempfile
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new("RGB", (900, 300), "white"); d = ImageDraw.Draw(im)
@@ -117,7 +117,7 @@ def self_test():
             font = ImageFont.truetype(f, 90); break
         except OSError:
             continue
-    d.text((40, 90), "ENGINE EDIT 2026", fill="black", font=font or ImageFont.load_default())
+    d.text((40, 90), "EDITING ENGINE 2026", fill="black", font=font or ImageFont.load_default())
     p = os.path.join(tempfile.mkdtemp(), "ocr_test.png"); im.save(p)
     prog = mac_program()
     if prog:

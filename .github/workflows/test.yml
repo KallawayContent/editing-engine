@@ -1,4 +1,4 @@
-# The Engine Edit test: a clean Windows PC and a clean Mac (GitHub's runners) run the real setup, then the end-to-end smoke test.
+# The Editing Engine test: a clean Windows PC and a clean Mac (GitHub's runners) run the real setup, then the end-to-end smoke test.
 # Free on a public repository. Start it by hand (Actions > test > Run workflow) or by a push that changes the code.
 name: test
 on:

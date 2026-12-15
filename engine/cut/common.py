@@ -8,7 +8,7 @@ What is in it:
 - toks(text): the word normaliser for comparing takes with a script (contractions out, punctuation out, "wanna" = "want to").
 - frame helpers: on-grid times as Fractions, so 29.97 fps (30000/1001) stays exact.
 
-Python: the Engine Edit Python (numpy, scipy, torch, torchaudio, silero-vad, opencv-python-headless). No model in this file.
+Python: the Editing Engine Python (numpy, scipy, torch, torchaudio, silero-vad, opencv-python-headless). No model in this file.
 """
 import json, re, subprocess
 from fractions import Fraction

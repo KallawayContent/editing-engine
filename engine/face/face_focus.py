@@ -10,7 +10,7 @@ OUTPUT (JSON on stdout): {"file", "frames_checked", "frames_with_face", "focus":
   "face_centre_in_card": [x, y] (px, where the face lands after the clamp), "centred": true/false (false = the clamp stopped it at an edge)}
 
 Licences: MediaPipe Face Landmarker Apache-2.0; YuNet MIT; OpenCV Apache-2.0.
-Run: ee engine/face/face_focus.py picture.jpg --card 600,600   (from the Engine Edit folder)
+Run: ee engine/face/face_focus.py picture.jpg --card 600,600   (from the Editing Engine folder)
 """
 import argparse, json, os, statistics, sys
 import cv2, numpy as np

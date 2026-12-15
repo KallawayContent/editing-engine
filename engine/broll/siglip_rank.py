@@ -9,7 +9,7 @@ Ranks B-roll candidates against each beat's line with SigLIP 2 (the rule: the mo
 - OUT_DIR/rank.json: per beat, every candidate with its score, best frame time; OUT_DIR/sheet_<beat>_top.jpg: the top N, numbered, with scores;
   OUT_DIR/sheet_<beat>_all.jpg: every candidate in the folder's own order (for an "agent's eye only" comparison).
 Model: SigLIP 2 (Google), Apache-2.0 code and weights: OK in a paid product. Runs on the GPU (Apple MPS or NVIDIA CUDA) or the CPU.
-Python: the Engine Edit Python (torch + transformers). Run: ee rank CANDIDATES_DIR BEATS.json OUT_DIR
+Python: the Editing Engine Python (torch + transformers). Run: ee rank CANDIDATES_DIR BEATS.json OUT_DIR
 """
 import argparse, json, os, subprocess, sys, glob, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import paths  # noqa: E402

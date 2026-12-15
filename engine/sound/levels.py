@@ -22,7 +22,7 @@ CLI:
   ee levels ref STEMS_DIR T0 T1                               # print the reference sound's LOUD50 and PEAK vs the voice
   ee levels take TAKE.wav OUR_VOICE.wav                       # print a placed take's LOUD50 and PEAK vs our voice
   ee levels bed STEMS_DIR T0 T1                               # print the music bed's level vs the voice (mix.py bed_db)
-Runs with the Engine Edit Python (numpy; ffmpeg on the PATH).
+Runs with the Editing Engine Python (numpy; ffmpeg on the PATH).
 """
 import os, subprocess, sys
 import numpy as np

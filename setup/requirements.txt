@@ -1,4 +1,4 @@
-# Engine Edit: the Python packages (one environment for every tool). setup.py installs them with uv.
+# Editing Engine: the Python packages (one environment for every tool). setup.py installs them with uv.
 # torch comes first, by setup.py (the NVIDIA build on Windows with an NVIDIA card); SAM 2 and rea-video come from GitHub, pinned.
 numpy>=2.0,<3
 scipy>=1.13

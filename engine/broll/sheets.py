@@ -1,7 +1,7 @@
 """sheets.py CANDIDATES_DIR OUT_DIR [--sub footage|real] [--only B1,B3] -- numbered contact sheets of every candidate of each beat, in folder
 order, with no scores (the agent looks at the whole pile, not only the model's top picks). One frame per candidate (40 % into a video).
 Also writes OUT_DIR/index_<beat>[_<sub>].json = the number -> file map, so a pick by number can be traced back.
-Python: the Engine Edit Python (Pillow; ffmpeg for frames). Run: ee sheets CANDIDATES_DIR OUT_DIR"""
+Python: the Editing Engine Python (Pillow; ffmpeg for frames). Run: ee sheets CANDIDATES_DIR OUT_DIR"""
 import glob, io, json, math, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import paths  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont

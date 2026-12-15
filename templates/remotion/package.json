@@ -1,8 +1,8 @@
 {
-  "name": "engine-edit-video",
+  "name": "editing-engine-video",
   "version": "1.0.0",
   "private": true,
-  "description": "An Engine Edit video: a Remotion project made from templates/remotion. public/plan.json drives it.",
+  "description": "An Editing Engine video: a Remotion project made from templates/remotion. public/plan.json drives it.",
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render"

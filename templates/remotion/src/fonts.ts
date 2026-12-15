@@ -2,7 +2,7 @@
 //  1. A Google Font (free, OFL): add its loader below, e.g. `import {loadFont as inter} from "@remotion/google-fonts/Inter";` and a line in
 //     FONTS. Remotion waits for it before each frame.
 //  2. A font file the user owns (a licence for video use): put it in public/fonts/ and add it to LOCAL. Fonts never go into the
-//     Engine Edit repository; each user brings their own.
+//     Editing Engine repository; each user brings their own.
 import {continueRender, delayRender, staticFile} from "remotion";
 import {loadFont as inter} from "@remotion/google-fonts/Inter";
 
