@@ -4,7 +4,7 @@ Run it with the engine's own Python:  ee tests/smoke.py   (GitHub Actions runs i
 It makes its own test video: a computer voice reads a short script (macOS `say` or Windows speech) over the public-domain NASA portrait in
 tests/fixtures/ (a slow zoom), with one line said twice (a retake). Then it runs every main tool on it, the way an edit does:
   doctor, ocr, transcribe, cut, faces, events, zoom, matte (SAM 2, 12 frames), sortsounds, creatorsounds, music, mix, analyze (rea-video), newproject +
-  render (Remotion, 45 frames, with the mix), qc, older, pinterest (network; a failure is only a warning).
+  render (Remotion, 45 frames, with the mix), qc, older, trials, pinterest (network; a failure is only a warning).
 Each step prints PASS / FAIL / WARN with its time. Exit 1 when a required step fails. Results: OUT_DIR/results.json (default tests/out/).
 """
 import argparse
@@ -228,6 +228,46 @@ def s_creator(c):
     return "3 of 3 fake downloads found; creator sounds first; takes kept"
 
 
+@step("trials")
+def s_trials(c):
+    """Three short versions: the versions file, the posting times (more than 5 a day refused), the verdict, the log, the history."""
+    d = os.path.join(c["out"], "trials_delivery"); os.makedirs(d, exist_ok=True)
+    os.environ["EE_TRIALS_LOG"] = os.path.join(c["out"], "trials_log.jsonl")
+    if os.path.exists(os.environ["EE_TRIALS_LOG"]):
+        os.remove(os.environ["EE_TRIALS_LOG"])
+    tj = os.path.join(d, "trials", "trials.json")
+    if os.path.exists(tj):
+        os.remove(tj)
+    files = []
+    for i in (1, 2, 3):
+        f = os.path.join(d, f"{i} version.mp4"); files.append(f)
+        ff("-f", "lavfi", "-i", f"color=c=gray:s=180x320:d={20 + i}", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono",
+           "-t", str(20 + i), "-shortest", f)
+    ee("trials", "new", d, *files, "--change", "hook: inspiration video 1", "--change", "hook: inspiration video 3",
+       "--change", "title: a number title")
+    if ee("trials", "schedule", "--count", "3", "--per-day", "6", check=False).returncode == 0:
+        raise RuntimeError("6 trials a day should be refused")
+    times = ee("trials", "schedule", "--count", "3", "--start", "2030-01-02 18:00").stdout
+    if "2030-01-03T18:00" not in times:
+        raise RuntimeError("version 3 should go on the next day at 18:00: " + times)
+    j = json.load(open(tj, encoding="utf-8"))
+    for v, (views, skip, watch) in zip(j["versions"], ((1400, 48.0, 9100), (1350, 39.5, 10400), (1500, 47.0, 8800))):
+        v["metrics"] = dict(views=views, skip_rate_pct=skip, avg_watch_ms=watch, hours=72)
+    json.dump(j, open(tj, "w", encoding="utf-8"), indent=1)
+    out = ee("trials", "judge", tj, "--json", "--log").stdout
+    if "SURE WINNER: version 2" not in out:
+        raise RuntimeError("version 2 should win: " + out)
+    for v, (views, skip, watch) in zip(j["versions"], ((140, 48.0, 9100), (132, 44.5, 9000), (150, 47.0, 8800))):
+        v["metrics"] = dict(views=views, skip_rate_pct=skip, avg_watch_ms=watch, hours=24)
+    json.dump(j, open(tj, "w", encoding="utf-8"), indent=1)
+    if "SURE WINNER" in ee("trials", "judge", tj).stdout:
+        raise RuntimeError("140 views at 24 h must never give a sure winner")
+    h = ee("trials", "history").stdout
+    if "hook" not in h:
+        raise RuntimeError("the history should list the hook changes: " + h)
+    return "versions file, times, sure winner on 1,400 views, no winner on 140 views, history"
+
+
 @step("music")
 def s_music(c):
     songs = os.path.join(c["out"], "songs"); os.makedirs(songs, exist_ok=True)
@@ -352,7 +392,7 @@ def main():
         ctx["only"].add("make video")
     print(f"Engine Edit smoke test on {paths.machine()}, Python {sys.version.split()[0]}", flush=True)
     for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_still, s_zoom, s_matte, s_sort, s_creator, s_music, s_mix, s_analyze,
-               s_render, s_qc, s_older, s_pin):
+               s_render, s_qc, s_older, s_trials, s_pin):
         fn(ctx)
     json.dump(results, open(os.path.join(ctx["out"], "results.json"), "w", encoding="utf-8"), indent=1)
     bad = [r for r in results if r["status"] == "FAIL"]

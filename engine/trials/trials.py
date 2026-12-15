@@ -1,0 +1,207 @@
+"""trials.py new | schedule | judge | history -- INSTAGRAM TRIAL REELS: the versions file, the posting times, the winner (engine/trials).
+
+A trial reel goes only to people who do not follow the account. Engine Edit posts 2-5 versions of one video as trial reels (each version
+differs in the first 2-3 s), reads their numbers, and names the one version to share to followers. The whole method: docs/TRIALS.md.
+
+  ee trials new DELIVERY VERSION1.mp4 VERSION2.mp4 [...] [--change "hook: inspiration video 2" ...]
+        writes DELIVERY/trials/trials.json: one entry per version (file, length, its one change, and empty fields for the caption,
+        the post id, the posting time and the numbers). Version 1 = the user's first pick. One --change per file, in the same order.
+  ee trials schedule --count 3 --start "2026-12-16 18:00" [--gap-hours 3] [--per-day 2]
+        the posting times in this computer's time zone (ISO 8601 with the offset: give them to the posting service as scheduledFor).
+        Version i goes on day i // per-day, gap-hours after the one before it on the same day. More than 5 a day is refused;
+        under 3 hours apart prints a warning.
+  ee trials judge DELIVERY/trials/trials.json [--log] [--json]
+        compares the versions on the 3-SECOND HOLD (100 - skip rate) and the AVERAGE WATCH TIME (as a share of the length):
+          SURE WINNER    P(best hold) >= 0.90, at least 2 points of hold over the next version, watch share not more than 5 % under
+                         the best other version, views at least half of the most-viewed version, every version 1,000+ views,
+                         read 72 h or more after posting.
+          LEAN           the same gaps with P(best hold) >= 0.75, or a sure winner on too few views or too early. Not proof.
+          NO DIFFERENCE  nothing passes: share the user's favourite (version 1).
+        Raw views never decide (they jump by chance). --log adds the test to .local/trials_log.jsonl; --json writes the verdict into
+        trials.json ("result").
+  ee trials history
+        over all this user's logged tests: which kind of change ("hook", "title", "first picture", "first line" = the text before
+        ":" in each version's change) won how often.
+
+Numbers per version, in trials.json "metrics" (from the posting service, or typed from the Instagram app's insights):
+  {"views": 1200, "skip_rate_pct": 41.5, "avg_watch_ms": 9300, "hours": 72}   (shares, saves, likes, comments: kept, not judged)
+Licence: Python standard library (+ ffprobe for the length)."""
+import datetime as dt
+import json
+import os
+import random
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import paths  # noqa: E402
+
+LOG = os.environ.get("EE_TRIALS_LOG") or os.path.join(paths.LOCAL, "trials_log.jsonl")
+SURE_P, LEAN_P, MIN_GAP, WATCH_TOL, MIN_VIEWS, MIN_HOURS, DRAWS = 0.90, 0.75, 0.02, 0.95, 1000, 72, 20000
+
+
+def arg(a, name, default=None):
+    return a[a.index(name) + 1] if name in a and a.index(name) + 1 < len(a) else default
+
+
+def length_s(p):
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                             capture_output=True, text=True, timeout=60).stdout.strip()
+        return round(float(out), 2)
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return None
+
+
+def cmd_new(a):
+    if len(a) < 3:
+        sys.exit("ee trials new DELIVERY VERSION1.mp4 VERSION2.mp4 [...] [--change TEXT ...]")
+    D = os.path.abspath(a[0])
+    files, changes, i = [], [], 1
+    while i < len(a):
+        if a[i] == "--change" and i + 1 < len(a):
+            changes.append(a[i + 1]); i += 2
+        else:
+            files.append(os.path.abspath(a[i])); i += 1
+    if len(files) < 2:
+        sys.exit("a trial needs 2 or more versions")
+    if len(files) > 5:
+        sys.exit("at most 5 versions of one video (the account's trial limit; docs/TRIALS.md)")
+    for f in files:
+        if not os.path.isfile(f):
+            sys.exit(f"not found: {f}")
+    T = os.path.join(D, "trials"); os.makedirs(T, exist_ok=True)
+    out = os.path.join(T, "trials.json")
+    if os.path.exists(out):
+        sys.exit(f"{out} exists: edit it, or move it away first (never overwrite a running test)")
+    vs = []
+    for n, f in enumerate(files, 1):
+        vs.append(dict(n=n, file=os.path.relpath(f, D) if f.startswith(D + os.sep) else f, length_s=length_s(f),
+                       change=changes[n - 1] if n <= len(changes) else ("the user's first pick" if n == 1 else f"version {n}"),
+                       caption="", status="made", post_id="", scheduled_for="", metrics={}))
+    json.dump(dict(video=os.path.basename(D), made=dt.datetime.now().astimezone().isoformat(timespec="seconds"), versions=vs),
+              open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(f"wrote {out}: {len(vs)} versions")
+    for v in vs:
+        print(f"  {v['n']}  {v['length_s']} s  {v['change']}  ({v['file']})")
+
+
+def cmd_schedule(a):
+    count = int(arg(a, "--count", 3)); gap = float(arg(a, "--gap-hours", 3)); per = int(arg(a, "--per-day", 2))
+    start = arg(a, "--start")
+    if per > 5:
+        sys.exit("more than 5 trial reels a day is refused (docs/TRIALS.md)")
+    if per < 1 or count < 1:
+        sys.exit("--count and --per-day must be 1 or more")
+    t0 = dt.datetime.fromisoformat(start.replace(" ", "T")) if start else (dt.datetime.now() + dt.timedelta(minutes=30)).replace(second=0, microsecond=0)
+    t0 = t0.astimezone() if t0.tzinfo is None else t0
+    if gap < 3:
+        print("WARNING: under 3 hours apart. The advice is 3 hours or more (docs/TRIALS.md).")
+    times = [t0 + dt.timedelta(days=i // per, hours=gap * (i % per)) for i in range(count)]
+    for i, t in enumerate(times, 1):
+        print(f"version {i}: {t.isoformat(timespec='minutes')}")
+
+
+def judge(doc):
+    vs = [v for v in doc["versions"] if (v.get("metrics") or {}).get("views") is not None
+          and (v.get("metrics") or {}).get("skip_rate_pct") is not None]
+    if len(vs) < 2:
+        return dict(verdict="NO NUMBERS", winner=None, note="numbers for 2 or more versions are needed (views + skip rate)", rows=[])
+    rng = random.Random(7)
+    rows = []
+    for v in vs:
+        m = v["metrics"]; views = int(m["views"]); hold = max(0.0, min(1.0, 1 - float(m["skip_rate_pct"]) / 100))
+        held = round(views * hold)
+        ws = (m["avg_watch_ms"] / 1000 / v["length_s"]) if m.get("avg_watch_ms") is not None and v.get("length_s") else None
+        rows.append(dict(n=v["n"], change=v.get("change", ""), views=views, hold=round(hold, 4), a=1 + held, b=1 + views - held,
+                         watch_share=round(ws, 4) if ws is not None else None, hours=m.get("hours")))
+    wins = [0] * len(rows)
+    for _ in range(DRAWS):
+        d = [rng.betavariate(r["a"], r["b"]) for r in rows]
+        wins[d.index(max(d))] += 1
+    for r, w in zip(rows, wins):
+        r["p_best"] = round(w / DRAWS, 3)
+        del r["a"], r["b"]
+    top = max(rows, key=lambda r: r["p_best"]); others = [r for r in rows if r is not top]
+    gap = top["hold"] - max(r["hold"] for r in others)
+    ows = [r["watch_share"] for r in others if r["watch_share"] is not None]
+    watch_ok = top["watch_share"] is None or not ows or top["watch_share"] >= WATCH_TOL * max(ows)
+    views_ok = top["views"] >= 0.5 * max(r["views"] for r in rows)
+    enough = all(r["views"] >= MIN_VIEWS for r in rows)
+    hrs = [r["hours"] for r in rows if r["hours"] is not None]
+    late = len(hrs) == len(rows) and min(hrs) >= MIN_HOURS
+    notes = []
+    if not watch_ok:
+        notes.append(f"version {top['n']} holds more but is watched less: the watch-time guard stops it")
+    if not views_ok:
+        notes.append(f"version {top['n']} got under half the views of the most-viewed version")
+    if not enough:
+        notes.append(f"a version has under {MIN_VIEWS} views: a result is a lean, not proof")
+    if not late:
+        notes.append(f"read under {MIN_HOURS} h after posting (or the hours are missing): read again at {MIN_HOURS} h")
+    if top["p_best"] >= SURE_P and gap >= MIN_GAP and watch_ok and views_ok and enough and late:
+        verdict, win = "SURE WINNER", top["n"]
+    elif top["p_best"] >= LEAN_P and gap >= MIN_GAP and watch_ok and views_ok:
+        verdict, win = "LEAN", top["n"]
+    else:
+        verdict, win = "NO DIFFERENCE", None
+        notes.append("share the user's favourite (version 1)")
+    return dict(verdict=verdict, winner=win, hold_gap_points=round(gap * 100, 1), note="; ".join(notes), rows=rows)
+
+
+def cmd_judge(a):
+    if not a:
+        sys.exit("ee trials judge DELIVERY/trials/trials.json [--log] [--json]")
+    f = os.path.abspath(a[0]); doc = json.load(open(f, encoding="utf-8"))
+    r = judge(doc)
+    print(f"{'ver':>3}  {'views':>7}  {'hold %':>6}  {'watch %':>7}  {'P(best)':>7}  change")
+    for x in r["rows"]:
+        ws = f"{x['watch_share'] * 100:.1f}" if x["watch_share"] is not None else "-"
+        print(f"{x['n']:>3}  {x['views']:>7}  {x['hold'] * 100:6.1f}  {ws:>7}  {x['p_best']:7.3f}  {x['change']}")
+    print(f"== {r['verdict']}" + (f": version {r['winner']}" if r["winner"] else "") + (f"  ({r['note']})" if r["note"] else ""))
+    stamp = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+    if "--json" in a:
+        doc["result"] = dict(r, judged=stamp)
+        json.dump(doc, open(f, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        print("wrote the verdict into", f)
+    if "--log" in a and r["rows"]:
+        os.makedirs(paths.LOCAL, exist_ok=True)
+        with open(LOG, "a", encoding="utf-8") as o:
+            o.write(json.dumps(dict(date=stamp, video=doc.get("video", ""), verdict=r["verdict"], winner=r["winner"],
+                                    versions=r["rows"]), ensure_ascii=False) + "\n")
+        print("logged in", LOG)
+
+
+def kind(change):
+    return (change.split(":")[0] if ":" in change else change).strip().lower() or "?"
+
+
+def cmd_history(a):
+    if not os.path.exists(LOG):
+        print("no logged trial tests yet (ee trials judge ... --log)"); return
+    stats = {}
+    tests = [json.loads(l) for l in open(LOG, encoding="utf-8") if l.strip()]
+    for t in tests:
+        for v in t["versions"]:
+            s = stats.setdefault(kind(v.get("change", "")), dict(tested=0, sure=0, lean=0))
+            s["tested"] += 1
+            if t["winner"] == v["n"]:
+                s["sure" if t["verdict"] == "SURE WINNER" else "lean"] += 1
+    print(f"{len(tests)} logged tests")
+    print(f"{'change':24s} {'tested':>6} {'sure wins':>9} {'leans':>6}")
+    for k, s in sorted(stats.items(), key=lambda x: -(x[1]["sure"] * 2 + x[1]["lean"])):
+        print(f"{k[:24]:24s} {s['tested']:>6} {s['sure']:>9} {s['lean']:>6}")
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__); sys.exit(0 if a else 2)
+    cmds = dict(new=cmd_new, schedule=cmd_schedule, judge=cmd_judge, history=cmd_history)
+    if a[0] not in cmds:
+        sys.exit(f"unknown: {a[0]} (new, schedule, judge, history)")
+    cmds[a[0]](a[1:])
+
+
+if __name__ == "__main__":
+    main()

@@ -24,7 +24,7 @@ Talk to your agent:
 - "Use my sound effects folder `D:\Sounds`." (Better than the starter sounds.)
 - "Use the creator's sounds." The 45 sound effects the creator uses, set up for their jobs ([the list](docs/CREATOR_SOUNDS.md)).
   Optional: 42 need your own Epidemic Sound subscription; 3 are free. Without them, Engine Edit uses your sounds or the free starter pack.
-- "Update Engine Edit." / "Check Engine Edit."
+- "Update Engine Edit." / "Check Engine Edit." (The agent also tells you, once a day, when a new version is ready.)
 
 How an edit goes:
 
@@ -32,6 +32,19 @@ How an edit goes:
 2. **Round 2, the full video**, in the style of the hook you picked: every line that can use one of the inspiration videos' devices gets
    it (never forced), plus B-roll folders where YOU pick the clips, title options, and a version with and without music.
 3. You give notes; the agent makes the next version.
+4. **Optional: Instagram trial reels.** Pick your top 3 hooks instead of one (or say yes after the video is done): the agent makes a
+   version with each hook, you watch them, and it posts them as trial reels (shown only to non-followers) through your own Zernio
+   account. It reads the numbers and tells you which one to share to your followers ([docs/TRIALS.md](docs/TRIALS.md)).
+
+You edit yourself, or you have an editor? Say "give me feedback": the agent compares your video with the videos you like, gives
+feedback and recommends changes in a brief for your editor, with time codes and pictures ([docs/FEEDBACK.md](docs/FEEDBACK.md)). Say "do it for me" at any time and it
+makes the edit.
+
+Your visual style (optional): say "create my aesthetic" and the agent opens the free aesthetic builder that Kallaway built. You swipe
+through pictures, it finds your aesthetic, and the B-roll searches use it.
+
+Posting (optional): scheduled posts, trial reels and comment-to-DM go through your own Zernio account; the agent shows you how to
+connect it ([docs/POSTING.md](docs/POSTING.md)).
 
 Tips: 3-8 inspiration videos of ONE creator give the best result (more videos = more editing ideas). Film your raw video in good light.
 
@@ -46,6 +59,7 @@ Tips: 3-8 inspiration videos of ONE creator give the best result (more videos = 
 | `engine/sound` | sound jobs, levels under the voice, the mix; sorts your own sound folder (CLAP) | Apache-2.0 models |
 | `engine/broll` | Pinterest clip-pick folders (logged out), B-roll ranking (SigLIP 2) | Apache-2.0 |
 | `engine/analyze` | the inspiration-video breakdown + stems (rea-video) | Apache-2.0 |
+| `engine/trials` | Instagram trial reels: the versions file, the posting times, the winner (`ee trials`) | |
 | `templates/remotion` | the video project the agent builds in (Remotion) | see below |
 | `assets/sounds` | starter sound effects | CC0 (public domain) |
 

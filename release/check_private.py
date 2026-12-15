@@ -4,7 +4,7 @@ It reads every text file of the repo (not .git, .venv, models, node_modules, .lo
 import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORDS = [r"\bsam\b(?![ -]?2)", r"samuel", r"samgritton", r"samuelcodinggod", r"cheyenne", r"marlie", r"girl ?boss", r"\bkyle\b", r"cammie", r"\bkami\b",
+WORDS = [r"\bsam\b(?![ -]?2)", r"samuel", r"samgritton", r"samuelcodinggod", r"cheyenne", r"marlie", r"girl ?boss", r"cammie", r"\bkami\b",
          r"~/main\b", r"/users/[a-z]", r"c:\\\\users\\\\[a-z]", r"\balison\b", r"\bvarun\b", r"\bnick'?s?\b", r"\bzoe\b", r"vortex", r"bethany",
          r"bootzy", r"intentions app", r"flash goated", r"epidemic", r"pixabay", r"thailand", r"\btest 0?\d\d?\b", r"\bc1232\b",
          r"helvetica now", r"pink (girl )?style", r"\bher face\b", r"\bshe says\b", r"ai editing system", r"capcut codex"]

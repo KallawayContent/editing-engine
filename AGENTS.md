@@ -33,7 +33,7 @@ Engine Edit folder. An Intel Mac is not supported.
    - Windows: `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\engine-edit\setup\setup.ps1"`
 4. **Check it**: Mac `~/engine-edit/ee doctor`, Windows `& "$env:USERPROFILE\engine-edit\ee.cmd" doctor`. Every required line must say
    `ok`. A `MISSING` line names its fix; usually: run the setup again.
-5. **Tell the user** (in plain words): Engine Edit is installed. Start a NEW agent session (so the `engine-edit` skill loads) and say
+5. **Tell the user** (in plain words): your editing engine (Engine Edit) is installed. Start a NEW agent session (so the `engine-edit` skill loads) and say
    "edit my video": the agent then opens a folder and shows where to drag the inspiration videos and the raw video. (Or say it all at
    once: "Edit my video raw.mp4 in the style of these inspiration videos: a.mp4, b.mp4".)
 
@@ -47,3 +47,5 @@ If a step fails, show the user the last lines of the error and the step number; 
   end-to-end test (`ee tests/smoke.py`), run by `.github/workflows/test.yml` on Windows and a Mac.
 - Every tool imports `engine/paths.py` first (the folders, the device, the settings). Paths in code are never absolute.
 - Before a commit: `python release/check_private.py` must print `== 0 private hits`.
+- Before a push that users should get: raise `VERSION` (YYYY.MM.DD; a second release on the same day = YYYY.MM.DD.2) and add its
+  plain-word lines at the top of `CHANGES.md`. `ee update --check` compares the user's `VERSION` with GitHub's and shows the new lines.

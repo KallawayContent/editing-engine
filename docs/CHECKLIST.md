@@ -9,6 +9,9 @@
 - [ ] You know: the inspiration video(s), our raw video, a script if the user has one, the user's sound folder and music folder (ask once;
       write them as `sounds_dir` / `music_dir` in `.local/config.json`), and whether the user wants titles.
 - [ ] A sound folder that is new or changed: `ee sortsounds "<folder>"` (one time).
+- [ ] The first time with a user: the introduction and the mode (edit / feedback; feedback = FEEDBACK.md, not this checklist), the sound
+      choice (edit mode), then the optional visual style offer (skill: "create my aesthetic"). A saved
+      aesthetic (`aesthetic_file`, `aesthetic_assets_dir`) feeds every B-roll search (METHOD.md B9).
 
 ## 1. Analyse (one command, it runs in parallel)
 - [ ] `ee analyze PROJECT INSPIRATION_1.mp4 [INSPIRATION_2.mp4 ...] --raw RAW.mp4 [--script SCRIPT.txt]`
@@ -39,7 +42,8 @@
 - [ ] CHECK each hook against its inspiration video BEFORE the user sees it:
       `ee events pair ref/rN.mp4 renders/hookN_nomusic.mp4 --to <hook end + 1 s>` (every MISSING / LATE / EARLY / EXTRA fixed or named),
       `ee ink pair ...`, `ee layoutdiff ...`, `ee qc renders/hookN_nomusic.mp4`. Look at the first 6 s side by side at full size.
-- [ ] Deliver: `<output>/<video> (<date>)/hooks/` (one file per hook) + an EMPTY `winner/` folder + a short README. STOP: the user picks.
+- [ ] Deliver: `<output>/<video> (<date>)/hooks/` (one file per hook) + an EMPTY `winner/` folder + a short README. STOP: the user picks
+      ONE hook, or their TOP 3 (favourite first) to test as Instagram trial reels (TRIALS.md). Ask it that way.
 
 ## 4. Round 2: THE FULL VIDEO (from the picked hook)
 - [ ] The look = the picked hook's inspiration video (METHOD.md P3).
@@ -53,9 +57,21 @@
       `ee still ref/rN.mp4 renders/full.mp4 --zone <graphics zone>` (FAIL = ours stands still much longer than the inspiration video).
 - [ ] Deliver: the full video with music + without music, `Clip picks/`, `parts/` (`ee parts`), `titles/` + `title winner/`, README.md
       (every rule ticked; every body device: menu or NEW, its line, its job). `ee older "<delivery>"` moves older versions away.
-- [ ] End the message with the B-roll offer (METHOD.md B7).
+- [ ] End the message with the B-roll offer (METHOD.md B7). The user picked ONE hook: offer trial reels once (TRIALS.md).
 
 ## 5. After the user's picks
 - [ ] Hook versions from the user's YES picks only (the hook's look; the title from `title winner/`).
 - [ ] Their notes become the next version (v2, v3 ...). A note that is a rule for every video ("our sounds are too loud") goes into
       `.local/notes.md` and is applied to every later video of this user.
+
+## 6. Trial reels (when the user picked their top 3, or said yes to the offer; TRIALS.md has every rule)
+- [ ] The versions: top 3 hooks + ONE body built once (the look of hook 1), or one hook + 2 versions with ONE visible change each.
+- [ ] Every version: `ee qc`, `ee events pair` on its hook, `ee still`, and the join at full size (1 s before and after the cut).
+- [ ] Deliver into `<delivery>/trials/` (`1 <name>.mp4`, `2 ...`, `3 ...` + a README with each version's ONE change), then
+      `ee trials new "<delivery>" <files> --change "hook: ..." --change "title: ..." ...`. STOP: the user watches every version.
+- [ ] On "post them": Zernio connected (once; TRIALS.md), a new caption per version, `ee trials schedule --count N --start "<time>"`,
+      upload + `create_post` with `platformOptions: { trialParams: { graduationStrategy: "MANUAL" } }`; the post ids + times into
+      `trials.json`.
+- [ ] Feedback mode: the same trial steps for the versions their editor made (FEEDBACK.md); `ee qc` on each first.
+- [ ] At 24 h and 72 h: `get_post_metrics` -> `trials.json`, then `ee trials judge "<delivery>/trials/trials.json" --json`
+      (`--log` at 72 h). Tell the user the verdict and how to share the winner (View insights -> Share to everyone).

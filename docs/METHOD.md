@@ -21,7 +21,7 @@ note. The delivery README ticks every rule: done (with its output file) or not d
 | # | Step |
 |---|---|
 | P1 | **Group the inspiration videos by creator** (unless the user says otherwise). One creator = one style. 3-8 videos of one creator is best: more videos = a bigger device menu. One video works too. |
-| P2 | **Round 1 = THE HOOKS.** One hook per inspiration video, copied CLOSELY: every frame of its hook (structure, devices, timing to the frame), with our words; sounds by `SOUND.md`. Deliver one file per hook, NO music, plus an empty `winner/` folder. The user drags the best hook into `winner/` (or names it). Stop and wait. |
+| P2 | **Round 1 = THE HOOKS.** One hook per inspiration video, copied CLOSELY: every frame of its hook (structure, devices, timing to the frame), with our words; sounds by `SOUND.md`. Deliver one file per hook, NO music, plus an empty `winner/` folder. The user drags the best hook into `winner/` (or names it), or names their TOP 3 to test as Instagram trial reels (`TRIALS.md`). Stop and wait. |
 | P3 | **The look** = the picked hook's inspiration video ONLY. Every device of our body wears this look. (A body where each device kept its own inspiration video's look looked scattered.) |
 | P4 | **The device menu** = every device of ALL the creator's inspiration videos, each with its JOB (what it does for the words: "labels each step of a list", "defines the key word", "shows a change from one state to another", "shows the thing that is named") and its measurements. Write it to the project as `MENU.md`. |
 | P5 | **Round 2 = THE BODY, line by line.** For each of the creator's lines ask: "does this line fit this device?" It fits only when the line ALREADY does the device's job in the creator's own words. Never change, add or stretch the creator's words to make a device fit. Fits -> the device, in the look. No -> the next device of the menu. No device fits but the line has a job (a step, a new term, a number, a story moment, a contrast) -> BUILD A NEW DEVICE from the look's parts. The line has no job -> plain talk (the inspiration videos have plain talk too). |
@@ -74,6 +74,7 @@ no change in the creator's words; a chart on a line that has no number.
 | B6 | **Body B-roll = parts**: each B-roll moment gets 3 options of DIFFERENT kinds (a built card, a real page or clip, a Pinterest clip), each with its own `YES` folder. |
 | B7 | **Search words come from OUR line** (its words and its idea), 2-3 words ("content creator aesthetic"). The inspiration video's B-roll subjects or look are copied only when the user asks for it. After every delivery, offer it in one line: "If you want B-roll in the same aesthetic as the inspiration video's B-roll, tell me and I will search for it." |
 | B8 | One steady shot per B-roll moment (no clip that cuts inside itself). No clip with burned-in text unless the text is the point. |
+| B9 | **The user's own aesthetic** (the free Style Build Out, skill: "create my aesthetic"; config `aesthetic_file` + `aesthetic_assets_dir`): when it is saved, read the style file before the B-roll searches. Its assets folder is the user's own library (B1, the first source). Each search = the subject of OUR line (B7) + the look words of the user's kept style that fits the line best. Without it, B7 alone. |
 
 ## Delivery
 

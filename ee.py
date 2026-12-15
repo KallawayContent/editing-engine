@@ -43,6 +43,7 @@ TOOLS = {
     "look":       ("engine/broll/look.py", "grade a B-roll clip toward a look"),
     "sheets":     ("engine/broll/sheets.py", "contact sheets of picture folders"),
     "older":      ("engine/process/older_versions.py", "move older versions of a delivery into Older Versions/"),
+    "trials":     ("engine/trials/trials.py", "Instagram trial reels: the versions file, the posting times, the winner (docs/TRIALS.md)"),
     "parts":      ("engine/process/parts_export.py", "short exports of each part of a video, or options side by side"),
     "render":     ("engine/render/render.py", "render a Remotion project and put the mixes on it"),
     "newproject": ("engine/render/new_project.py", "make a new Remotion project from the starter template"),
