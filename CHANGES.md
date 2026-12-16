@@ -2,6 +2,14 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.16.1
+- Fixed: your aesthetic now really guides your B-roll. Before, the agent was told to add your style's words to each B-roll search, and it
+  could forget. Now the B-roll search does it by itself: when your style file is saved (say "create my aesthetic"), every search, for the
+  opening and for the rest of the video, runs in your look ("dna helix" becomes "dna helix dark cinematic").
+- New: a very specific subject (the exact company, product or person in a news story) is searched without the look, because good footage of
+  it rarely exists in any style. And when a search in your look finds almost nothing, the engine also searches it without the look, so a
+  folder never comes back empty.
+
 ## 2026.12.15.4
 - New: the 24-hour check. After your trial reels go out, your computer checks their numbers 24 hours later by itself. You choose once:
   the engine posts the winner as a normal reel for you (only when one version clearly wins), or it tells you the results and you pick.

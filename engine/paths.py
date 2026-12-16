@@ -7,6 +7,8 @@
 
 config.json (written by setup, edited by the user or the agent):
   {"sounds_dir": "<the user's sound-effect folder>", "music_dir": "<the user's music folder>", "output_dir": "<where finished work goes>"}
+  + optional "aesthetic_file" (the aesthetic builder's style file, my-style-build-out.md) and "aesthetic_assets_dir" (its folder):
+    when "aesthetic_file" is set, every B-roll search of `ee picks` runs in that look (engine/broll/clip_picks.py)
 
 Import it from any engine tool with:
   sys.path.insert(0, <the engine folder>); import paths

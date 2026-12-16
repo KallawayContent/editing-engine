@@ -492,6 +492,20 @@ def s_older(c):
     return "v1 moved, v2 on top"
 
 
+@step("aesthetic searches")
+def s_aesthetic(c):
+    """the B-roll searches run in the user's look (config aesthetic_file / --aesthetic); "plain:" terms and the thin fallback stay plain"""
+    sf = os.path.join(c["out"], "my-style-build-out.md")
+    with open(sf, "w", encoding="utf-8") as f:
+        f.write("# My style\n\n### 1. Motion Blur (36 % of my keeps: 13 kept)\n\n### 2. Dark Cinematic (56 % of my keeps: 20 kept)\n")
+    r = ee("picks", "--root", os.path.join(c["out"], "picks_dry"), "--aesthetic", sf, "--dry-run", "T", "hook|dna helix", "4|plain:acme robotics")
+    got = [l for l in r.stdout.splitlines() if l.startswith("SEARCH ")]
+    want = ['SEARCH hook|dna helix dark cinematic   (thin -> also plain "dna helix")', "SEARCH 4|acme robotics"]
+    if got != want:
+        raise RuntimeError(f"searches {got} != {want}")
+    return "styled + plain + fallback planned"
+
+
 @step("pinterest", required=False)
 def s_pin(c):
     out = os.path.join(c["out"], "pins"); ee("pinterest", "get", "sunrise ocean", out, "2", timeout=600)
@@ -514,7 +528,7 @@ def main():
         ctx["only"].add("make video")
     print(f"Editing Engine smoke test on {paths.machine()}, Python {sys.version.split()[0]}", flush=True)
     for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_still, s_zoom, s_matte, s_sort, s_creator, s_music, s_mix, s_analyze,
-               s_render, s_qc, s_older, s_trials, s_trialauto, s_pin):
+               s_render, s_qc, s_older, s_trials, s_trialauto, s_aesthetic, s_pin):
         fn(ctx)
     json.dump(results, open(os.path.join(ctx["out"], "results.json"), "w", encoding="utf-8"), indent=1)
     bad = [r for r in results if r["status"] == "FAIL"]

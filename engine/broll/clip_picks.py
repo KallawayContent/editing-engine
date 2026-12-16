@@ -13,6 +13,12 @@ At most N videos (--keep, default 25) and N + 10 pictures (--keep-img). Three te
 --more: add to folders that exist. --filter-only: run the text filter again on the folders that exist (never on YES).
 SEARCH TERMS: short (2-3 words), from the creator's own line and its idea ("content creator aesthetic"), not from the inspiration video's
 own B-roll (unless the user asks for that look).
+THE USER'S AESTHETIC (automatic): when config.json has "aesthetic_file" (the style file of the aesthetic builder, my-style-build-out.md) or
+--aesthetic FILE is given, every term is searched IN THAT LOOK: "<term> <the user's top kept style>" ("dna helix dark cinematic";
+--styles 2 = one search for each of the top 2 styles). A very specific subject that is unlikely to exist in the look (the exact company,
+product, person or event of a news story) is written "plain:TERM" and searched without it. AND a styled search that brings back fewer than
+--fallback videos (default 8) is searched again WITHOUT the look into the same folder, so a rare subject never comes back empty.
+--no-aesthetic: plain searches for this run. --dry-run: print the searches it would run (one "PART|TERM" a line) and stop.
 """
 import json
 import os
@@ -45,11 +51,49 @@ def opt(k, d):
 
 KEEP = opt("--keep", 25)
 KEEP_IMG = opt("--keep-img", KEEP + 10)
-MORE, ONLY = "--more" in args, "--filter-only" in args
-args = [a for a in args if a not in ("--more", "--filter-only")]
+NSTY = opt("--styles", 1)
+FALLBACK = opt("--fallback", 8)
+AESTH = None
+if "--aesthetic" in args:
+    i = args.index("--aesthetic"); AESTH = os.path.expanduser(args[i + 1]); del args[i:i + 2]
+NO_AESTH = "--no-aesthetic" in args
+MORE, ONLY, DRY = "--more" in args, "--filter-only" in args, "--dry-run" in args
+args = [a for a in args if a not in ("--more", "--filter-only", "--no-aesthetic", "--dry-run")]
+if not AESTH and not NO_AESTH:
+    AESTH = (paths.config() or {}).get("aesthetic_file") or None
+if AESTH and not os.path.isfile(os.path.expanduser(AESTH)):
+    print(f"aesthetic file not found ({AESTH}): plain searches", flush=True); AESTH = None
+
+
+def pack_styles(path):
+    """the kept styles of the aesthetic builder's style file, the biggest share first ("### 2. Dark Cinematic (56 % of my keeps ...")"""
+    with open(os.path.expanduser(path), encoding="utf-8") as f:
+        t = f.read()
+    got = [(m.group(1).strip(), int(m.group(2))) for m in re.finditer(r"^#{2,4}\s*\d+\.\s*(.+?)\s*\((\d+)\s*%", t, re.M)]
+    return [n for n, pc in sorted(got, key=lambda x: -x[1])]
 if len(args) < 1 or (len(args) < 2 and not ONLY):
     sys.exit(__doc__)
 name, pairs = args[0], [a.split("|", 1) if "|" in a else ["", a] for a in args[1:]]
+PLAIN = {}   # a styled term -> its plain term (the fallback search)
+if AESTH:
+    STY = [x.lower() for x in pack_styles(AESTH)[:NSTY]]
+    if STY:
+        print("aesthetic:", AESTH, "->", ", ".join(STY), flush=True)
+        styled = []
+        for pt, tm in pairs:
+            if tm.startswith("plain:"):
+                styled.append([pt, tm[6:]]); continue
+            for st in STY:
+                styled.append([pt, f"{tm} {st}"]); PLAIN[f"{tm} {st}"] = tm
+        pairs = styled
+    else:
+        print(f"aesthetic: no kept styles found in {AESTH}: plain searches", flush=True)
+else:
+    pairs = [[pt, tm[6:] if tm.startswith("plain:") else tm] for pt, tm in pairs]
+if DRY:
+    for pt, tm in pairs:
+        print(f"SEARCH {pt or 'hook'}|{tm}" + (f"   (thin -> also plain \"{PLAIN[tm]}\")" if tm in PLAIN else ""))
+    sys.exit(0)
 root = ROOT; os.makedirs(root, exist_ok=True)
 FILT = os.path.join(root, "_filtered"); os.makedirs(FILT, exist_ok=True)
 POOL = os.path.join(root, "_downloads"); os.makedirs(POOL, exist_ok=True)
@@ -191,7 +235,7 @@ def run(job):
     return job, got
 
 
-for (label, term, sub), got in ThreadPoolExecutor(3).map(run, jobs):
+def take(label, sub, got):
     why = {}
     for kind, pre, keep in (("video", "v", KEEP), ("image", "i", KEEP_IMG)):
         if kind not in got:
@@ -208,6 +252,22 @@ for (label, term, sub), got in ThreadPoolExecutor(3).map(run, jobs):
                 why[bad] = why.get(bad, 0) + 1; os.replace(p, os.path.join(FILT, fn)); continue
             seen.add(pid); have += 1
             os.replace(p, os.path.join(sub, pre + fn.split("_")[0] + "_" + pid + os.path.splitext(fn)[1].lower()))
-    nv = sum(1 for f in os.listdir(sub) if f.startswith("v")); ni = sum(1 for f in os.listdir(sub) if f.startswith("i"))
+    return why
+
+
+def count(sub):
+    return (sum(1 for f in os.listdir(sub) if f.startswith("v") and os.path.isfile(os.path.join(sub, f))),
+            sum(1 for f in os.listdir(sub) if f.startswith("i") and os.path.isfile(os.path.join(sub, f))))
+
+
+thin = []
+for (label, term, sub), got in ThreadPoolExecutor(3).map(run, jobs):
+    why = take(label, sub, got); nv, ni = count(sub)
     print(f"[{name}] {label}: {nv} videos + {ni} pictures; filtered out: " + (", ".join(f"{v} {k}" for k, v in sorted(why.items())) or "none"), flush=True)
+    if term in PLAIN and nv < FALLBACK:
+        thin.append((label, PLAIN[term], sub))
+# a rare subject in the look came back thin: search it again WITHOUT the look, into the same folder
+for (label, term, sub), got in ThreadPoolExecutor(3).map(run, thin):
+    why = take(label, sub, got); nv, ni = count(sub)
+    print(f"[{name}] {label} + plain \"{term}\" (few in the look): {nv} videos + {ni} pictures", flush=True)
 print("READY:", root)

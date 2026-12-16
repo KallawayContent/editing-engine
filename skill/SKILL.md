@@ -175,8 +175,11 @@ Never ask again once saved. Never upload their footage anywhere.
    delivery, `ee still INSPIRATION.mp4 OURS.mp4 --zone <graphics zone>` must pass (ours never stands still much longer than theirs).
 5. B-roll: the hook's B-roll = Pinterest clip picks with YES folders (`ee picks`); the user picks, you build from their picks. Body B-roll
    moments = parts (3 options of different kinds, a YES each). Search words come from OUR lines. When the user has a saved aesthetic
-   (`aesthetic_file`): read it first; their assets folder is their own library (the first source); each search = the subject of OUR
-   line + the look words of their kept style that fits the line best.
+   (`aesthetic_file`): read it first; their assets folder is their own library (the first source). `ee picks` then searches EVERY term
+   in their look by itself (the hook's and the body's): "<subject of OUR line> <their top kept style>", e.g. "dna helix dark cinematic".
+   Write a very specific subject that is unlikely to exist in their look (the exact company, product, person or event of a news story) as
+   "plain:TERM". A styled search that comes back thin (under 8 videos) is searched again without the look, into the same folder.
+   Never run the B-roll searches without the look when `aesthetic_file` is saved (only `--no-aesthetic` when the user asks).
 6. Sound (SOUND.md): our job rules decide where and what kind; the inspiration videos decide how many and how loud; every sound's
    loudest 10 ms stays 7 dB under the voice. Music: the user's song closest to the inspiration video's music; always a no-music version too.
 7. Titles (TITLES.md), only when the inspiration videos have an on-screen title: the words by the title method, the look of their title.
