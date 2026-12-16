@@ -9,7 +9,7 @@ FOLDERS (under --root, usually <the delivery folder>/Clip picks):
 WHAT COMES OUT before the user sees it (files the user would reject anyway; they go to <root>/_filtered/, never deleted here):
   - text on it (the engine's text reader): 2+ words, or 1 word on a mostly plain background (a text card), or a near-blank frame;
   - a video with 2+ cuts in its first 8 s, a video under 2 s or under 480 px; a picture under 500 px; the same pin twice.
-At most N videos (--keep, default 25) and N + 10 pictures (--keep-img). Three terms at a time.
+At most N videos (--keep, default 25) and N + 10 pictures (--keep-img; --videos-only = no pictures). Three terms at a time.
 --more: add to folders that exist. --filter-only: run the text filter again on the folders that exist (never on YES).
 SEARCH TERMS: short (2-3 words), from the creator's own line and its idea ("content creator aesthetic"), not from the inspiration video's
 own B-roll (unless the user asks for that look).
@@ -18,7 +18,10 @@ THE USER'S AESTHETIC (automatic): when config.json has "aesthetic_file" (the sty
 --styles 2 = one search for each of the top 2 styles). A very specific subject that is unlikely to exist in the look (the exact company,
 product, person or event of a news story) is written "plain:TERM" and searched without it. AND a styled search that brings back fewer than
 --fallback videos (default 8) is searched again WITHOUT the look into the same folder, so a rare subject never comes back empty.
---no-aesthetic: plain searches for this run. --dry-run: print the searches it would run (one "PART|TERM" a line) and stop.
+--no-aesthetic: plain searches for this run.
+WHEN PINTEREST BLOCKS (engine/broll/stock.py, the user's own free keys: `ee keys pixabay`, `ee keys apify`): videos come from Apify (Pinterest
+through Apify's servers), else Pixabay; and a folder still under 8 videos is filled from Pixabay. Each prints a "FALLBACK:" line: tell the
+user when a fallback source is in use. No keys = the old way (wait for Pinterest). EE_NO_PINTEREST=1 = skip Pinterest (a test). --dry-run: print the searches it would run (one "PART|TERM" a line) and stop.
 """
 import json
 import os
@@ -32,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); import paths  # noqa: E402,F401  (ffmpeg on the PATH)
 sys.path.insert(0, HERE)
 import pinterest  # noqa: E402
+import stock  # noqa: E402
 
 OCR_PY = os.path.join(paths.ENGINE, "ocr", "visionscan.py")
 IMG = (".jpg", ".jpeg", ".png", ".webp")
@@ -51,6 +55,8 @@ def opt(k, d):
 
 KEEP = opt("--keep", 25)
 KEEP_IMG = opt("--keep-img", KEEP + 10)
+if "--videos-only" in args:   # no picture searches (a style whose videos have almost no still pictures)
+    args.remove("--videos-only"); KEEP_IMG = 0
 NSTY = opt("--styles", 1)
 FALLBACK = opt("--fallback", 8)
 AESTH = None
@@ -106,7 +112,7 @@ with open(os.path.join(root, "HOW TO PICK.txt"), "w", encoding="utf-8") as f:
 
 
 def pin_id(fn):
-    m = re.search(r"pinterest_(.+?)\.(mp4|mov|gif|webm|jpe?g|png|webp)$", fn, re.I)
+    m = re.search(r"(?:pinterest|pixabay|apify)_(.+?)\.(mp4|mov|gif|webm|jpe?g|png|webp)$", fn, re.I)
     return (m.group(1) if m else re.sub(r"^[vi]\d+_", "", os.path.splitext(fn)[0]))[:40]
 
 
@@ -223,6 +229,9 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
 
 
+BLOCKED = [1] if os.environ.get("EE_NO_PINTEREST") else []   # once Pinterest blocks, the rest of the run goes to the fallback
+
+
 def run(job):
     label, term, sub = job
     got = {}
@@ -231,7 +240,17 @@ def run(job):
         if have >= keep:
             continue
         folder = os.path.join(POOL, slug(term) + ("-videos" if kind == "video" else ""))
-        got[kind] = (folder, pinterest.get(term, folder, int((keep - have) * 2.5), videos=(kind == "video"), seen=set(seen)))
+        n = int((keep - have) * 2.5); fb = stock.key("apify_token") or stock.key("pixabay_key")
+        if not BLOCKED:
+            try:
+                got[kind] = (folder, pinterest.get(term, folder, n, videos=(kind == "video"), seen=set(seen), on_block="raise" if fb else "wait"))
+                continue
+            except pinterest.Blocked:
+                BLOCKED.append(1)
+        # Pinterest blocks this connection: videos come from Apify (Pinterest through Apify's servers), else Pixabay; pictures wait
+        if kind == "video" and fb:
+            print(f"FALLBACK: Pinterest blocked -> \"{term}\" from " + ("Apify" if stock.key("apify_token") else "Pixabay"), flush=True)
+            got[kind] = (folder, stock.apify(term, folder, n, seen) or stock.pixabay(term, folder, n, seen))
     return job, got
 
 
@@ -270,4 +289,16 @@ for (label, term, sub), got in ThreadPoolExecutor(3).map(run, jobs):
 for (label, term, sub), got in ThreadPoolExecutor(3).map(run, thin):
     why = take(label, sub, got); nv, ni = count(sub)
     print(f"[{name}] {label} + plain \"{term}\" (few in the look): {nv} videos + {ni} pictures", flush=True)
+# THE LAST FILL: a folder still under 8 videos gets Pixabay videos (the term, then the term without the look), so none comes back empty
+if stock.key("pixabay_key"):
+    for label, term, sub in jobs:
+        nv, ni = count(sub)
+        if nv >= min(8, KEEP):
+            continue
+        print(f"FALLBACK: {label} has {nv} videos -> Pixabay", flush=True)
+        folder = os.path.join(POOL, "pixabay-" + slug(term)); fs = stock.pixabay(term, folder, 20, seen)
+        if term in PLAIN:
+            fs += stock.pixabay(PLAIN[term], folder, 20, seen)
+        take(label, sub, {"video": (folder, fs)}); nv, ni = count(sub)
+        print(f"[{name}] {label} + Pixabay: {nv} videos + {ni} pictures", flush=True)
 print("READY:", root)

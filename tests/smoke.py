@@ -506,6 +506,15 @@ def s_aesthetic(c):
     return "styled + plain + fallback planned"
 
 
+@step("fallback keys")
+def s_keys(c):
+    """`ee keys` answers (the Pixabay / Apify fallback of `ee picks`); the keys themselves are the user's own"""
+    r = ee("keys")
+    if "pixabay:" not in r.stdout or "apify:" not in r.stdout:
+        raise RuntimeError(r.stdout[-300:])
+    return r.stdout.strip().replace("\n", ", ")
+
+
 @step("pinterest", required=False)
 def s_pin(c):
     out = os.path.join(c["out"], "pins"); ee("pinterest", "get", "sunrise ocean", out, "2", timeout=600)
@@ -528,7 +537,7 @@ def main():
         ctx["only"].add("make video")
     print(f"Editing Engine smoke test on {paths.machine()}, Python {sys.version.split()[0]}", flush=True)
     for fn in (s_doctor, s_make, s_ocr, s_transcribe, s_cut, s_faces, s_events, s_still, s_zoom, s_matte, s_sort, s_creator, s_music, s_mix, s_analyze,
-               s_render, s_qc, s_older, s_trials, s_trialauto, s_aesthetic, s_pin):
+               s_render, s_qc, s_older, s_trials, s_trialauto, s_aesthetic, s_keys, s_pin):
         fn(ctx)
     json.dump(results, open(os.path.join(ctx["out"], "results.json"), "w", encoding="utf-8"), indent=1)
     bad = [r for r in results if r["status"] == "FAIL"]

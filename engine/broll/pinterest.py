@@ -164,7 +164,7 @@ def pause(lo=2.0, hi=4.0):
     time.sleep(random.uniform(lo, hi))
 
 
-def get(query, out_dir, n, videos=False, seen=None, max_pages=12):
+def get(query, out_dir, n, videos=False, seen=None, max_pages=12, on_block="wait"):
     """Download up to n videos (videos=True) or pictures of a search into out_dir, in Pinterest's order. Names: NNN_pinterest_<id>.ext.
     seen = a set of pin ids to skip (and it is filled). Returns the list of files."""
     os.makedirs(out_dir, exist_ok=True)
@@ -174,6 +174,8 @@ def get(query, out_dir, n, videos=False, seen=None, max_pages=12):
         try:
             pins, bookmark = search(query, 25, bookmark, scope="videos" if videos else "pins")
         except Blocked as e:
+            if on_block == "raise":   # the caller has a fallback source (engine/broll/stock.py)
+                raise
             print(f"pinterest: {e}; waiting 60 s", flush=True); time.sleep(60); continue
         for p in pins:
             if len(files) >= n:

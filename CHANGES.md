@@ -2,6 +2,12 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.16.2
+- New: Pinterest can no longer stop your edit. When Pinterest limits your searches, the B-roll search goes on with Apify (Pinterest
+  searches through Apify's servers) or Pixabay (free stock videos), and the agent tells you which one it used. A search that finds few
+  videos is filled from Pixabay. You make the free keys once: `ee keys pixabay` and `ee keys apify` (the agent gives you the steps).
+- New: `ee picks --videos-only` (no picture searches), for styles whose videos have almost no still pictures.
+
 ## 2026.12.16.1
 - Fixed: your aesthetic now really guides your B-roll. Before, the agent was told to add your style's words to each B-roll search, and it
   could forget. Now the B-roll search does it by itself: when your style file is saved (say "create my aesthetic"), every search, for the

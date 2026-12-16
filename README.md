@@ -43,6 +43,10 @@ makes the edit.
 Your visual style (optional): say "create my aesthetic" and the agent opens the free aesthetic builder that Kallaway built. You swipe
 through pictures, it finds your aesthetic, and the B-roll searches use it.
 
+B-roll when Pinterest blocks (optional): two free keys keep the B-roll searches going when Pinterest limits your connection.
+`ee keys pixabay` (free stock videos) and `ee keys apify` (Pinterest searches through Apify's servers; free plan = $5 of use a month).
+The agent gives you the steps.
+
 Posting (optional): scheduled posts, trial reels and comment-to-DM go through your own Zernio account; the agent shows you how to
 connect it ([docs/POSTING.md](docs/POSTING.md)).
 

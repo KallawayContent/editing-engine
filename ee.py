@@ -39,6 +39,7 @@ TOOLS = {
     "matte":      ("engine/matte/sam2_matte.py", "the person cut-out (SAM 2) of a video, as PNGs + a transparent WebM"),
     "picks":      ("engine/broll/clip_picks.py", "Pinterest B-roll folders (logged out) with a YES folder each, for the user to pick"),
     "pinterest":  ("engine/broll/pinterest.py", "a logged-out Pinterest search / download"),
+    "keys":       ("engine/broll/stock.py", "save your free B-roll keys (Pixabay, Apify): the fallback when Pinterest blocks"),
     "rank":       ("engine/broll/siglip_rank.py", "rank B-roll pictures against each line of the script (SigLIP 2)"),
     "look":       ("engine/broll/look.py", "grade a B-roll clip toward a look"),
     "sheets":     ("engine/broll/sheets.py", "contact sheets of picture folders"),
