@@ -178,10 +178,10 @@ Never ask again once saved. Never upload their footage anywhere.
    words. Otherwise the next device, a NEW device in the look, or plain talk. FORCED = A FAIL. Never change the creator's words.
    Every card keeps the inspiration video's hold motion; nothing stays on screen much longer than the inspiration video keeps it. Before
    delivery, `ee still INSPIRATION.mp4 OURS.mp4 --zone <graphics zone>` must pass (ours never stands still much longer than theirs).
-5. B-roll: the hook's B-roll = Pinterest clip picks with YES folders (`ee picks`); the user picks, you build from their picks. THE HOOK
-   GETS THE MOST B-ROLL (METHOD B10): about 3x the searches of a body moment, folders per hook line, the real footage of the news or
-   product next to the vibe searches. THE WINNING B-ROLL CHECK (METHOD B11): when the YES folders are done, link every pick into
-   `winning B-roll/` by hook line, each file named by what it shows; tell the user to delete any clip outside the vibe or off its line;
+5. B-roll: the hook's B-roll = Pinterest clip picks with YES folders (`ee picks`); the user picks, you build from their picks. THE HOOK (= the first 3-4
+   seconds, the opening line, not the whole intro) GETS THE MOST B-ROLL (METHOD B10): about 3x the searches of any other line, the real
+   footage of the news or product next to the vibe searches. THE WINNING B-ROLL CHECK (METHOD B11): when the YES folders are done, link every pick into
+   `winning B-roll/` by the line it goes with ("1 hook - ...", "2 - ..."), each file named by what it shows; tell the user to delete any clip outside the vibe or off its line;
    build the hooks only from what is left, and never render a video with a deleted clip. Body B-roll
    moments = parts (3 options of different kinds, a YES each). Search words come from OUR lines. When the user has a saved aesthetic
    (`aesthetic_file`): read it first; their assets folder is their own library (the first source). `ee picks` then searches EVERY term

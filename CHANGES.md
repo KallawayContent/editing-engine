@@ -2,9 +2,13 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.8
+- Clearer: "the hook" means the first 3-4 seconds of your video (the opening line), not the whole intro. That opening line gets the
+  most B-roll searches, and the `winning B-roll` folder is sorted by line: "1 hook", then "2", "3" ...
+
 ## 2026.12.17.7
-- More B-roll for your hook: the hook now gets about three times as many B-roll searches as a moment in the body, one set for each
-  line of the hook, with real footage of the news or product next to the vibe searches.
+- More B-roll for your hook: the hook now gets about three times as many B-roll searches as a moment in the body, for its
+  opening line, with real footage of the news or product next to the vibe searches.
 - New: the winning B-roll check. When you finish picking, the agent puts every clip you picked into one `winning B-roll` folder, sorted
   by the hook line it goes with. Delete any clip that does not fit the vibe or the line; the agent never uses a clip you delete.
 
