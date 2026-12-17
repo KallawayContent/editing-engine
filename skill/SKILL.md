@@ -165,6 +165,9 @@ Never ask again once saved. Never upload their footage anywhere.
 1. **Analyse** every inspiration video: `ee analyze PROJECT INSP1.mp4 [INSP2.mp4 ...] --raw RAW.mp4 [--script SCRIPT.txt]`. The hook of each
    inspiration video is studied on EVERY frame, at full size, in numbers (timing to the frame, places, sizes, entrances, sounds).
    Measure each device from its entrance to its EXIT (METHOD A11): how it moves while it stays (growth, drift, scroll), how long it stays.
+   ANY "analyse this video" = THE FULL METHOD (METHOD A12): every analysis rule, ending with a done / not done table. THE BODY TOO on every
+   frame, each device type at least once (A13). Each device carries its own MEASURED sound (A14), never a guess. A brief to a helper
+   agent names every rule; never "analyse it like before".
 2. **Round 1 = THE HOOKS.** One hook per inspiration video, copied CLOSELY with our words. Check each against its inspiration video with the
    engine's tools before the user sees it. Deliver `hooks/` (one file each, NO music) + an empty `winner/` folder. STOP. Ask: "Pick your favourite hook, or, to test them
    as Instagram trial reels, your top 3 (favourite first)." Always add: "Pick by the edit and the B-roll. Don't worry about the words of

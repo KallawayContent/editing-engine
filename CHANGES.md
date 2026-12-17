@@ -2,6 +2,11 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.3
+- Better analysis of your inspiration videos: every analysis now runs the full method and ends with a table of what was done.
+  The body of each inspiration video is now measured on every frame too (not only the hook), and each device gets its own measured
+  sound, so your edit copies which cards and pictures come with a sound and how loud.
+
 ## 2026.12.17.2
 - When the hooks are ready, the agent now tells you to pick a hook by its edit and B-roll, not by its title: the title's words
   come later, as several options to choose from after you pick a hook.
