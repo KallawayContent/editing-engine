@@ -2,6 +2,11 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.9
+- Smarter B-roll searches: for each line of your video, the agent now checks what the line is about. A line that names a real thing
+  (a product, a company, a person, an event) gets real footage of that thing first, from its own official videos. A line about an idea or a
+  feeling gets searches in your aesthetic, as before.
+
 ## 2026.12.17.8
 - Clearer: "the hook" means the first 3-4 seconds of your video (the opening line), not the whole intro. That opening line gets the
   most B-roll searches, and the `winning B-roll` folder is sorted by line: "1 hook", then "2", "3" ...
