@@ -2,6 +2,12 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.7
+- More B-roll for your hook: the hook now gets about three times as many B-roll searches as a moment in the body, one set for each
+  line of the hook, with real footage of the news or product next to the vibe searches.
+- New: the winning B-roll check. When you finish picking, the agent puts every clip you picked into one `winning B-roll` folder, sorted
+  by the hook line it goes with. Delete any clip that does not fit the vibe or the line; the agent never uses a clip you delete.
+
 ## 2026.12.17.5
 - Fixed: with 10 or more inspiration videos, the sound scan skipped every video after the ninth. It now reads all of them.
 
