@@ -167,7 +167,8 @@ Never ask again once saved. Never upload their footage anywhere.
    Measure each device from its entrance to its EXIT (METHOD A11): how it moves while it stays (growth, drift, scroll), how long it stays.
 2. **Round 1 = THE HOOKS.** One hook per inspiration video, copied CLOSELY with our words. Check each against its inspiration video with the
    engine's tools before the user sees it. Deliver `hooks/` (one file each, NO music) + an empty `winner/` folder. STOP. Ask: "Pick your favourite hook, or, to test them
-   as Instagram trial reels, your top 3 (favourite first)." The user picks ONE hook, or their top 3 (docs/TRIALS.md).
+   as Instagram trial reels, your top 3 (favourite first)." Always add: "Pick by the edit and the B-roll. Don't worry about the words of
+   the title: after you pick a hook, you get several title options to choose from." (Users judged the hooks by their titles.) The user picks ONE hook, or their top 3 (docs/TRIALS.md).
 3. **The look** = the picked hook's inspiration video only. **The device menu** = every device of all the inspiration videos + its JOB.
 4. **Round 2 = THE BODY, line by line**: a device goes on a line only when the line ALREADY does that device's job in the creator's own
    words. Otherwise the next device, a NEW device in the look, or plain talk. FORCED = A FAIL. Never change the creator's words.

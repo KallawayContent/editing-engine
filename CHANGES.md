@@ -2,6 +2,10 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.2
+- When the hooks are ready, the agent now tells you to pick a hook by its edit and B-roll, not by its title: the title's words
+  come later, as several options to choose from after you pick a hook.
+
 ## 2026.12.17.1
 - Cheaper Apify searches: the engine now uses the cheap Apify actor `shahidirfan/Pinterest-Search-Scraper` and asks for at most 100
   results a search, so a search costs about $0.10 (before: about $0.50, and the free $5 could run out in one day).

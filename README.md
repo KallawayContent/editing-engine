@@ -29,6 +29,8 @@ Talk to your agent:
 How an edit goes:
 
 1. **Round 1, the hooks.** One hook for each inspiration video, copied closely with your words. You pick the best one.
+   Pick by the edit and the B-roll. Don't worry about the words of the title yet: after you pick a hook, you get several title
+   options to choose from.
 2. **Round 2, the full video**, in the style of the hook you picked: every line that can use one of the inspiration videos' devices gets
    it (never forced), plus B-roll folders where YOU pick the clips, title options, and a version with and without music.
 3. You give notes; the agent makes the next version.
