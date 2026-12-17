@@ -173,6 +173,11 @@ Never ask again once saved. Never upload their footage anywhere.
    engine's tools before the user sees it. Deliver `hooks/` (one file each, NO music) + an empty `winner/` folder. STOP. Ask: "Pick your favourite hook, or, to test them
    as Instagram trial reels, your top 3 (favourite first)." Always add: "Pick by the edit and the B-roll. Don't worry about the words of
    the title: after you pick a hook, you get several title options to choose from." (Users judged the hooks by their titles.) The user picks ONE hook, or their top 3 (docs/TRIALS.md).
+2b. **Hook notes + THE B-ROLL CHECK** (METHOD P2b): after the hook pick, ask what to add or change in the hook and offer 2-3 ideas (the B-roll
+   runs on to the turn word, every on-screen word written out in full, a motion graphic = one big number + one action, pictures closer to
+   the look, music); their notes = a " v2" hook file. Before the full render, copy every B-roll clip you chose into `B-roll check/`
+   (`<NN> <mm.ss> <its line's words>`) and say: "Delete any clip that is outside the vibe, or that does not fit what is said on its line.
+   I will not render the video with a clip you deleted." STOP. Replace each deleted clip with another of the same idea.
 3. **The look** = the picked hook's inspiration video only. **The device menu** = every device of all the inspiration videos + its JOB.
 4. **Round 2 = THE BODY, line by line**: a device goes on a line only when the line ALREADY does that device's job in the creator's own
    words. Otherwise the next device, a NEW device in the look, or plain talk. FORCED = A FAIL. Never change the creator's words.
