@@ -180,8 +180,10 @@ Never ask again once saved. Never upload their footage anywhere.
    delivery, `ee still INSPIRATION.mp4 OURS.mp4 --zone <graphics zone>` must pass (ours never stands still much longer than theirs).
 5. B-roll: the hook's B-roll = Pinterest clip picks with YES folders (`ee picks`); the user picks, you build from their picks. THE HOOK (= the first 3-4
    seconds, the opening line, not the whole intro) GETS THE MOST B-ROLL (METHOD B10): about 3x the searches of any other line, per line by
-   METHOD B12: a line that NAMES a real thing (product, company, person, event, place, study) = real footage of it first (its own
-   official videos; news last); an idea / feeling / general activity line = vibe searches in the user's aesthetic. THE WINNING B-ROLL CHECK (METHOD B11): when the YES folders are done, link every pick into
+   METHOD B12: a line that NAMES a real thing (product, company, person, event, place, study) = real footage of it first, sources in
+   METHOD B12's order (its own YouTube, its newsroom, Instagram/TikTok from the USER's links, X + LinkedIn posts, news last). At the
+   START of each new video with such lines, remind the user: "Please search Instagram (and TikTok) for <the named things> and paste me
+   any good reels: I can't browse profiles without a login." an idea / feeling / general activity line = vibe searches in the user's aesthetic. THE WINNING B-ROLL CHECK (METHOD B11): when the YES folders are done, link every pick into
    `winning B-roll/` by the line it goes with ("1 hook - ...", "2 - ..."), each file named by what it shows; tell the user to delete any clip outside the vibe or off its line;
    build the hooks only from what is left, and never render a video with a deleted clip. Body B-roll
    moments = parts (3 options of different kinds, a YES each). Search words come from OUR lines. When the user has a saved aesthetic

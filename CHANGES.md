@@ -2,6 +2,11 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.10
+- More places for real footage: when a line names a real thing, the agent looks at its own YouTube channel, its press page, and posts
+  on X and LinkedIn, with news coverage last. At the start of each video it asks you to search Instagram and TikTok and paste good reels,
+  because it can't browse profiles without a login.
+
 ## 2026.12.17.9
 - Smarter B-roll searches: for each line of your video, the agent now checks what the line is about. A line that names a real thing
   (a product, a company, a person, an event) gets real footage of that thing first, from its own official videos. A line about an idea or a
