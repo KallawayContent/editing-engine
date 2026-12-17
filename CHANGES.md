@@ -2,13 +2,6 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
-## 2026.12.17.6
-- New step after you pick a hook: the agent asks what to add or change in the hook and gives you a few ideas (for example, the
-  B-roll runs on until your turn word, every word on screen written out in full, a big number + one button instead of small text).
-- New: THE B-ROLL CHECK. Before the full video renders, the agent puts a copy of every B-roll clip it chose into `B-roll check/`,
-  each named by its line. Delete any clip that is outside your vibe or does not fit what is said: the video never renders with a
-  clip you deleted, and the agent replaces it.
-
 ## 2026.12.17.5
 - Fixed: with 10 or more inspiration videos, the sound scan skipped every video after the ninth. It now reads all of them.
 
