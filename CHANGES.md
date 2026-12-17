@@ -2,6 +2,10 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.4
+- When you show the agent an inspiration video in any way ("look at this", "take note of this style", a link), it now runs the full
+  analysis on it first, before it answers or builds.
+
 ## 2026.12.17.3
 - Better analysis of your inspiration videos: every analysis now runs the full method and ends with a table of what was done.
   The body of each inspiration video is now measured on every frame too (not only the hook), and each device gets its own measured
