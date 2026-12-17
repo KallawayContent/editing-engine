@@ -44,8 +44,10 @@ Your visual style (optional): say "create my aesthetic" and the agent opens the 
 through pictures, it finds your aesthetic, and the B-roll searches use it.
 
 B-roll when Pinterest blocks (optional): two free keys keep the B-roll searches going when Pinterest limits your connection.
-`ee keys pixabay` (free stock videos) and `ee keys apify` (Pinterest searches through Apify's servers; free plan = $5 of use a month).
-The agent gives you the steps.
+`ee keys pixabay` (free stock videos) and `ee keys apify` (Pinterest searches through Apify's servers). The agent gives you the steps.
+Apify cost: the engine uses the cheap actor `shahidirfan/Pinterest-Search-Scraper`, about $0.10 a search (one video = about 20-30
+searches). The FREE plan ($5 of use a month) = about 50 searches. The STARTER plan ($19 a month, see apify.com/pricing) = about 190
+searches, enough for about 6-10 videos a month. On a paid plan, set Billing -> Limits -> "maximum monthly usage" to the plan price.
 
 Posting (optional): scheduled posts, trial reels and comment-to-DM go through your own Zernio account; the agent shows you how to
 connect it ([docs/POSTING.md](docs/POSTING.md)).

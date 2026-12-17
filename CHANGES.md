@@ -2,6 +2,13 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.1
+- Cheaper Apify searches: the engine now uses the cheap Apify actor `shahidirfan/Pinterest-Search-Scraper` and asks for at most 100
+  results a search, so a search costs about $0.10 (before: about $0.50, and the free $5 could run out in one day).
+- What Apify costs you: the FREE plan ($5 of use a month) = about 50 searches; the STARTER plan ($19 a month, see apify.com/pricing) =
+  about 190 searches, enough for about 6-10 videos a month. On a paid plan, set Billing -> Limits -> "maximum monthly usage" to the plan
+  price, so Apify never charges more than the plan.
+
 ## 2026.12.16.2
 - New: Pinterest can no longer stop your edit. When Pinterest limits your searches, the B-roll search goes on with Apify (Pinterest
   searches through Apify's servers) or Pixabay (free stock videos), and the agent tells you which one it used. A search that finds few

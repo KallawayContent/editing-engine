@@ -4,8 +4,15 @@
   ee keys apify [TOKEN]         save your Apify token
 Keys live in .local/config.json ("pixabay_key", "apify_token"; never in git) or env EDITING_ENGINE_PIXABAY_KEY / EDITING_ENGINE_APIFY_TOKEN.
 
-  apify(term, folder, n)    Pinterest VIDEO pins through Apify's servers (actor fatihtahta/pinterest-scraper-search, type videos, about $1 per 1,000 videos measured;
-                            Apify's free plan gives $5 of use a month). `ee picks` uses it when Pinterest blocks this connection.
+  apify(term, folder, n)    Pinterest VIDEO pins through Apify's servers. THE ACTOR = shahidirfan/Pinterest-Search-Scraper
+                            (https://apify.com/shahidirfan/pinterest-search-scraper): $0.001 a result + $0.0005 a run. A search asks for at
+                            most APIFY_MAX results (env, default 100) = about $0.10 a search, about 25-60 videos (tested 2026-12-17:
+                            "robot arm laboratory" = 12 videos for $0.02 in 19 s). `ee picks` uses it when Pinterest blocks this connection.
+                            THE COST: Apify's FREE plan = $5 of use a month = about 50 searches (one video's B-roll = about 20-30 searches);
+                            the STARTER plan = $19 a month (check https://apify.com/pricing) = about 190 searches = about 6-10 videos a
+                            month. On a paid plan, SET A LIMIT: Billing -> Limits -> "maximum monthly usage" = the plan price, so Apify never
+                            charges more than the plan. (The old actor fatihtahta/pinterest-scraper-search costs about 4x more: env
+                            APIFY_ACTOR=fatihtahta. Before the cap, one search took 125 results = $0.50, and the free $5 ran out in a day.)
   pixabay(term, folder, n)  Pixabay videos (free key, 100 searches a minute, free for commercial use). `ee picks` fills a folder that is
                             still under 8 videos with it, and uses it when Pinterest blocks and there is no Apify token.
 How to get the keys (tell the user):
@@ -26,7 +33,9 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); import paths  # noqa: E402
 
-ACTOR = "fatihtahta~pinterest-scraper-search"   # tested 2026-12-16: 40 of 40 videos (good-apis/pinterest-video-scraper: 1-12 of 40)
+ACTOR = "shahidirfan~Pinterest-Search-Scraper"   # the cheap one (2026-12-16): ~4x cheaper; no videos-only mode, so the search adds " video"
+OLD_ACTOR = "fatihtahta~pinterest-scraper-search"  # 40 of 40 videos, ~$0.004 a result: env APIFY_ACTOR=fatihtahta
+APIFY_MAX = int(os.environ.get("APIFY_MAX", "100"))  # results asked for in one search: 100 = about $0.10
 NAMES = {"pixabay": "pixabay_key", "apify": "apify_token"}
 
 
@@ -93,13 +102,18 @@ def apify(term, folder, n, seen=()):
         return []
     os.makedirs(folder, exist_ok=True)
     try:
-        items = _get(f"https://api.apify.com/v2/acts/{ACTOR}/run-sync-get-dataset-items?token={t}",
-                     {"queries": [term], "type": "videos", "limit": max(1, min(200, n))}, timeout=300)
+        if os.environ.get("APIFY_ACTOR") == "fatihtahta":
+            items = _get(f"https://api.apify.com/v2/acts/{OLD_ACTOR}/run-sync-get-dataset-items?token={t}",
+                         {"queries": [term], "type": "videos", "limit": max(1, min(APIFY_MAX, n))}, timeout=300)
+        else:
+            items = _get(f"https://api.apify.com/v2/acts/{ACTOR}/run-sync-get-dataset-items?token={t}",
+                         {"keyword": term + " video", "results_wanted": max(1, min(APIFY_MAX, int(n * 2.5))), "max_pages": 5}, timeout=300)
     except Exception as e:
         print(f"FALLBACK: Apify failed for \"{term}\" ({e})", flush=True); return []
     jobs = []
     for i, it in enumerate(items if isinstance(items, list) else [], 1):
-        pid = str(it.get("id") or ""); url = ((it.get("media") or {}).get("video") or {}).get("hls_url")
+        pid = str(it.get("node_id") or it.get("id") or "")
+        url = it.get("video_url") or ((it.get("media") or {}).get("video") or {}).get("hls_url")
         if url and pid and pid not in seen and f"apf-{pid}" not in seen:
             jobs.append((url, os.path.join(folder, f"{i:03d}_apify_apf-{pid}.mp4")))
     got = [p for p in ThreadPoolExecutor(4).map(lambda a: _mp4(*a), jobs) if p]

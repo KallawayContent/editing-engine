@@ -182,8 +182,10 @@ Never ask again once saved. Never upload their footage anywhere.
    Never run the B-roll searches without the look when `aesthetic_file` is saved (only `--no-aesthetic` when the user asks).
    **WHEN PINTEREST BLOCKS:** Pinterest limits how many searches one connection makes. Before the first `ee picks`, run `ee keys`; when
    no key is saved, say once: "Pinterest sometimes limits searches for a few hours. Two free keys keep your B-roll coming when that
-   happens: Pixabay (free stock videos) and Apify (Pinterest searches through Apify's servers; its free plan gives $5 of use a month,
-   about 5,000 videos). Want the steps?" Steps: the docstring of `engine/broll/stock.py`. The user makes their OWN keys; they paste them
+   happens: Pixabay (free stock videos) and Apify (Pinterest searches through Apify's servers with the cheap actor
+   shahidirfan/Pinterest-Search-Scraper, about $0.10 a search; its FREE plan = $5 a month = about 50 searches; the STARTER plan = $19 a
+   month = about 190 searches, about 6-10 videos; on a paid plan set Billing -> Limits -> maximum monthly usage = the plan price). Want
+   the steps?" Steps: the docstring of `engine/broll/stock.py`. The user makes their OWN keys; they paste them
    and you run `ee keys pixabay KEY` / `ee keys apify TOKEN` (or they run `ee keys pixabay` to type it in a hidden box).
    Every "FALLBACK:" line of `ee picks` = tell the user which source is in use ("Pinterest blocked us, so these came from Apify").
 6. Sound (SOUND.md): our job rules decide where and what kind; the inspiration videos decide how many and how loud; every sound's
