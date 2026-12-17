@@ -2,6 +2,9 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.17.5
+- Fixed: with 10 or more inspiration videos, the sound scan skipped every video after the ninth. It now reads all of them.
+
 ## 2026.12.17.4
 - When you show the agent an inspiration video in any way ("look at this", "take note of this style", a link), it now runs the full
   analysis on it first, before it answers or builds.
