@@ -183,7 +183,7 @@ Never ask again once saved. Never upload their footage anywhere.
    METHOD B12: a line that NAMES a real thing (product, company, person, event, place, study) = real footage of it first, sources in
    METHOD B12's order (its own YouTube, its newsroom, Instagram/TikTok from the USER's links, X + LinkedIn posts, news last). At the
    START of each new video with such lines, remind the user: "Please search Instagram (and TikTok) for <the named things> and paste me
-   any good reels: I can't browse profiles without a login." an idea / feeling / general activity line = vibe searches in the user's aesthetic. THE WINNING B-ROLL CHECK (METHOD B11): when the YES folders are done, link every pick into
+   any good reels: I can't browse profiles without a login." METHOD B13: a GENERAL line (a kind of thing: "plastic bottles") = strong footage of the subject from YouTube too (documentaries, drone and B-roll channels) in the user's style words + research-led searches for the famous named places and facts behind it; an idea / feeling line = vibe searches in the user's aesthetic. Pinterest = one source among several; never drop a video as "AI-made" (the user judges); download several videos at once; never cap the hook. THE WINNING B-ROLL CHECK (METHOD B11): when the YES folders are done, link every pick into
    `winning B-roll/` by the line it goes with ("1 hook - ...", "2 - ..."), each file named by what it shows; tell the user to delete any clip outside the vibe or off its line;
    build the hooks only from what is left, and never render a video with a deleted clip. Body B-roll
    moments = parts (3 options of different kinds, a YES each). Search words come from OUR lines. When the user has a saved aesthetic

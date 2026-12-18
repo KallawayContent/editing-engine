@@ -2,6 +2,12 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.18.1
+- Better B-roll for general topics: each line is now marked as specific (it names one real thing), general (a kind of thing, like
+  "plastic bottles") or an idea. A general line gets strong footage of its subject from YouTube too (documentaries, drone and B-roll
+  channels), in your style words, plus searches for famous places and facts the agent finds by research. Pinterest stays one source
+  among several. The agent no longer throws out videos it thinks are AI-made: you judge them. Downloads run several at a time.
+
 ## 2026.12.17.10
 - More places for real footage: when a line names a real thing, the agent looks at its own YouTube channel, its press page, and posts
   on X and LinkedIn, with news coverage last. At the start of each video it asks you to search Instagram and TikTok and paste good reels,
