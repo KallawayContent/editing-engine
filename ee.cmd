@@ -5,5 +5,5 @@ if not exist "%~dp0.venv\Scripts\python.exe" (
   echo Editing Engine is not set up yet: run  powershell -ExecutionPolicy Bypass -File "%~dp0setup\setup.ps1"
   exit /b 2
 )
-rem One block: cmd.exe reads it whole before it runs, so "ee update" can replace this file safely.
-("%~dp0.venv\Scripts\python.exe" "%~dp0ee.py" %*) & exit /b
+rem The last line: cmd.exe then returns the exit code of the tool. "ee update" swaps in a new ee.cmd after this one ends.
+"%~dp0.venv\Scripts\python.exe" "%~dp0ee.py" %*

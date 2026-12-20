@@ -173,10 +173,23 @@ def merge_passes(A, B):
 # ---------------------------------------------------------------------------- VAD
 
 
+def _silero_model():
+    """silero-vad's model, read from its bytes: torch.jit.load cannot open a path with letters outside ASCII on Windows."""
+    import io
+    import silero_vad
+    import torch
+    p = os.path.join(os.path.dirname(silero_vad.__file__), "data", "silero_vad.jit")
+    if not os.path.exists(p):
+        return silero_vad.load_silero_vad()
+    m = torch.jit.load(io.BytesIO(paths.read_bytes(p)), map_location="cpu")
+    m.eval()
+    return m
+
+
 def silero(x):
     import torch
-    from silero_vad import get_speech_timestamps, load_silero_vad
-    ts = get_speech_timestamps(torch.from_numpy(x.copy()), load_silero_vad(), sampling_rate=SR, return_seconds=True,
+    from silero_vad import get_speech_timestamps
+    ts = get_speech_timestamps(torch.from_numpy(x.copy()), _silero_model(), sampling_rate=SR, return_seconds=True,
                                min_silence_duration_ms=100, speech_pad_ms=30, threshold=0.35)
     return [[round(t["start"], 3), round(t["end"], 3)] for t in ts]
 

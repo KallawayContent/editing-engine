@@ -20,7 +20,7 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: no private names or paths
         run: python3 release/check_private.py
 
@@ -29,7 +29,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: {path: ~/editing-engine/models, key: models-mac-v1}
       - name: install (the user's Mac line)
         run: curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/install.sh" | sh
@@ -39,7 +39,7 @@ jobs:
         run: ~/editing-engine/ee tests/smoke.py ~/eeout
       - name: the render is there
         run: ls -la ~/eeout/renderproj/renders/smoke_nomusic.mp4
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: {name: mac, path: "~/eeout/results.json\n~/eeout/doctor.json\n~/eeout/renderproj/renders/*.mp4", if-no-files-found: ignore}
 
@@ -48,7 +48,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: {path: ~/editing-engine/models, key: models-mac-v1}
       - name: hide this computer's Node.js (the setup must download its own)
         run: |
@@ -69,7 +69,7 @@ jobs:
     timeout-minutes: 120
     defaults: {run: {shell: pwsh}}
     steps:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: {path: ~/editing-engine/models, key: models-win-v1}
       - name: install (the user's Windows line, pasted into PowerShell)
         run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/${env:GITHUB_REPOSITORY}/${env:GITHUB_SHA}/install.ps1 | iex"
@@ -91,7 +91,7 @@ jobs:
           & "$E\ee.cmd" no-such-tool
           if ($LASTEXITCODE -ne 2) { throw "ee.cmd should pass the exit code 2 on, got $LASTEXITCODE" }
           & "$E\ee.cmd" list
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: {name: win-powershell, path: "~/eeout/results.json\n~/eeout/doctor.json\n~/eeout/renderproj/renders/*.mp4", if-no-files-found: ignore}
 
@@ -101,7 +101,7 @@ jobs:
     timeout-minutes: 120
     defaults: {run: {shell: cmd}}
     steps:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: {path: ~/editing-engine/models, key: models-win-v1}
       - name: install (the user's Windows line, pasted into Command Prompt)
         run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/%GITHUB_REPOSITORY%/%GITHUB_SHA%/install.ps1 | iex"
@@ -118,7 +118,7 @@ jobs:
     timeout-minutes: 120
     defaults: {run: {shell: bash}}
     steps:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: {path: ~/editing-engine/models, key: models-win-v1}
       - name: install (the user's Windows line, pasted into Git Bash)
         run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/install.ps1 | iex"
@@ -150,8 +150,8 @@ jobs:
     steps:
       - name: make the folders
         run: New-Item -ItemType Directory -Force $env:TEMP, $env:EDITING_ENGINE_HOME | Out-Null
-      - uses: actions/cache@v4
-        with: {path: 'C:\Test Renée\editing-engine\models', key: models-win-v1}
+      - uses: actions/cache@v6
+        with: {path: 'C:\Test Renée\editing-engine\models', key: models-win-unicode-v1}
       - name: install (the user's Windows line)
         run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/${env:GITHUB_REPOSITORY}/${env:GITHUB_SHA}/install.ps1 | iex"
       - name: doctor (loads the whisper model too)
@@ -168,7 +168,7 @@ jobs:
     timeout-minutes: 180
     defaults: {run: {shell: pwsh}}
     steps:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: {path: ~/editing-engine/models, key: models-win-v1}
       - name: install (the user's Windows line)
         run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/${env:GITHUB_REPOSITORY}/${env:GITHUB_SHA}/install.ps1 | iex"
