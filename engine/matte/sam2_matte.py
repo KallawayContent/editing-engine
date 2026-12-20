@@ -114,7 +114,7 @@ def person_mask(i):
     from mediapipe.tasks import python as mpt
     from mediapipe.tasks.python import vision as mpv
     if not _SEG:
-        opts = mpv.ImageSegmenterOptions(base_options=mpt.BaseOptions(model_asset_path=paths.model("mediapipe", "selfie_segmenter.tflite")),
+        opts = mpv.ImageSegmenterOptions(base_options=mpt.BaseOptions(model_asset_buffer=paths.read_bytes(paths.model("mediapipe", "selfie_segmenter.tflite"))),
                                          output_confidence_masks=True, output_category_mask=False)
         _SEG.append(mpv.ImageSegmenter.create_from_options(opts))
     rgb = cv2.cvtColor(cv2.imread(f"{FR}/{i:05d}.png"), cv2.COLOR_BGR2RGB)

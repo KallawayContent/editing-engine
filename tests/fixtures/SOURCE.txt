@@ -2,3 +2,14 @@ portrait.jpg: "Official portrait of NASA astronaut Jack Hathaway" (NASA ID jsc20
 from https://images.nasa.gov/details/jsc2025e068207_alt, scaled to 720 px wide.
 NASA images are public domain in the United States (a work of the US federal government); NASA asks that its images are not used to
 suggest an endorsement. Editing Engine uses it only as a test face for the face tracker and the cut-out tests.
+
+raw_clip.mp4: the test "raw video" of tests/smoke.py (22 s, 720x1280, 30 fps). Generated, no recording of a person:
+the voice is eSpeak NG 1.52 (GPL-3.0 program; its spoken output is not covered by the GPL) reading
+  "Hello, this is a test of the editing engine. Hello, this is a test of the editing engine. Today I will show you three simple steps.
+   The first step is to write down one clear goal. The second step costs nothing and takes ten minutes."
+over a slow zoom of portrait.jpg. Made with:
+  espeak-ng -v en-us -s 150 -g 4 -w voice_src.wav "<the text>"
+  ffmpeg -i voice_src.wav -af "apad=pad_dur=0.6,adelay=400" -ac 1 -ar 48000 voice.wav
+  ffmpeg -loop 1 -framerate 30 -i portrait.jpg -i voice.wav -filter_complex "[0:v]scale=1440:-2,zoompan=z='1+0.0006*on':
+    x='iw/2-(iw/zoom/2)':y='ih/3-(ih/zoom/3)':d=<frames>:s=720x1280:fps=30,format=yuv420p[v]" -map "[v]" -map 1:a
+    -c:v libx264 -preset veryslow -crf 30 -c:a aac -b:a 64k -shortest -movflags +faststart raw_clip.mp4

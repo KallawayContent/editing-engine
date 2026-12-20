@@ -74,7 +74,7 @@ def run_whisper_py(wav, model, out_base, lang, prompt, context=True):
     import _pywhispercpp as pw
     from pywhispercpp.model import Model
     if model not in _PW:
-        _PW[model] = Model(model, params_sampling_strategy=1, redirect_whispercpp_logs_to=None)
+        _PW[model] = Model(paths.ascii_path(model), params_sampling_strategy=1, redirect_whispercpp_logs_to=None)   # whisper.cpp: ASCII paths only on Windows
     m = _PW[model]
     params = dict(language=lang, token_timestamps=True, print_progress=False, print_realtime=False,
                   beam_search={"beam_size": 5, "patience": -1.0}, greedy={"best_of": 5})

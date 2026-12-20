@@ -112,3 +112,126 @@ def ui_font(size=22):
         except OSError:
             continue
     return ImageFont.load_default()
+
+
+# ---------------------------------------------------------------- Windows: file names with letters outside ASCII
+# Some native libraries (OpenCV's imread / imwrite, whisper.cpp's model load, MediaPipe) open files with the Windows "ANSI" code page.
+# A path with "é" or "ü" (a user name like "Renée") then fails. The helpers below give those libraries an ASCII path or the bytes.
+
+def is_ascii(p):
+    try:
+        str(p).encode("ascii")
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
+def _short_path(p):
+    """The Windows 8.3 short name of an existing file (a folder "Renée" -> "RENE~1"), or None when the drive has no short names."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+        f = ctypes.windll.kernel32.GetShortPathNameW
+        f.argtypes, f.restype = [wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD], wintypes.DWORD
+        n = f(str(p), None, 0)
+        if not n:
+            return None
+        buf = ctypes.create_unicode_buffer(n)
+        f(str(p), buf, n)
+        return buf.value if buf.value and is_ascii(buf.value) else None
+    except Exception:
+        return None
+
+
+def ascii_cache_dir():
+    """A folder with an ASCII path for copies of files whose own path is not ASCII (Windows only)."""
+    for base in (ROOT if is_ascii(ROOT) else None, os.environ.get("PUBLIC"), os.environ.get("SystemDrive", "C:") + os.sep):
+        if not base or not is_ascii(base):
+            continue
+        d = os.path.join(base, ".local", "ascii") if base == ROOT else os.path.join(base, "editing-engine-cache")
+        try:
+            os.makedirs(d, exist_ok=True)
+            return d
+        except OSError:
+            continue
+    raise OSError("no folder with an ASCII path can be written on this computer")
+
+
+def ascii_path(p):
+    """An ASCII path to the same file, for a native library. Not Windows, or already ASCII: p itself. Else the short 8.3 name,
+    else a hard link (or a copy) in ascii_cache_dir(), made once and kept while the file does not change."""
+    p = str(p)
+    if not IS_WIN or is_ascii(p) or not os.path.exists(p):
+        return p
+    s = _short_path(p)
+    if s:
+        return s
+    import hashlib
+    import shutil
+    st = os.stat(p)
+    key = hashlib.sha1(f"{os.path.abspath(p)}|{st.st_size}|{int(st.st_mtime)}".encode("utf-8")).hexdigest()[:16]
+    dst = os.path.join(ascii_cache_dir(), key + os.path.splitext(p)[1].encode("ascii", "ignore").decode())
+    if not os.path.exists(dst):
+        tmp = dst + ".part"
+        try:
+            os.link(p, tmp)
+        except OSError:
+            shutil.copy2(p, tmp)
+        os.replace(tmp, dst)
+    return dst
+
+
+def read_bytes(p):
+    with open(p, "rb") as f:
+        return f.read()
+
+
+def face_detector_yn(model_path, size, score=0.6, nms=0.3, top_k=5000):
+    """OpenCV's YuNet face detector, loaded from the model's bytes (works with any path)."""
+    import cv2
+    import numpy as np
+    return cv2.FaceDetectorYN.create("onnx", np.frombuffer(read_bytes(model_path), np.uint8), np.zeros(0, np.uint8),
+                                     tuple(int(v) for v in size), score, nms, top_k)
+
+
+def _patch_cv2():
+    """Windows: cv2.imread / imwrite / VideoCapture accept any path (the bytes go through numpy; a video gets ascii_path)."""
+    import cv2
+    import numpy as np
+    if getattr(cv2, "_ee_patched", False):
+        return
+    imread0, imwrite0, cap0 = cv2.imread, cv2.imwrite, cv2.VideoCapture
+
+    def imread(filename, flags=cv2.IMREAD_COLOR):
+        if isinstance(filename, str) and not is_ascii(filename):
+            try:
+                data = np.fromfile(filename, np.uint8)
+            except OSError:
+                return None
+            return cv2.imdecode(data, flags) if data.size else None
+        return imread0(filename, flags)
+
+    def imwrite(filename, img, params=None):
+        if isinstance(filename, str) and not is_ascii(filename):
+            ok, buf = cv2.imencode(os.path.splitext(filename)[1] or ".png", img, params if params is not None else [])
+            if ok:
+                buf.tofile(filename)
+            return bool(ok)
+        return imwrite0(filename, img, params) if params is not None else imwrite0(filename, img)
+
+    def VideoCapture(*a, **k):
+        if a and isinstance(a[0], str) and not is_ascii(a[0]):
+            a = (ascii_path(a[0]),) + tuple(a[1:])
+        return cap0(*a, **k)
+
+    cv2.imread, cv2.imwrite, cv2.VideoCapture = imread, imwrite, VideoCapture
+    cv2._ee_patched = True
+
+
+if IS_WIN:
+    try:
+        import importlib.util
+        if importlib.util.find_spec("cv2") is not None:
+            _patch_cv2()
+    except Exception:  # cv2 not installed yet (the setup), or broken: the doctor reports it
+        pass

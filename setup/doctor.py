@@ -82,7 +82,7 @@ def aligner():
 
 def whisper_load():
     from pywhispercpp.model import Model
-    Model(paths.model("whisper", "ggml-large-v3-turbo-q5_0.bin"), redirect_whispercpp_logs_to=None)
+    Model(paths.ascii_path(paths.model("whisper", "ggml-large-v3-turbo-q5_0.bin")), redirect_whispercpp_logs_to=None)
     return "the model loads"
 
 
@@ -112,20 +112,18 @@ def remotion():
     return "remotion " + json.load(open(T, encoding="utf-8"))["version"]
 
 
-def skill():
-    p = os.path.join(ROOT, "skill", "ENGINE_PATH.txt")
-    if not os.path.exists(p):
-        raise FileNotFoundError(p)
-    mine = os.path.normcase(os.path.realpath(os.path.join(ROOT, "skill")))
-    links, other = [], []
-    for ag in (".claude", ".codex"):
-        d = os.path.join(os.path.expanduser("~"), ag, "skills", "editing-engine")
-        if os.path.exists(d):
-            (links if os.path.normcase(os.path.realpath(d)) == mine else other).append(ag)
-    if not links:
-        raise FileNotFoundError("the skill is not linked" + (f" ({', '.join(other)} has another editing-engine skill)" if other else "") +
-                                ": run the setup without --no-skill-link")
-    return "linked for " + ", ".join(links)
+def skill_link(d):
+    """The skill link d points at this Editing Engine's skill/ folder (Claude Code: ~/.claude/skills, Codex: ~/.agents/skills)."""
+    def f():
+        p = os.path.join(ROOT, "skill", "ENGINE_PATH.txt")
+        if not os.path.exists(p):
+            raise FileNotFoundError(p)
+        if not os.path.exists(d):
+            raise FileNotFoundError(f"{d} is missing")
+        if os.path.normcase(os.path.realpath(d)) != os.path.normcase(os.path.realpath(os.path.join(ROOT, "skill"))):
+            raise RuntimeError(f"{d} is another editing-engine skill (rename it)")
+        return d
+    return f
 
 
 def main():
@@ -157,7 +155,9 @@ def main():
     check("Node.js", exe("node", ("--version",)))
     check("Remotion", remotion)
     check("settings (.local/config.json)", lambda: json.dumps(paths.config()) if paths.config() else (_ for _ in ()).throw(FileNotFoundError("no config")))
-    check("agent skill", skill, required=False)
+    home = os.path.expanduser("~")
+    check("agent skill for Claude Code", skill_link(os.path.join(home, ".claude", "skills", "editing-engine")), required=False)
+    check("agent skill for Codex (~/.agents/skills)", skill_link(os.path.join(home, ".agents", "skills", "editing-engine")), required=False)
     bad = [r for r in rows if not r["ok"] and r["required"]]
     for r in rows:
         mark = "ok     " if r["ok"] else ("MISSING" if r["required"] else "later  ")

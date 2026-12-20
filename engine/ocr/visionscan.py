@@ -62,7 +62,7 @@ def _faces(img):
     h, w = img.shape[:2]
     det = _FACE.get((w, h))
     if det is None:
-        det = cv2.FaceDetectorYN.create(os.path.join(paths.ENGINE, "face", "models", "yunet.onnx"), "", (w, h), 0.8, 0.3, 5000)
+        det = paths.face_detector_yn(os.path.join(paths.ENGINE, "face", "models", "yunet.onnx"), (w, h), 0.8, 0.3, 5000)
         _FACE[(w, h)] = det
     _, found = det.detect(img)
     out = []

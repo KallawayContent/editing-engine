@@ -6,12 +6,25 @@ the cards, the zooms, the B-roll, the sounds, the music), cuts your raw takes, a
 
 Everything runs on your own computer. It is free: no paid API, no account, no upload of your footage.
 
-## Install (paste this to your agent)
+## Install
+
+**Needs Claude Code or Codex on your computer. The ChatGPT and Claude chat apps cannot install it.**
+
+Paste this to your agent (Claude Code or Codex):
 
 > Read https://github.com/KallawayContent/editing-engine/blob/main/AGENTS.md and follow it to install your editing engine on this computer.
 
-You need: a Mac with Apple Silicon (M1 or newer, macOS 14+) or a Windows 10/11 PC, about 12 GB of free disk, and Claude Code or Codex.
-The install takes 10-30 minutes and needs no admin password. When it is done, start a new agent session.
+Or paste the one install line yourself:
+
+- **Mac** (Terminal): `curl -fsSL https://raw.githubusercontent.com/KallawayContent/editing-engine/main/install.sh | sh`
+- **Windows** (PowerShell, Command Prompt or Git Bash):
+  `powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/KallawayContent/editing-engine/main/install.ps1 | iex"`
+
+You need: a Mac with Apple Silicon (M1 or newer, macOS 14+) or a Windows 10/11 64-bit PC, about 12 GB of free disk, and Claude Code or
+Codex. A Windows PC with an ARM processor (Snapdragon) works too, more slowly (Windows runs the x64 programs by emulation).
+An Intel Mac and Linux are not supported. The install downloads about 5 GB, takes 10-30 minutes and needs no admin password.
+**Codex users:** approve network access when Codex asks (Codex blocks it by default), or the downloads cannot run.
+When it is done, start a new agent session.
 
 ## Use it
 
@@ -77,8 +90,8 @@ Third-party details: `NOTICE.md`.
 
 ## Uninstall
 
-Delete the Editing Engine folder (`~/editing-engine` or `%USERPROFILE%\editing-engine`) and the skill link `editing-engine` in `~/.claude/skills/`
-and `~/.codex/skills/`. Nothing else was installed.
+Delete the Editing Engine folder (`~/editing-engine`, `%USERPROFILE%\editing-engine` or `C:\editing-engine`) and the skill link `editing-engine`
+in `~/.claude/skills/` and `~/.agents/skills/` (an older install also made one in `~/.codex/skills/`). Nothing else was installed.
 
 ## Licence
 

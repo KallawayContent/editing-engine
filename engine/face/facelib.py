@@ -17,10 +17,11 @@ THE LAYOUT TRANSFORM (the same convention as the Remotion code that draws the pe
 the source video (W x H) is drawn at left = x, top = y, width = s * W, height = s * H.
 So a source point (px, py) lands at (x + s * px, y + s * py) on the canvas.
 """
-import json, math, os, statistics
+import json, math, os, statistics, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE)); import paths  # noqa: E402  (face_detector_yn: the model from bytes, any path)
 MODELS = os.path.join(HERE, "models")
 LICENCES = {
     "mediapipe": "MediaPipe Face Landmarker: code + model Apache-2.0 (commercial use allowed)",
@@ -37,7 +38,7 @@ class MediaPipeDetector:
         from mediapipe.tasks.python import vision
         self.mp, self.W, self.H, self.fps = mp, w, h, fps
         mode = vision.RunningMode.IMAGE if image_mode else vision.RunningMode.VIDEO
-        opts = vision.FaceLandmarkerOptions(base_options=mpt.BaseOptions(model_asset_path=os.path.join(MODELS, "face_landmarker.task")),
+        opts = vision.FaceLandmarkerOptions(base_options=mpt.BaseOptions(model_asset_buffer=open(os.path.join(MODELS, "face_landmarker.task"), "rb").read()),
                                             running_mode=mode, num_faces=max_faces, min_face_detection_confidence=0.5,
                                             min_face_presence_confidence=0.5, min_tracking_confidence=0.5)
         self.lm = vision.FaceLandmarker.create_from_options(opts)
@@ -64,7 +65,7 @@ class YuNetDetector:
     def __init__(self, w, h, fps=30, score=0.6):
         import cv2
         self.sc = min(1.0, 960 / max(w, h)); self.dw, self.dh = int(round(w * self.sc)), int(round(h * self.sc))
-        self.det = cv2.FaceDetectorYN.create(os.path.join(MODELS, "yunet.onnx"), "", (self.dw, self.dh), score, 0.3, 5000)
+        self.det = paths.face_detector_yn(os.path.join(MODELS, "yunet.onnx"), (self.dw, self.dh), score, 0.3, 5000)   # from bytes: any path
 
     def detect(self, bgr, i=0):
         import cv2

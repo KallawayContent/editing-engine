@@ -2,6 +2,18 @@
 
 Newest first. Each version: what changed, in plain words for users. `ee update --check` shows the entries newer than this computer's.
 
+## 2026.12.20.1
+- One install line. Mac: `curl -fsSL https://raw.githubusercontent.com/KallawayContent/editing-engine/main/install.sh | sh`.
+  Windows (works in PowerShell, Command Prompt and Git Bash):
+  `powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/KallawayContent/editing-engine/main/install.ps1 | iex"`.
+- Windows PCs with an ARM processor (Snapdragon) now install: the engine uses the x64 Python and Node.js, which Windows runs by emulation.
+- Windows user names with letters like "é": the engine now opens pictures, videos and AI models in such folders. A new install goes into
+  `C:\editing-engine` for such a user.
+- Git Bash on Windows (the shell of Claude Code on Windows): `ee` and `setup/setup.sh` now work there, and links with "&" stay whole.
+- Codex: the skill is now linked into `~/.agents/skills` (where Codex looks now), and `ee doctor` checks the link for Claude Code and Codex.
+- An Intel Mac, an old macOS or Linux: the setup now says in one sentence that the computer is not supported, before any download.
+- `ee update`: keeps the run rights of the scripts on a Mac, removes files that the new version deleted, and replaces `ee.cmd` safely.
+
 ## 2026.12.18.1
 - Better B-roll for general topics: each line is now marked as specific (it names one real thing), general (a kind of thing, like
   "plastic bottles") or an idea. A general line gets strong footage of its subject from YouTube too (documentaries, drone and B-roll

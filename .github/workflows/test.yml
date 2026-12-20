@@ -1,11 +1,21 @@
-# The Editing Engine test: a clean Windows PC and a clean Mac (GitHub's runners) run the real setup, then the end-to-end smoke test.
-# Free on a public repository. Start it by hand (Actions > test > Run workflow) or by a push that changes the code.
+# The Editing Engine test: clean GitHub computers install the engine EXACTLY as a user does (the one-line install, pinned to the
+# commit under test), then run one real edit job through `ee` on the committed test clip (tests/fixtures/raw_clip.mp4):
+# words, the cut, the face, the cut-out, the mix, a Remotion render and its QC. Free on a public repository.
+# Start it by hand (Actions > test > Run workflow, or: gh workflow run test.yml) or by a push that changes the code.
 name: test
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["engine/**", "setup/**", "templates/**", "tests/**", "ee.py", "ee", "ee.cmd", ".github/workflows/test.yml"]
+    paths: ["engine/**", "setup/**", "templates/**", "tests/**", "release/**", "ee.py", "ee", "ee.cmd", "install.sh", "install.ps1",
+            ".gitattributes", ".github/workflows/test.yml"]
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  EDITING_ENGINE_REF: ${{ github.sha }}
+  # the job = the steps of an edit; the full list runs on the Mac and on Windows PowerShell
+  JOB_STEPS: doctor,transcribe,cut,faces,zoom,matte,mix,render,qc
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -13,48 +23,158 @@ jobs:
       - uses: actions/checkout@v4
       - name: no private names or paths
         run: python3 release/check_private.py
-  install-and-run:
+
+  mac:
     needs: gate
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - name: setup (Windows, PowerShell 5.1 like a normal PC)
-        if: runner.os == 'Windows'
-        shell: powershell
-        run: powershell -ExecutionPolicy Bypass -File setup\setup.ps1
-      - name: setup (Mac)
-        if: runner.os == 'macOS'
-        shell: bash
-        run: sh setup/setup.sh
-      - name: doctor (Windows)
-        if: runner.os == 'Windows'
-        shell: cmd
-        run: ee.cmd doctor
-      - name: doctor (Mac)
-        if: runner.os == 'macOS'
-        run: ./ee doctor
-      - name: smoke test (Windows)
-        if: runner.os == 'Windows'
-        shell: cmd
-        run: ee.cmd tests\smoke.py tests\out
-      - name: smoke test (Mac)
-        if: runner.os == 'macOS'
-        run: ./ee tests/smoke.py tests/out
-      - name: keep the results
+      - uses: actions/cache@v4
+        with: {path: ~/editing-engine/models, key: models-mac-v1}
+      - name: install (the user's Mac line)
+        run: curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/install.sh" | sh
+      - name: doctor
+        run: ~/editing-engine/ee doctor
+      - name: the full smoke test (every tool)
+        run: ~/editing-engine/ee tests/smoke.py ~/eeout
+      - name: the render is there
+        run: ls -la ~/eeout/renderproj/renders/smoke_nomusic.mp4
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: smoke-${{ matrix.os }}
-          path: |
-            tests/out/results.json
-            tests/out/doctor.json
-            tests/out/renderproj/renders/*.mp4
-            tests/out/renderproj/renders/*.log
-            tests/out/project/logs/*
-            tests/out/qc/*.json
-          if-no-files-found: ignore
+        with: {name: mac, path: "~/eeout/results.json\n~/eeout/doctor.json\n~/eeout/renderproj/renders/*.mp4", if-no-files-found: ignore}
+
+  mac-no-node:
+    needs: gate
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/cache@v4
+        with: {path: ~/editing-engine/models, key: models-mac-v1}
+      - name: hide this computer's Node.js (the setup must download its own)
+        run: |
+          for i in 1 2 3 4 5 6; do p="$(command -v node)" || break; echo "hiding $p"; sudo mv "$p" "$p.hidden"; hash -r; done
+          if command -v node; then exit 1; fi
+      - name: install (the user's Mac line)
+        run: curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/install.sh" | sh
+      - name: the setup's own Node.js
+        run: ls ~/editing-engine/.tools/node/bin/node && ~/editing-engine/.tools/node/bin/node --version
+      - name: the edit job
+        run: ~/editing-engine/ee tests/smoke.py ~/eeout --only "$JOB_STEPS"
+      - name: the render is there
+        run: ls -la ~/eeout/renderproj/renders/smoke_nomusic.mp4
+
+  win-powershell:
+    needs: gate
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: {run: {shell: pwsh}}
+    steps:
+      - uses: actions/cache@v4
+        with: {path: ~/editing-engine/models, key: models-win-v1}
+      - name: install (the user's Windows line, pasted into PowerShell)
+        run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/${env:GITHUB_REPOSITORY}/${env:GITHUB_SHA}/install.ps1 | iex"
+      - name: doctor
+        run: '& "$env:USERPROFILE\editing-engine\ee.cmd" doctor'
+      - name: the full smoke test (every tool)
+        run: '& "$env:USERPROFILE\editing-engine\ee.cmd" tests\smoke.py "$env:USERPROFILE\eeout"'
+      - name: the render is there
+        run: Get-Item "$env:USERPROFILE\eeout\renderproj\renders\smoke_nomusic.mp4"
+      - name: ee update from a zip removes a deleted file and keeps ee.cmd working
+        run: |
+          $E = "$env:USERPROFILE\editing-engine"
+          Set-Content "$E\engine\stale_test.py" "print(1)"
+          $env:EDITING_ENGINE_ZIP_URL = "https://codeload.github.com/$env:GITHUB_REPOSITORY/zip/$env:GITHUB_SHA"
+          & "$E\ee.cmd" update --no-models
+          if ($LASTEXITCODE) { throw "ee update failed" }
+          if (Test-Path "$E\engine\stale_test.py") { throw "the deleted file is still there" }
+          Start-Sleep 6
+          & "$E\ee.cmd" no-such-tool
+          if ($LASTEXITCODE -ne 2) { throw "ee.cmd should pass the exit code 2 on, got $LASTEXITCODE" }
+          & "$E\ee.cmd" list
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: win-powershell, path: "~/eeout/results.json\n~/eeout/doctor.json\n~/eeout/renderproj/renders/*.mp4", if-no-files-found: ignore}
+
+  win-cmd:
+    needs: gate
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: {run: {shell: cmd}}
+    steps:
+      - uses: actions/cache@v4
+        with: {path: ~/editing-engine/models, key: models-win-v1}
+      - name: install (the user's Windows line, pasted into Command Prompt)
+        run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/%GITHUB_REPOSITORY%/%GITHUB_SHA%/install.ps1 | iex"
+      - name: doctor
+        run: call "%USERPROFILE%\editing-engine\ee.cmd" doctor
+      - name: the edit job
+        run: call "%USERPROFILE%\editing-engine\ee.cmd" tests\smoke.py "%USERPROFILE%\eeout" --only %JOB_STEPS%
+      - name: the render is there
+        run: dir "%USERPROFILE%\eeout\renderproj\renders\smoke_nomusic.mp4"
+
+  win-gitbash:
+    needs: gate
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/cache@v4
+        with: {path: ~/editing-engine/models, key: models-win-v1}
+      - name: install (the user's Windows line, pasted into Git Bash)
+        run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/install.ps1 | iex"
+      - name: ee and setup.sh work in Git Bash
+        run: |
+          uname -s
+          ~/editing-engine/ee doctor
+          sh ~/editing-engine/setup/setup.sh --only config
+          printf 'import sys\nprint(sys.argv[1:])\n' > ~/argv_test.py
+          out="$(~/editing-engine/ee ~/argv_test.py 'https://example.com/v?a=1&b=2')"; echo "$out"
+          case "$out" in *"a=1&b=2"*) ;; *) echo "a link with & was cut"; exit 1 ;; esac
+      - name: the edit job
+        run: ~/editing-engine/ee tests/smoke.py ~/eeout --only "$JOB_STEPS"
+      - name: the render is there
+        run: ls -la ~/eeout/renderproj/renders/smoke_nomusic.mp4
+
+  win-unicode-path:
+    # a user name with "é" and a space: the user folder, the temp folder and the Editing Engine folder are all outside ASCII
+    needs: gate
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: {run: {shell: pwsh}}
+    env:
+      USERPROFILE: 'C:\Users\Test Renée'
+      HOME: 'C:\Users\Test Renée'
+      TEMP: 'C:\Users\Test Renée\AppData\Local\Temp'
+      TMP: 'C:\Users\Test Renée\AppData\Local\Temp'
+      EDITING_ENGINE_HOME: 'C:\Test Renée\editing-engine'
+    steps:
+      - name: make the folders
+        run: New-Item -ItemType Directory -Force $env:TEMP, $env:EDITING_ENGINE_HOME | Out-Null
+      - uses: actions/cache@v4
+        with: {path: 'C:\Test Renée\editing-engine\models', key: models-win-v1}
+      - name: install (the user's Windows line)
+        run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/${env:GITHUB_REPOSITORY}/${env:GITHUB_SHA}/install.ps1 | iex"
+      - name: doctor (loads the whisper model too)
+        run: '& "$env:EDITING_ENGINE_HOME\ee.cmd" doctor'
+      - name: the edit job
+        run: '& "$env:EDITING_ENGINE_HOME\ee.cmd" tests\smoke.py "$env:USERPROFILE\ee out" --only $env:JOB_STEPS'
+      - name: the render is there
+        run: Get-Item "$env:USERPROFILE\ee out\renderproj\renders\smoke_nomusic.mp4"
+
+  win-arm:
+    # Windows on ARM (Snapdragon): the x64 Python and Node.js run by Windows' emulation
+    needs: gate
+    runs-on: windows-11-arm
+    timeout-minutes: 180
+    defaults: {run: {shell: pwsh}}
+    steps:
+      - uses: actions/cache@v4
+        with: {path: ~/editing-engine/models, key: models-win-v1}
+      - name: install (the user's Windows line)
+        run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/${env:GITHUB_REPOSITORY}/${env:GITHUB_SHA}/install.ps1 | iex"
+      - name: doctor
+        run: '& "$env:USERPROFILE\editing-engine\ee.cmd" doctor'
+      - name: the edit job
+        run: '& "$env:USERPROFILE\editing-engine\ee.cmd" tests\smoke.py "$env:USERPROFILE\eeout" --only $env:JOB_STEPS'
+      - name: the render is there
+        run: Get-Item "$env:USERPROFILE\eeout\renderproj\renders\smoke_nomusic.mp4"

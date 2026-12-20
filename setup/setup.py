@@ -7,7 +7,7 @@ Safe to run again: each step checks first and skips what is done.
   templates/remotion/node_modules                   the Remotion packages (one copy, linked into every video project)
 
 Options: --no-models (skip the model downloads), --all-models (also the B-roll ranking model, 4.5 GB, else it downloads on first use),
---no-skill-link (do not link the skill into ~/.claude/skills and ~/.codex/skills), --cpu (no NVIDIA build of torch).
+--no-skill-link (do not link the skill into ~/.claude/skills (Claude Code) and ~/.agents/skills (Codex)), --cpu (no NVIDIA build of torch).
 """
 import argparse
 import json
@@ -176,14 +176,28 @@ def node_dir():
     return os.path.join(TOOLS, "node") if IS_WIN else os.path.join(TOOLS, "node", "bin")
 
 
+def node_arch(exe):
+    try:
+        return subprocess.run([exe, "-p", "process.arch"], capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        return ""
+
+
+def node_fits(exe):
+    """Node.js 18 or newer; on Windows an x64 build (Remotion has no Windows ARM build: an ARM PC runs the x64 one by emulation)."""
+    return bool(exe) and os.path.exists(exe) and (node_version(exe) or (0,)) >= (18, 0) and (not IS_WIN or node_arch(exe) == "x64")
+
+
 def step_node():
     say("3/7 Node.js (for Remotion)")
     mine = os.path.join(node_dir(), "node" + paths.EXE)
-    if os.path.exists(mine) and (node_version(mine) or (0,)) >= (18, 0):
+    if node_fits(mine):
         say("  Node.js ready (Editing Engine's own copy)"); return
     sys_node = shutil.which("node")
-    if sys_node and (node_version(sys_node) or (0,)) >= (18, 0):
+    if node_fits(sys_node):
         say(f"  Node.js ready (this computer's: {sys_node})"); return
+    if sys_node:
+        say(f"  this computer's Node.js ({sys_node}) is too old or not x64: Editing Engine downloads its own copy")
     idx = json.load(urllib.request.urlopen(urllib.request.Request("https://nodejs.org/dist/index.json", headers={"User-Agent": "editing-engine-setup"}), timeout=60))
     rel = next(r for r in idx if r.get("lts") and r["version"].startswith("v22."))
     v = rel["version"]
@@ -277,9 +291,15 @@ def step_skill(a):
         f.write(ROOT + "\n")
     if a.no_skill_link:
         say("  skill link skipped (--no-skill-link)"); return
+    for name, d in skill_dirs():
+        say(f"  {name}: {d}: {link(skill, d)}")
+
+
+def skill_dirs():
+    """Where the agents look for user skills: Claude Code ~/.claude/skills; Codex ~/.agents/skills (Codex's current place; it follows links)."""
     home = os.path.expanduser("~")
-    for agent in (".claude", ".codex"):
-        say(f"  {agent}/skills/editing-engine: {link(skill, os.path.join(home, agent, 'skills', 'editing-engine'))}")
+    return [("Claude Code", os.path.join(home, ".claude", "skills", "editing-engine")),
+            ("Codex", os.path.join(home, ".agents", "skills", "editing-engine"))]
 
 
 def step_config():

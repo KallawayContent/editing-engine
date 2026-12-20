@@ -14,3 +14,7 @@ README.md:epidemic   # the creator's sound pack: links to the sound pages; the f
 README.md:pixabay   # the creator's sound pack: links to the sound pages; the files are not shared
 tests/smoke.py:epidemic   # the test makes fake files named the way a sound site names its downloads
 tests/smoke.py:pixabay   # the same test
+engine/broll/stock.py:pixabay   # a public stock-video site: the B-roll fallback calls its free API with the user's own key
+engine/broll/clip_picks.py:pixabay   # the same B-roll fallback (stock.pixabay)
+ee.py:pixabay   # the help line of `ee keys` names the free key the user can save
+CHANGES.md:pixabay   # the release notes of the B-roll fallback

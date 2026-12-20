@@ -1,8 +1,9 @@
 """smoke.py [OUT_DIR] [--skip NAME,NAME] [--only NAME,NAME] -- THE END-TO-END TEST of Editing Engine on this computer (Mac or Windows).
 Run it with the engine's own Python:  ee tests/smoke.py   (GitHub Actions runs it on Windows and on a Mac: .github/workflows/test.yml)
 
-It makes its own test video: a computer voice reads a short script (macOS `say` or Windows speech) over the public-domain NASA portrait in
-tests/fixtures/ (a slow zoom), with one line said twice (a retake). Then it runs every main tool on it, the way an edit does:
+The raw video = tests/fixtures/raw_clip.mp4 (committed: an eSpeak NG voice reads a short script over the public-domain NASA portrait,
+a slow zoom, with one line said twice = a retake; tests/fixtures/SOURCE.txt). --tts makes a new one with this computer's voice instead
+(macOS `say` or Windows speech). Then it runs every main tool on it, the way an edit does:
   doctor, ocr, transcribe, cut, faces, events, zoom, matte (SAM 2, 12 frames), sortsounds, creatorsounds, music, mix, analyze (rea-video), newproject +
   render (Remotion, 45 frames, with the mix), qc, older, trials, trialauto, pinterest (network; a failure is only a warning).
 Each step prints PASS / FAIL / WARN with its time. Exit 1 when a required step fails. Results: OUT_DIR/results.json (default tests/out/).
@@ -94,21 +95,37 @@ def s_doctor(c):
     return r.stdout.strip().splitlines()[-1]
 
 
+CLIP = os.path.join(HERE, "fixtures", "raw_clip.mp4")
+
+
 @step("make video")
 def s_make(c):
-    wav = os.path.join(c["out"], "voice.wav"); tts(SCRIPT, wav)
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav], capture_output=True, text=True).stdout)
+    wav = os.path.join(c["out"], "voice.wav")
     raw = os.path.join(c["out"], "raw.mp4")
+    if not c["tts"]:   # the committed clip (the same on every computer): its voice for the steps that want a WAV
+        shutil.copy2(CLIP, raw)
+        ff("-i", raw, "-vn", "-ac", "1", "-ar", "48000", wav)
+        c["raw"] = raw
+        c["dur"] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav],
+                                        capture_output=True, text=True).stdout)
+        _script(c)
+        return f"the committed clip: {c['dur']:.1f} s of speech, {probe_frames(raw)} frames"
+    tts(SCRIPT, wav)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav], capture_output=True, text=True).stdout)
     img = os.path.join(HERE, "fixtures", "portrait.jpg")
     n = int(dur * 30) + 15
     ff("-loop", "1", "-framerate", "30", "-i", img, "-i", wav, "-filter_complex",
        f"[0:v]scale=1440:-2,zoompan=z='1+0.0006*on':x='iw/2-(iw/zoom/2)':y='ih/3-(ih/zoom/3)':d={n}:s=720x1280:fps=30,format=yuv420p[v]",
        "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-shortest", raw)
     c["raw"], c["dur"] = raw, dur
+    _script(c)
+    return f"{dur:.1f} s of speech, {probe_frames(raw)} frames"
+
+
+def _script(c):
     with open(os.path.join(c["out"], "script.txt"), "w", encoding="utf-8") as f:
         f.write("Hello, this is a test of the editing engine.\nToday I will show you three simple steps.\n"
                 "The first step is to write down one clear goal.\nThe second step costs nothing and takes ten minutes.\n")
-    return f"{dur:.1f} s of speech, {probe_frames(raw)} frames"
 
 
 @step("ocr")
@@ -527,9 +544,10 @@ def s_pin(c):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out", nargs="?", default=os.path.join(HERE, "out"))
     ap.add_argument("--skip", default=""); ap.add_argument("--only", default="")
+    ap.add_argument("--tts", action="store_true", help="make the raw video with this computer's voice (not the committed clip)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    ctx = dict(out=os.path.abspath(a.out), skip=set(filter(None, a.skip.split(","))), only=set(filter(None, a.only.split(","))))
+    ctx = dict(out=os.path.abspath(a.out), skip=set(filter(None, a.skip.split(","))), only=set(filter(None, a.only.split(","))), tts=a.tts)
     # the sound steps write into a test folder, never into the user's own sound setup (.local/sound_jobs.json)
     os.environ["EE_SOUND_LOCAL"] = paths.SOUND_LOCAL = os.path.join(ctx["out"], "sound_local")
     os.makedirs(paths.SOUND_LOCAL, exist_ok=True)

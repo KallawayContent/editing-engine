@@ -1,6 +1,16 @@
 #!/bin/sh
-# ee -- run an Editing Engine tool with the Editing Engine Python (Mac). `ee list` shows the tools.
+# ee -- run an Editing Engine tool with the Editing Engine Python. `ee list` shows the tools.
+# Mac: the .venv/bin Python. Windows Git Bash (Claude Code on Windows uses it): the .venv\Scripts Python, without cmd.exe.
 DIR="$(cd "$(dirname "$0")" && pwd)"
+case "$(uname -s 2>/dev/null)" in
+  MINGW*|MSYS*|CYGWIN*)
+    PY="$DIR/.venv/Scripts/python.exe"
+    if [ ! -f "$PY" ]; then
+      echo "Editing Engine is not set up yet: run  sh \"$DIR/setup/setup.sh\""; exit 2
+    fi
+    export PYTHONUTF8=1
+    exec "$PY" "$DIR/ee.py" "$@" ;;
+esac
 if [ ! -x "$DIR/.venv/bin/python" ]; then
   echo "Editing Engine is not set up yet: run  sh \"$DIR/setup/setup.sh\""; exit 2
 fi

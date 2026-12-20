@@ -13,7 +13,8 @@ feedback and recommend changes: docs/FEEDBACK.md). Both modes can test versions 
 
 ## Where it is
 - The Editing Engine folder is written in `ENGINE_PATH.txt` next to this file. Read it first.
-- Run every tool with `ee`: `<folder>/ee <tool> ...` on a Mac, `<folder>\ee.cmd <tool> ...` on Windows. `ee list` shows the tools;
+- Run every tool with `ee`: `<folder>/ee <tool> ...` on a Mac and in Windows Git Bash (Claude Code's shell on Windows), `<folder>\ee.cmd <tool> ...`
+  in Windows PowerShell or Command Prompt. `ee list` shows the tools;
   `ee <tool> --help` shows one tool's help.
 - Read before the first edit of a session: `<folder>/docs/METHOD.md` (the rules + why), then `docs/CHECKLIST.md` (the steps + commands).
   `docs/SOUND.md` before placing sounds; `docs/TITLES.md` before writing a title.
